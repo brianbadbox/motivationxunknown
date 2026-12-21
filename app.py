@@ -13,12 +13,12 @@ QUOTES = [
 ]
 
 LEGENDS = [
-    {"name": "DAVID GOGGINS", "tag": "STAY HARD", "quote": "Don't stop when you're tired, stop when you're done.", "image": "/static/images/DAVID GOGGINS.png"},
-    {"name": "JOCKO WILLINK", "tag": "DISCIPLINE = FREEDOM", "quote": "Don't expect to be motivated every day. You have to learn to be disciplined.", "image": "/static/images/JOCKO WILLINK.png"},
-    {"name": "KOBE BRYANT", "tag": "MAMBA MENTALITY", "quote": "Great things come from hard work and perseverance. No excuses.", "image": "/static/images/KOBE BRYANT.png"},
-    {"name": "RONNIE COLEMAN", "tag": "LIGHT WEIGHT BABY!", "quote": "The pain you feel today will be the strength you feel tomorrow.", "image": "/static/images/RONNIE COLEMAN.png"},
-    {"name": "ALEXANDROS THENICS", "tag": "NEVER GIVE UP", "quote": "Keep pushing until you've completely changed yourself.", "image": "/static/images/ALEXANDROS THENICS.png"},
-    {"name": "BOBBY FISCHER", "tag": "CHESS GRANDMASTER", "quote": "My opponents make good moves too. Sometimes I don't take those things into consideration.", "image": "/static/images/BOBBY FISCHER.png"}
+    {"name": "DAVID GOGGINS", "tag": "STAY HARD", "quote": "Don't stop when you're tired, stop when you're done.", "image": "/static/images/david_goggins.png"},
+    {"name": "JOCKO WILLINK", "tag": "DISCIPLINE = FREEDOM", "quote": "Don't expect to be motivated every day. You have to learn to be disciplined.", "image": "/static/images/jocko_willink.png"},
+    {"name": "KOBE BRYANT", "tag": "MAMBA MENTALITY", "quote": "Great things come from hard work and perseverance. No excuses.", "image": "/static/images/kobe_bryant.png"},
+    {"name": "RONNIE COLEMAN", "tag": "LIGHT WEIGHT BABY!", "quote": "The pain you feel today will be the strength you feel tomorrow.", "image": "/static/images/ronnie_coleman.png"},
+    {"name": "ALEXANDROS THENICS", "tag": "NEVER GIVE UP", "quote": "Keep pushing until you've completely changed yourself.", "image": "/static/images/alexandros_thenics.png"},
+    {"name": "BOBBY FISCHER", "tag": "CHESS GRANDMASTER", "quote": "My opponents make good moves too. Sometimes I don't take those things into consideration.", "image": "/static/images/bobby_fischer.png"}
 ]
 
 LAST_SUBMISSION = {}
