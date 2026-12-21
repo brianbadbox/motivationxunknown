@@ -99,11 +99,11 @@
             <!-- CHALLENGE 2: COMPUTER / HACKING APP QUIZ -->
             <div style="background:#050505; border:1px solid #27272a; padding:16px; margin-bottom:20px;">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                    <span style="font-size:11px; font-weight:800; color:#ff003c;">02 // OS &amp; SECOPS APP IDENTIFICATION</span>
+                    <span style="font-size:11px; font-weight:800; color:#ff003c;">02 // FAMOUS MALWARE &amp; SECOPS QUIZ</span>
                     <button type="button" onclick="rollComp()" style="background:transparent; border:1px solid #ff003c; color:#ff003c; padding:4px 10px; font-family:inherit; font-size:10px; font-weight:800; cursor:pointer;">[ROLL_QUESTION]</button>
                 </div>
                 <div id="comp-q" style="font-size:13px; color:#e4e4e7; margin-bottom:10px; line-height:1.5;">Loading question...</div>
-                <input id="comp-ans" type="text" placeholder="Type app name (e.g. nmap, wireshark, cmd)..." onkeypress="if(event.key==='Enter') verifyGate()" style="width:100%; background:#0a0a0c; border:1px solid #ff003c; color:#fff; padding:10px; font-family:inherit; font-size:13px; outline:none;">
+                <input id="comp-ans" type="text" placeholder="Type malware or tool name (e.g. wannacry, mydoom, clutt, nmap)..." onkeypress="if(event.key==='Enter') verifyGate()" style="width:100%; background:#0a0a0c; border:1px solid #ff003c; color:#fff; padding:10px; font-family:inherit; font-size:13px; outline:none;">
             </div>
 
             <div id="gate-err" style="color:#ff003c; font-size:12px; font-weight:800; margin-bottom:12px; display:none;">[!] ACCESS DENIED: Incorrect Math or App Name!</div>
@@ -667,16 +667,18 @@ Type "help" to test Arch SecOps commands.
     
         let mA = 1, mB = 1, cIdx = 0;
         const compBank = [
+            { q: "[RANSOMWARE // 2017] Global crypto-worm that exploited Windows SMBv1 (EternalBlue) and demanded Bitcoin?", a: ["wannacry", "wanna cry"] },
+            { q: "[EMAIL WORM // 2004] Fastest-spreading email worm in history that launched DDoS attacks against SCO Group?", a: ["mydoom", "my doom"] },
+            { q: "[TROJAN // GDI MALWARE] Famous Windows destructive trojan known for screen melting, inverted colors, and Nyan Cat?", a: ["memz", "memz trojan"] },
+            { q: "[GDI MALWARE // WINDOWS] Chaotic Windows GDI trojan famous for flashing rainbow screens, glitch audio, and salt-shaker effects?", a: ["salinewin", "salinewin.exe"] },
+            { q: "[DESTRUCTIVE TROJAN] Modern Windows GDI & MBR wiper malware series known in versions like 4.5 and newer?", a: ["clutt", "clutt4.5", "clutter", "clutt 4.5"] },
+            { q: "[BROWSER TROJAN // 2000s] Classic malicious website/trojan that spawns bouncing smiley windows singing a mocking song?", a: ["youareanidiot", "you are an idiot"] },
+            { q: "[VBS WORM // 2000] Worm spread via email attachments titled \"ILOVEYOU\" that overwrote media and system files?", a: ["iloveyou", "i love you", "love bug"] },
+            { q: "[CYBERWEAPON // 2010] Sophisticated worm engineered to target industrial SCADA/PLC centrifuges?", a: ["stuxnet"] },
+            { q: "[MBR RANSOMWARE // 2016] Ransomware family that overwrites the Master Boot Record (MBR) and displays a flashing skull?", a: ["petya", "notpetya"] },
             { q: "[KALI / BLACKARCH] Popular CLI network scanner used to discover open ports & services on a host?", a: ["nmap", "zenmap"] },
             { q: "[WINDOWS / LINUX] Standard GUI packet analyzer used to capture and inspect network traffic?", a: ["wireshark"] },
-            { q: "[KALI / BLACKARCH] Famous exploitation framework developed by Rapid7 for penetration testing?", a: ["metasploit", "msfconsole", "metasploit framework"] },
-            { q: "[WINDOWS] Built-in Windows tool used to view and edit the system registry database?", a: ["regedit", "registry editor"] },
-            { q: "[WINDOWS / LINUX] Intercepting HTTP proxy tool widely used for web application security testing?", a: ["burpsuite", "burp suite", "burp"] },
-            { q: "[WINDOWS] Classic Windows command-line interpreter (short 3-letter command)?", a: ["cmd", "command prompt"] },
-            { q: "[KALI / BLACKARCH] Fast password cracker tool that utilizes GPU power to crack hashes?", a: ["hashcat"] },
-            { q: "[WINDOWS] Open-source x64/x32 binary debugger for Windows reverse engineering?", a: ["x64dbg", "x32dbg"] },
-            { q: "[KALI / BLACKARCH] Wireless security auditing suite used for monitoring & cracking WEP/WPA?", a: ["aircrack", "aircrack-ng"] },
-            { q: "[BLACKARCH] Default package manager command in Arch & BlackArch Linux to install tools?", a: ["pacman"] }
+            { q: "[KALI / BLACKARCH] Famous exploitation framework developed by Rapid7 for penetration testing?", a: ["metasploit", "msfconsole"] }
         ];
 
         function rollMath() {
