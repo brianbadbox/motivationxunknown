@@ -77,19 +77,6 @@
     </style>
 </head>
 <body>
-<div id="security-gate" style="position:fixed;inset:0;z-index:9999;background:#050505;display:flex;align-items:center;justify-content:center;padding:20px;">
-  <div style="max-width:400px;width:100%;background:#0a0a0c;border:1px solid #00ff41;border-top:4px solid #ff003c;padding:24px;">
-    <div style="font-size:11px;font-weight:900;color:#ff003c;margin-bottom:4px;">[OPERATOR_IDENTIFICATION]</div>
-    <h2 style="font-size:20px;font-weight:900;color:#fff;margin-bottom:14px;">MOTIVATIONXUNKNOWN</h2>
-    <div style="margin-bottom:14px;">
-      <div style="font-size:11px;font-weight:800;color:#00ff41;margin-bottom:6px;">ENTER YOUR NAME</div>
-      <input id="op-name" type="text" placeholder="Type your name..." onkeydown="if(event.key==='Enter'){event.preventDefault();verifyGate();}" style="width:100%;background:#050505;border:1px solid #00ff41;color:#00ff41;padding:10px;font-family:inherit;font-size:14px;outline:none;">
-    </div>
-    <div id="gate-err" style="color:#ff003c;font-size:11px;font-weight:800;margin-bottom:10px;display:none;"></div>
-    <button type="button" onclick="verifyGate()" style="width:100%;background:#00ff41;color:#000;border:none;padding:12px;font-family:inherit;font-size:13px;font-weight:900;cursor:pointer;">[ ENTER WEBSITE ]</button>
-  </div>
-</div>
-
 <header><nav>
         <div class="logo">root@<span>motivationxunknown</span>:~#</div>
         <div class="nav-links"><a href="#war">[01_PAYLOAD_PLAN]</a><a href="#legends">[02_ELITE_NODES]</a><a href="#timer">[03_CRON_TIMER]</a></div>
@@ -413,7 +400,118 @@ Type "help" to test Arch SecOps commands.
                 <div id="cpanel-out" style="padding:16px; font-size:12px; color:#e4e4e7; min-height:130px; white-space:pre-wrap; background:#050505;">root@cpanel-server [~]# Click any cPanel / WHM control button above to inspect server status...</div>
             </div>
         </section>
+    
+        <section id="chess-arena">
+            <div class="sec-head"><h2>08 // Chess Arena: <span>VS Bobby Fischer</span></h2><span class="sub">[GRANDMASTER_AI_ENGINE // WHITE_TO_MOVE]</span></div>
+            <div style="background:#0a0a0c; border:1px solid #00ff41; border-left:4px solid #ff003c; border-radius:8px; padding:24px; display:flex; flex-wrap:wrap; gap:24px; align-items:center; justify-content:center;">
+                <div>
+                    <div id="chess-board" style="display:grid; grid-template-columns:repeat(8, 42px); grid-template-rows:repeat(8, 42px); border:2px solid #00ff41; box-shadow:0 0 20px rgba(0,255,65,0.2);"></div>
+                </div>
+                <div style="flex:1; min-width:260px; max-width:440px;">
+                    <div style="font-size:11px; font-weight:900; color:#ff003c; letter-spacing:1.5px; margin-bottom:6px;">[OPPONENT: BOBBY FISCHER // ELO 2785]</div>
+                    <h3 style="font-size:20px; font-weight:900; color:#fff; margin-bottom:10px;">DEFEAT THE GRANDMASTER</h3>
+                    <div id="fischer-msg" style="background:#050505; border:1px solid #27272a; padding:12px; font-size:12px; color:#00ff41; margin-bottom:14px; min-height:60px;">"I do not believe in psychology. I believe in good moves." — Click a White piece to make your opening move.</div>
+                    <div id="chess-status" style="font-size:12px; color:#a1a1aa; margin-bottom:14px;">Status: Your Turn (White)</div>
+                    <button type="button" onclick="resetChess()" class="btn-red">[ RESET BOARD ]</button>
+                </div>
+            </div>
+        </section>
     </main>
+    <script src="https://cloudflare.com">
+        var game = null, selectedSq = null;
+        var pieceIcons = {
+            p:"♟", r:"♜", n:"♞", b:"♝", q:"♛", k:"♚",
+            P:"♙", R:"♖", N:"♘", B:"♗", Q:"♕", K:"♔"
+        };
+        var fischerQuotes = [
+            "My opponents make good moves too. Sometimes I do not take those things into consideration.",
+            "All that matters on the chessboard is good moves.",
+            "You have to have the fighting spirit. You have to force moves and take chances.",
+            "I like the moment when I break a man's ego.",
+            "Tactics flow from a superior position."
+        ];
+
+        function initChess() {
+            if (typeof Chess === "undefined") return;
+            game = new Chess();
+            selectedSq = null;
+            drawBoard();
+        }
+
+        function drawBoard() {
+            var boardEl = document.getElementById("chess-board");
+            if (!boardEl || !game) return;
+            boardEl.innerHTML = "";
+            var b = game.board();
+            var files = ["a","b","c","d","e","f","g","h"];
+            for (var r = 0; r < 8; r++) {
+                for (var c = 0; c < 8; c++) {
+                    var sq = files[c] + (8 - r);
+                    var cell = document.createElement("div");
+                    var isDark = (r + c) % 2 === 1;
+                    cell.style.cssText = "display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;user-select:none;background:" + (sq === selectedSq ? "#ff003c" : (isDark ? "#0f2912" : "#18181b")) + ";color:" + (b[r][c] && b[r][c].color === "w" ? "#ffffff" : "#00ff41") + ";";
+                    if (b[r][c]) {
+                        var key = b[r][c].color === "w" ? b[r][c].type.toUpperCase() : b[r][c].type;
+                        cell.innerText = pieceIcons[key];
+                    }
+                    cell.onclick = (function(s) { return function() { onSqClick(s); }; })(sq);
+                    boardEl.appendChild(cell);
+                }
+            }
+        }
+
+        function onSqClick(sq) {
+            if (!game || game.game_over() || game.turn() !== "w") return;
+            if (selectedSq) {
+                var move = game.move({ from: selectedSq, to: sq, promotion: "q" });
+                selectedSq = null;
+                drawBoard();
+                if (move) {
+                    updateChessStatus();
+                    if (!game.game_over()) setTimeout(fischerMove, 350);
+                    return;
+                }
+            }
+            var p = game.get(sq);
+            if (p && p.color === "w") {
+                selectedSq = sq;
+                drawBoard();
+            }
+        }
+
+        function fischerMove() {
+            var moves = game.moves({ verbose: true });
+            if (moves.length === 0) return;
+            var best = moves[Math.floor(Math.random() * moves.length)];
+            var vals = { p: 1, n: 3, b: 3, r: 5, q: 9 };
+            var bestScore = -1;
+            moves.forEach(function(m) {
+                var sc = m.captured ? (vals[m.captured] || 1) * 10 : 0;
+                if (m.san.indexOf("+") !== -1) sc += 3;
+                if (m.to === "e5" || m.to === "d5" || m.to === "e4" || m.to === "d4") sc += 2;
+                if (sc > bestScore) { bestScore = sc; best = m; }
+            });
+            game.move(best);
+            drawBoard();
+            document.getElementById("fischer-msg").innerText = "Bobby Fischer played " + best.san + ": \"" + fischerQuotes[Math.floor(Math.random() * fischerQuotes.length)] + "\"";
+            updateChessStatus();
+        }
+
+        function updateChessStatus() {
+            var st = document.getElementById("chess-status");
+            if (game.in_checkmate()) st.innerText = "CHECKMATE! " + (game.turn() === "w" ? "Bobby Fischer Wins!" : "YOU DEFEATED BOBBY FISCHER!");
+            else if (game.in_draw()) st.innerText = "GAME OVER: Draw!";
+            else st.innerText = (game.turn() === "w" ? "Status: Your Turn (White)" : "Status: Bobby Fischer is thinking...") + (game.in_check() ? " [CHECK!]" : "");
+        }
+
+        function resetChess() {
+            if (game) { game.reset(); selectedSq = null; drawBoard(); document.getElementById("chess-status").innerText = "Status: Your Turn (White)"; }
+        }
+
+        window.addEventListener("load", initChess);
+
+    </script>
+
     <script>
         async function newQuote() {
             const r = await fetch("/api/quote");
@@ -649,19 +747,99 @@ Type "help" to test Arch SecOps commands.
 
 
 
-function verifyGate() {
-  var inp = document.getElementById("op-name");
-  var nm = inp ? inp.value.trim() : "";
-  var err = document.getElementById("gate-err");
-  if (!nm) {
-    if (err) { err.innerText = "[!] Please enter your name!"; err.style.display = "block"; }
-    return;
-  }
-  var gate = document.getElementById("security-gate");
-  if (gate) gate.style.display = "none";
-  var logo = document.querySelector(".logo");
-  if (logo) logo.innerHTML = nm.toLowerCase() + "@<span>motivationxunknown</span>:~#";
-}
-</script>
+
+        var game = null, selectedSq = null;
+        var pieceIcons = {
+            p:"♟", r:"♜", n:"♞", b:"♝", q:"♛", k:"♚",
+            P:"♙", R:"♖", N:"♘", B:"♗", Q:"♕", K:"♔"
+        };
+        var fischerQuotes = [
+            "My opponents make good moves too. Sometimes I do not take those things into consideration.",
+            "All that matters on the chessboard is good moves.",
+            "You have to have the fighting spirit. You have to force moves and take chances.",
+            "I like the moment when I break a man's ego.",
+            "Tactics flow from a superior position."
+        ];
+
+        function initChess() {
+            if (typeof Chess === "undefined") return;
+            game = new Chess();
+            selectedSq = null;
+            drawBoard();
+        }
+
+        function drawBoard() {
+            var boardEl = document.getElementById("chess-board");
+            if (!boardEl || !game) return;
+            boardEl.innerHTML = "";
+            var b = game.board();
+            var files = ["a","b","c","d","e","f","g","h"];
+            for (var r = 0; r < 8; r++) {
+                for (var c = 0; c < 8; c++) {
+                    var sq = files[c] + (8 - r);
+                    var cell = document.createElement("div");
+                    var isDark = (r + c) % 2 === 1;
+                    cell.style.cssText = "display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;user-select:none;background:" + (sq === selectedSq ? "#ff003c" : (isDark ? "#0f2912" : "#18181b")) + ";color:" + (b[r][c] && b[r][c].color === "w" ? "#ffffff" : "#00ff41") + ";";
+                    if (b[r][c]) {
+                        var key = b[r][c].color === "w" ? b[r][c].type.toUpperCase() : b[r][c].type;
+                        cell.innerText = pieceIcons[key];
+                    }
+                    cell.onclick = (function(s) { return function() { onSqClick(s); }; })(sq);
+                    boardEl.appendChild(cell);
+                }
+            }
+        }
+
+        function onSqClick(sq) {
+            if (!game || game.game_over() || game.turn() !== "w") return;
+            if (selectedSq) {
+                var move = game.move({ from: selectedSq, to: sq, promotion: "q" });
+                selectedSq = null;
+                drawBoard();
+                if (move) {
+                    updateChessStatus();
+                    if (!game.game_over()) setTimeout(fischerMove, 350);
+                    return;
+                }
+            }
+            var p = game.get(sq);
+            if (p && p.color === "w") {
+                selectedSq = sq;
+                drawBoard();
+            }
+        }
+
+        function fischerMove() {
+            var moves = game.moves({ verbose: true });
+            if (moves.length === 0) return;
+            var best = moves[Math.floor(Math.random() * moves.length)];
+            var vals = { p: 1, n: 3, b: 3, r: 5, q: 9 };
+            var bestScore = -1;
+            moves.forEach(function(m) {
+                var sc = m.captured ? (vals[m.captured] || 1) * 10 : 0;
+                if (m.san.indexOf("+") !== -1) sc += 3;
+                if (m.to === "e5" || m.to === "d5" || m.to === "e4" || m.to === "d4") sc += 2;
+                if (sc > bestScore) { bestScore = sc; best = m; }
+            });
+            game.move(best);
+            drawBoard();
+            document.getElementById("fischer-msg").innerText = "Bobby Fischer played " + best.san + ": \"" + fischerQuotes[Math.floor(Math.random() * fischerQuotes.length)] + "\"";
+            updateChessStatus();
+        }
+
+        function updateChessStatus() {
+            var st = document.getElementById("chess-status");
+            if (game.in_checkmate()) st.innerText = "CHECKMATE! " + (game.turn() === "w" ? "Bobby Fischer Wins!" : "YOU DEFEATED BOBBY FISCHER!");
+            else if (game.in_draw()) st.innerText = "GAME OVER: Draw!";
+            else st.innerText = (game.turn() === "w" ? "Status: Your Turn (White)" : "Status: Bobby Fischer is thinking...") + (game.in_check() ? " [CHECK!]" : "");
+        }
+
+        function resetChess() {
+            if (game) { game.reset(); selectedSq = null; drawBoard(); document.getElementById("chess-status").innerText = "Status: Your Turn (White)"; }
+        }
+
+        window.addEventListener("load", initChess);
+
+    </script>
 </body>
 </html>
