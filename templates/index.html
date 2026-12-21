@@ -78,20 +78,12 @@
 </head>
 <body>
 <div id="security-gate" style="position:fixed;inset:0;z-index:9999;background:#050505;display:flex;align-items:center;justify-content:center;padding:20px;">
-  <div style="max-width:440px;width:100%;background:#0a0a0c;border:1px solid #00ff41;border-top:4px solid #ff003c;padding:24px;">
-    <div style="font-size:11px;font-weight:900;color:#ff003c;margin-bottom:4px;">[ANTI_BOT // HUMAN_VERIFICATION]</div>
-    <h2 style="font-size:20px;font-weight:900;color:#fff;margin-bottom:14px;">VERIFY YOU ARE HUMAN</h2>
-    <div style="margin-bottom:12px;">
-      <div style="font-size:11px;font-weight:800;color:#00ff41;margin-bottom:6px;">01 // ENTER YOUR NAME</div>
-      <input id="op-name" type="text" placeholder="Your Name..." style="width:100%;background:#050505;border:1px solid #27272a;color:#00ff41;padding:10px;font-family:inherit;font-size:13px;">
-    </div>
-    <div style="background:#050505;border:1px solid #27272a;padding:12px;margin-bottom:14px;">
-      <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
-        <span style="font-size:11px;font-weight:800;color:#00ff41;">02 // ANTI-BOT CAPTCHA</span>
-        <button type="button" onclick="rollCaptcha()" style="background:#00ff41;color:#000;border:none;padding:2px 8px;font-family:inherit;font-size:10px;font-weight:900;cursor:pointer;">[ROLL]</button>
-      </div>
-      <div id="cap-q" style="font-size:14px;font-weight:800;color:#fff;margin-bottom:8px;"></div>
-      <input id="cap-ans" type="text" placeholder="Type answer..." onkeypress="if(event.key==='Enter') verifyGate()" style="width:100%;background:#0a0a0c;border:1px solid #00ff41;color:#00ff41;padding:9px;font-family:inherit;font-size:13px;">
+  <div style="max-width:400px;width:100%;background:#0a0a0c;border:1px solid #00ff41;border-top:4px solid #ff003c;padding:24px;">
+    <div style="font-size:11px;font-weight:900;color:#ff003c;margin-bottom:4px;">[OPERATOR_IDENTIFICATION]</div>
+    <h2 style="font-size:20px;font-weight:900;color:#fff;margin-bottom:14px;">MOTIVATIONXUNKNOWN</h2>
+    <div style="margin-bottom:14px;">
+      <div style="font-size:11px;font-weight:800;color:#00ff41;margin-bottom:6px;">ENTER YOUR NAME</div>
+      <input id="op-name" type="text" placeholder="Type your name..." onkeypress="if(event.key==='Enter') verifyGate()" style="width:100%;background:#050505;border:1px solid #00ff41;color:#00ff41;padding:10px;font-family:inherit;font-size:14px;outline:none;">
     </div>
     <div id="gate-err" style="color:#ff003c;font-size:11px;font-weight:800;margin-bottom:10px;display:none;"></div>
     <button type="button" onclick="verifyGate()" style="width:100%;background:#00ff41;color:#000;border:none;padding:12px;font-family:inherit;font-size:13px;font-weight:900;cursor:pointer;">[ ENTER WEBSITE ]</button>
@@ -654,41 +646,15 @@ Type "help" to test Arch SecOps commands.
         
 
 
-let mA = 1, mB = 1, capMode = 0, vIdx = 0;
-const vBank = [
-  { q: "Ransomware 2017 exploiting EternalBlue?", a: ["wannacry"] },
-  { q: "Fastest email worm 2004?", a: ["mydoom"] },
-  { q: "Chaotic Windows GDI rainbow trojan?", a: ["salinewin"] },
-  { q: "Destructive Windows trojan v4.5?", a: ["clutt", "clutt4.5"] },
-  { q: "Standard CLI port scanner in Kali?", a: ["nmap"] }
-];
-function rollCaptcha() {
-  capMode = Math.floor(Math.random() * 2);
-  const qEl = document.getElementById("cap-q");
-  document.getElementById("cap-ans").value = "";
-  if (capMode === 0) {
-    mA = Math.floor(Math.random() * 10) + 1;
-    mB = Math.floor(Math.random() * 10) + 1;
-    qEl.innerText = "Calculate: " + mA + " x " + mB + " = ?";
-  } else {
-    vIdx = Math.floor(Math.random() * vBank.length);
-    qEl.innerText = "Identify: " + vBank[vIdx].q;
-  }
-}
+
 function verifyGate() {
   const nm = document.getElementById("op-name").value.trim();
-  const ans = document.getElementById("cap-ans").value.trim().toLowerCase();
   const err = document.getElementById("gate-err");
   if (!nm) { err.innerText = "[!] Please enter your name!"; err.style.display = "block"; return; }
-  const ok = (capMode === 0) ? (parseInt(ans, 10) === mA * mB) : vBank[vIdx].a.includes(ans);
-  if (!ok) { err.innerText = "[!] Anti-Bot Captcha failed! Try again."; err.style.display = "block"; rollCaptcha(); return; }
-  localStorage.removeItem("mxu_human_name");
   document.getElementById("security-gate").style.display = "none";
   const logo = document.querySelector(".logo");
   if (logo) logo.innerHTML = nm.toLowerCase() + "@motivationxunknown:~#";
 }
-localStorage.removeItem("mxu_human_name");
-rollCaptcha();
 
 </script>
 </body>
