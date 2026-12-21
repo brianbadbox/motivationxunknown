@@ -70,5 +70,16 @@ def ai_response():
 def google_verify():
     return render_template("googlef56544d8b23e3867.html")
 
+
+@app.route("/sitemap.xml")
+def sitemap():
+    xml = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://motivationxunknown.vercel.app/</loc><priority>1.0</priority></url></urlset>'
+    return app.response_class(xml, mimetype="application/xml")
+
+@app.route("/robots.txt")
+def robots():
+    txt = "User-agent: *\nAllow: /\nSitemap: https://motivationxunknown.vercel.app/sitemap.xml"
+    return app.response_class(txt, mimetype="text/plain")
+
 if __name__ == "__main__":
     app.run(debug=True, host="0.0.0.0", port=80)
