@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>motivationxunknown // STAY HARD</title>
+    <meta name="description" content="motivationxunknown - Built by The Unknown. If you can do it, do it. If you can't, do it harder. Featuring David Goggins, Kali & BlackArch terminals, and SecOps arsenal.">
+    <meta name="keywords" content="motivationxunknown, stay hard, david goggins, kali linux, blackarch, the unknown">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+        body {
+            background-color: #050505;
+            color: #00ff41;
+            font-family: "Courier New", Courier, monospace;
+            line-height: 1.5;
+            background-image: radial-gradient(#0f2912 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        /* CRT Scanline effect */
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+            z-index: 100;
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+        header { position: sticky; top: 0; z-index: 50; background: #080808; border-bottom: 1px solid #00ff41; }
+        nav { padding: 12px 24px; max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 18px; font-weight: 900; color: #00ff41; text-shadow: 0 0 8px rgba(0, 255, 65, 0.6); }
+        .logo span { color: #ff003c; text-shadow: 0 0 8px rgba(255, 0, 60, 0.7); }
+        .nav-links { display: flex; gap: 18px; }
+        .nav-links a { color: #a1a1aa; text-decoration: none; font-size: 12px; font-weight: 700; text-transform: uppercase; }
+        .nav-links a:hover { color: #00ff41; text-shadow: 0 0 6px #00ff41; }
+        main { max-width: 1120px; margin: 0 auto; padding: 40px 24px; }
+        section { margin-bottom: 70px; }
+        .sys-bar { font-size: 11px; color: #ff003c; border: 1px solid #ff003c; background: rgba(255, 0, 60, 0.08); padding: 6px 12px; display: inline-block; margin-bottom: 16px; letter-spacing: 1px; }
+        .hero { text-align: center; }
+        .hero h1 { font-size: 38px; font-weight: 900; line-height: 1.2; text-transform: uppercase; color: #ffffff; text-shadow: 2px 0 #ff003c, -2px 0 #00ff41; margin-bottom: 14px; }
+        .hero h1 span { color: #00ff41; }
+        .quote-box { max-width: 740px; margin: 24px auto 0; background: #0a0a0c; border: 1px solid #00ff41; box-shadow: 0 0 20px rgba(0, 255, 65, 0.12); padding: 28px; }
+        .quote-text { font-size: 19px; font-weight: 700; color: #e4e4e7; margin-bottom: 10px; }
+        .quote-author { font-size: 12px; font-weight: 800; letter-spacing: 2px; color: #ff003c; margin-bottom: 20px; }
+        .btn-hack { background: transparent; color: #00ff41; border: 1px solid #00ff41; padding: 11px 22px; font-family: inherit; font-weight: 800; font-size: 12px; text-transform: uppercase; cursor: pointer; transition: 0.2s; }
+        .btn-hack:hover { background: #00ff41; color: #000; box-shadow: 0 0 15px #00ff41; }
+        .btn-red { background: #ff003c; color: #fff; border: 1px solid #ff003c; padding: 12px 24px; font-family: inherit; font-weight: 900; font-size: 12px; text-transform: uppercase; cursor: pointer; transition: 0.2s; }
+        .btn-red:hover { background: transparent; color: #ff003c; box-shadow: 0 0 15px #ff003c; }
+        .sec-head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px dashed #00ff41; padding-bottom: 10px; margin-bottom: 24px; }
+        .sec-head h2 { font-size: 22px; font-weight: 900; text-transform: uppercase; color: #fff; }
+        .sec-head h2 span { color: #ff003c; }
+        .sec-head span.sub { font-size: 11px; color: #00ff41; }
+        .war-form { background: #0a0a0c; border: 1px solid #27272a; border-left: 3px solid #ff003c; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+        .week-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; }
+        .day-card { background: #050505; border: 1px solid #27272a; padding: 10px; }
+        .day-card.done { border-color: #00ff41; box-shadow: inset 0 0 10px rgba(0, 255, 65, 0.15); }
+        .day-top { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 11px; font-weight: 900; color: #ff003c; }
+        .day-card.done .day-top { color: #00ff41; }
+        .day-input { width: 100%; height: 70px; background: #0a0a0c; border: 1px solid #1f1f23; color: #00ff41; padding: 6px; font-size: 12px; font-family: inherit; resize: none; }
+        .day-input:focus { outline: none; border-color: #00ff41; }
+        .f-group label { display: block; font-size: 11px; font-weight: 800; text-transform: uppercase; color: #00ff41; margin-bottom: 6px; }
+        .f-group input { width: 100%; background: #050505; border: 1px solid #27272a; color: #00ff41; padding: 10px 12px; font-family: inherit; font-size: 13px; }
+        .f-group input:focus { outline: none; border-color: #ff003c; }
+        .grid-legends { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .card { background: #0a0a0c; border: 1px solid #27272a; transition: 0.2s; }
+        .card:hover { border-color: #00ff41; box-shadow: 0 0 15px rgba(0, 255, 65, 0.2); }
+        .card-img { width: 100%; height: 210px; background: #000; position: relative; border-bottom: 1px solid #1f1f23; }
+        .card-img img { width: 100%; height: 100%; object-fit: contain; background: #000; filter: grayscale(100%) contrast(125%); transition: 0.3s; }
+        .card:hover .card-img img { filter: grayscale(0%) contrast(110%); }
+        .card-tag { position: absolute; bottom: 8px; left: 10px; background: #ff003c; color: #fff; font-size: 10px; font-weight: 800; padding: 2px 8px; }
+        .card-body { padding: 16px; }
+        .card-name { font-size: 17px; font-weight: 900; color: #fff; margin-bottom: 6px; }
+        .card-quote { font-size: 12px; color: #a1a1aa; }
+        .timer-box { background: #0a0a0c; border: 1px solid #ff003c; padding: 28px; text-align: center; max-width: 420px; margin: 0 auto; }
+        .timer-val { font-size: 54px; font-weight: 900; color: #00ff41; text-shadow: 0 0 12px rgba(0, 255, 65, 0.5); margin: 12px 0; }
+    </style>
+</head>
+<body>
+    <header><nav>
+        <div class="logo">root@<span>motivationxunknown</span>:~#</div>
+        <div class="nav-links"><a href="#war">[01_PAYLOAD_PLAN]</a><a href="#legends">[02_ELITE_NODES]</a><a href="#timer">[03_CRON_TIMER]</a></div>
+    </nav></header>
+    <main>
+        <section class="hero">
+            <div class="sys-bar">[!] SYSTEM: KALI_LINUX // BLACKARCH_REPO // ANONYMOUS_PROTOCOL ACTIVE</div>
+            <h1>IF YOU CAN DO IT, DO IT.<br><span>IF YOU CAN'T, EXPLOIT HARDER.</span></h1>
+            <div class="quote-box">
+                <div id="q-text" class="quote-text">&gt; "{{ initial_quote.text }}"</div>
+                <div id="q-auth" class="quote-author">[SOURCE: {{ initial_quote.author }}]</div>
+                <button onclick="newQuote()" class="btn-hack">./generate_quote.sh</button>
+            </div>
+        </section>
+
+        
+        
+        <section id="unknown-profile">
+            <div class="sec-head"><h2>00A // Subject <span>Dossier: UNKNOWN</span></h2><span class="sub">[CLASSIFIED_ARCHIVE // MOTIVATIONXUNKNOWN]</span></div>
+            <div style="background:#0a0a0c; border:1px solid #00ff41; border-left:4px solid #ff003c; padding:24px; display:flex; flex-wrap:wrap; gap:24px; align-items:center; box-shadow:0 0 20px rgba(0,255,65,0.1);">
+                <img src="/static/images/unknown.png" alt="Unknown Profile" style="width:160px; height:160px; object-fit:cover; border:1px solid #ff003c; background:#000;">
+                <div style="flex:1; min-width:260px; display:flex; flex-direction:column; gap:10px;">
+                    <div style="font-size:11px; color:#a1a1aa;">https://motivationxunknown.com &rsaquo; dossier &rsaquo; The_Unknown</div>
+                    <h3 style="font-size:24px; font-weight:900; color:#00ff41;">The Unknown (Founder &amp; Silent Architect)</h3>
+                    
+                    <div style="background:#050505; border:1px solid #ff003c; padding:10px 14px; border-radius:4px;">
+                        <div style="font-size:10px; font-weight:900; color:#ff003c; letter-spacing:1.5px; margin-bottom:4px;">[PRIORITY_01 // TOP SECRET - MORSE CODE]</div>
+                        <div style="font-size:15px; font-weight:900; color:#ffffff; letter-spacing:2px;">... - .- -.-- / .... .- .-. -.. / -.. --- / .. - / .... .- .-. -.. . .-.</div>
+                    </div>
+
+                    <div style="background:#050505; border:1px solid #00ff41; padding:10px 14px; border-radius:4px;">
+                        <div style="font-size:10px; font-weight:900; color:#00ff41; letter-spacing:1.5px; margin-bottom:4px;">[PRIORITY_02 // SYSTEM - MACHINE &amp; SOURCE CODE]</div>
+                        <div style="font-size:12px; color:#00ff41; font-weight:700;">01001110 01001111 00100000 01000101 01011000 01000011 01010101 01010011 01000101 01010011</div>
+                        <div style="font-size:12px; color:#a1a1aa; margin-top:4px;"><code>while(alive) { execute(); if(limit_reached) { do_it_harder(); } }</code></div>
+                    </div>
+
+                    <div style="font-size:13px; color:#d4d4d8; padding-top:2px;">
+                        <span style="color:#71717a; font-size:11px; font-weight:800;">[PRIORITY_03 // PUBLIC]:</span> <em>"Work in silence. Let your discipline, relentless execution, and results speak for themselves."</em>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="terminals">
+            <div class="sec-head"><h2>00 // Dual <span>Live Terminals</span> &amp; Sources</h2><span class="sub">[BEGINNER_ACCESS_SHELL // TYPE "help"]</span></div>
+            
+            <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:20px;">
+                <a href="https://kali.org" target="_blank" style="background:#0a0a0c; border:1px solid #00ff41; color:#00ff41; padding:6px 12px; font-size:11px; font-weight:800; text-decoration:none;">[SRC: KALI_TOOLS_REPO]</a>
+                <a href="https://blackarch.org" target="_blank" style="background:#0a0a0c; border:1px solid #ff003c; color:#ff003c; padding:6px 12px; font-size:11px; font-weight:800; text-decoration:none;">[SRC: BLACKARCH_2800+_TOOLS]</a>
+                <a href="https://github.com" target="_blank" style="background:#0a0a0c; border:1px solid #00ff41; color:#00ff41; padding:6px 12px; font-size:11px; font-weight:800; text-decoration:none;">[SRC: FLIPPER_GITHUB]</a>
+                <a href="https://nmap.org" target="_blank" style="background:#0a0a0c; border:1px solid #ff003c; color:#ff003c; padding:6px 12px; font-size:11px; font-weight:800; text-decoration:none;">[SRC: NMAP_MANUAL]</a>
+                <a href="https://cpanel.net" target="_blank" style="background:#0a0a0c; border:1px solid #ff7b00; color:#ff7b00; padding:6px 12px; font-size:11px; font-weight:800; text-decoration:none;">[SRC: CPANEL_SERVER_DOCS]</a>
+            </div>
+
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:20px;">
+                <!-- KALI LINUX TERMINAL -->
+                <div style="background:#050505; border:1px solid #00ff41; border-radius:8px; overflow:hidden; box-shadow:0 0 15px rgba(0,255,65,0.1);">
+                    <div style="background:#0f1f12; padding:8px 14px; border-bottom:1px solid #00ff41; display:flex; justify-content:space-between; font-size:11px; font-weight:900; color:#00ff41;">
+                        <span>┌──(guest㉿kali)-[~]</span>
+                        <span>[DEBIAN_BASED]</span>
+                    </div>
+                    <div id="kali-out" style="height:220px; overflow-y:auto; padding:12px; font-size:12px; color:#d4d4d8; white-space:pre-wrap;">Kali GNU/Linux Rolling [Beginner Sandbox]
+Type "help" to see available commands.
+</div>
+                    <div style="display:flex; padding:8px 12px; border-top:1px solid #1f1f23; background:#080808;">
+                        <span style="color:#00ff41; font-size:12px; font-weight:900; margin-right:8px;">$</span>
+                        <input id="kali-in" type="text" placeholder="type help, ls, neofetch, whoami..." onkeypress="runCmd(event, 'kali')" style="flex:1; background:transparent; border:none; color:#00ff41; font-family:inherit; font-size:12px; outline:none;">
+                    </div>
+                </div>
+
+                <!-- BLACKARCH LINUX TERMINAL -->
+                <div style="background:#050505; border:1px solid #ff003c; border-radius:8px; overflow:hidden; box-shadow:0 0 15px rgba(255,0,60,0.12);">
+                    <div style="background:#24080e; padding:8px 14px; border-bottom:1px solid #ff003c; display:flex; justify-content:space-between; font-size:11px; font-weight:900; color:#ff003c;">
+                        <span>[guest@blackarch ~]#</span>
+                        <span>[ARCH_SECOPS]</span>
+                    </div>
+                    <div id="arch-out" style="height:220px; overflow-y:auto; padding:12px; font-size:12px; color:#d4d4d8; white-space:pre-wrap;">BlackArch Linux Security Arsenal [Beginner Sandbox]
+Type "help" to test Arch SecOps commands.
+</div>
+                    <div style="display:flex; padding:8px 12px; border-top:1px solid #1f1f23; background:#080808;">
+                        <span style="color:#ff003c; font-size:12px; font-weight:900; margin-right:8px;">#</span>
+                        <input id="arch-in" type="text" placeholder="type help, pacman, nmap, stayhard..." onkeypress="runCmd(event, 'arch')" style="flex:1; background:transparent; border:none; color:#ff003c; font-family:inherit; font-size:12px; outline:none;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="war">
+            <div class="sec-head"><h2>01 // Weekly <span>Root Payload</span></h2><span class="sub">[SUN - SAT] -&gt; STDOUT TERMINAL &amp; AI_SHELL</span></div>
+            <form action="/submit-mission" method="POST" target="_blank" class="war-form">
+                <div class="week-grid">
+                    <div class="day-card"><div class="day-top"><span>SUN_00</span><input type="checkbox" onchange="this.closest('.day-card').classList.toggle('done',this.checked)"></div><textarea name="sunday" class="day-input" placeholder="> inject sunday task..."></textarea></div>
+                    <div class="day-card"><div class="day-top"><span>MON_01</span><input type="checkbox" onchange="this.closest('.day-card').classList.toggle('done',this.checked)"></div><textarea name="monday" class="day-input" placeholder="> inject monday task..."></textarea></div>
+                    <div class="day-card"><div class="day-top"><span>TUE_02</span><input type="checkbox" onchange="this.closest('.day-card').classList.toggle('done',this.checked)"></div><textarea name="tuesday" class="day-input" placeholder="> inject tuesday task..."></textarea></div>
+                    <div class="day-card"><div class="day-top"><span>WED_03</span><input type="checkbox" onchange="this.closest('.day-card').classList.toggle('done',this.checked)"></div><textarea name="wednesday" class="day-input" placeholder="> inject wednesday task..."></textarea></div>
+                    <div class="day-card"><div class="day-top"><span>THU_04</span><input type="checkbox" onchange="this.closest('.day-card').classList.toggle('done',this.checked)"></div><textarea name="thursday" class="day-input" placeholder="> inject thursday task..."></textarea></div>
+                    <div class="day-card"><div class="day-top"><span>FRI_05</span><input type="checkbox" onchange="this.closest('.day-card').classList.toggle('done',this.checked)"></div><textarea name="friday" class="day-input" placeholder="> inject friday task..."></textarea></div>
+                    <div class="day-card"><div class="day-top"><span>SAT_06</span><input type="checkbox" onchange="this.closest('.day-card').classList.toggle('done',this.checked)"></div><textarea name="saturday" class="day-input" placeholder="> inject saturday task..."></textarea></div>
+                </div>
+                <div class="f-group"><label>&gt; ENTER ALIAS / CODENAME (e.g. Bjorka / Brian):</label><input type="text" name="name" placeholder="root_operator" required></div>
+                <div class="f-group"><label>&gt; PRIMARY TARGET OBJECTIVE:</label><input type="text" name="goal" placeholder="Master Linux Security &amp; Physical Discipline" required></div>
+                <div class="f-group"><label>&gt; VULNERABILITY / EXCUSE TO PATCH:</label><input type="text" name="excuse" placeholder="Procrastination &amp; Fatigue" required></div>
+                <div><button type="submit" class="btn-red">[ EXECUTE &amp; SEND TO TERMINAL ]</button></div>
+            </form>
+        </section>
+
+        <section id="legends">
+            <div class="sec-head"><h2>02 // Elite <span>Mindset Nodes</span></h2><span class="sub">[VERIFIED_OPERATORS]</span></div>
+            <div class="grid-legends">
+                {% for person in legends %}
+                <div class="card">
+                    <div class="card-img"><img src="{{ person.image }}" alt="{{ person.name }}"><span class="card-tag">{{ person.tag }}</span></div>
+                    <div class="card-body"><div class="card-name">&gt; {{ person.name }}</div><div class="card-quote">"{{ person.quote }}"</div></div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section id="timer">
+            <div class="sec-head"><h2>03 // Deep <span>Execution Timer</span></h2><span class="sub">[NO_DISTRACTIONS]</span></div>
+            <div class="timer-box">
+                <div style="font-size:11px;color:#ff003c;font-weight:800;">[LOCKDOWN_SESSION: 25:00]</div>
+                <div id="t-val" class="timer-val">25:00</div>
+                <button onclick="startT()" class="btn-hack">START</button>
+                <button onclick="resetT()" class="btn-red" style="padding:11px 22px;">RESET</button>
+            </div>
+        </section>
+    
+        <section id="arsenal">
+            <div class="sec-head"><h2>04 // SecOps <span>Hardware &amp; Tools</span></h2><span class="sub">[AUTHORIZED_RESEARCH_ONLY]</span></div>
+            <div class="grid-legends">
+                <div class="card">
+                    <div class="card-img"><img src="/static/images/flipper.png" alt="Flipper Zero and Flipper One"><span class="card-tag">SUB-1GHZ // ARM LINUX</span></div>
+                    <div class="card-body">
+                        <div class="card-name">&gt; FLIPPER ZERO &amp; FLIPPER ONE</div>
+                        <div class="card-quote">Portable multi-tools for hardware research, RFID/NFC/Sub-GHz analysis, and open ARM Linux network auditing.</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img"><img src="/static/images/hackrf_one.png" alt="HackRF One"><span class="card-tag">SDR RADIO</span></div>
+                    <div class="card-body">
+                        <div class="card-name">&gt; HACKRF ONE</div>
+                        <div class="card-quote">Software Defined Radio peripheral capable of transmission or reception of radio signals from 1 MHz to 6 GHz.</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img"><img src="/static/images/usb_killer.png" alt="USB Killer"><span class="card-tag">HARDWARE SURGE TEST</span></div>
+                    <div class="card-body">
+                        <div class="card-name">&gt; USB KILLER</div>
+                        <div class="card-quote">High-voltage USB surge testing device used by hardware engineers to audit port protection and ESD resilience.</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img"><img src="/static/images/rubber_ducky.png" alt="USB Rubber Ducky"><span class="card-tag">HID AUDIT</span></div>
+                    <div class="card-body">
+                        <div class="card-name">&gt; USB RUBBER DUCKY</div>
+                        <div class="card-quote">Keystroke injection tool disguised as a flash drive to audit endpoint USB security and automate terminal payloads.</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img"><img src="/static/images/wifi_pineapple.png" alt="WiFi Pineapple"><span class="card-tag">WIRELESS AUDIT</span></div>
+                    <div class="card-body">
+                        <div class="card-name">&gt; WIFI PINEAPPLE</div>
+                        <div class="card-quote">Wireless auditing platform for authorized network penetration testing and rogue access point detection.</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img"><img src="/static/images/kali_blackarch.png" alt="Kali and BlackArch"><span class="card-tag">SECOPS OS</span></div>
+                    <div class="card-body">
+                        <div class="card-name">&gt; KALI &amp; BLACKARCH LINUX</div>
+                        <div class="card-quote">Penetration testing distributions packed with thousands of open-source security auditing tools.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    
+        <section id="tools">
+            <div class="sec-head"><h2>05 // OS, Mobile &amp; <span>SecOps Tools</span></h2><span class="sub">[NETWORK_AUDIT &amp; ENVIRONMENTS]</span></div>
+            <div class="grid-legends">
+                <div class="card">
+                    <div class="card-body">
+                        <div style="color:#00ff41; font-size:11px; font-weight:800; margin-bottom:4px;">[NETWORK RECON]</div>
+                        <div class="card-name">&gt; NMAP &amp; ZENMAP</div>
+                        <div class="card-quote">Network discovery and security auditing utility (CLI &amp; GUI) to map open ports, services, and host OS.</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div style="color:#00ff41; font-size:11px; font-weight:800; margin-bottom:4px;">[PACKET &amp; WEB AUDIT]</div>
+                        <div class="card-name">&gt; WIRESHARK &amp; NIKTO</div>
+                        <div class="card-quote">Deep packet inspection analyzer and open-source web server scanner for finding misconfigurations.</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div style="color:#ff003c; font-size:11px; font-weight:800; margin-bottom:4px;">[SECURITY DISTROS]</div>
+                        <div class="card-name">&gt; KALI, BLACKARCH &amp; PARROT OS</div>
+                        <div class="card-quote">Specialized Debian and Arch-based Linux distributions engineered for penetration testing and forensics.</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div style="color:#00ff41; font-size:11px; font-weight:800; margin-bottom:4px;">[DAILY DESKTOP LINUX]</div>
+                        <div class="card-name">&gt; LINUX MINT &amp; UBUNTU</div>
+                        <div class="card-quote">Stable, user-friendly Linux environments ideal for daily coding, server management, and custom tool builds.</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div style="color:#ff003c; font-size:11px; font-weight:800; margin-bottom:4px;">[ANDROID ENVIRONMENT]</div>
+                        <div class="card-name">&gt; TERMUX &amp; KALI NETHUNTER</div>
+                        <div class="card-quote">Linux terminal emulator and mobile penetration testing platform bringing CLI tools directly to Android devices.</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div style="color:#ff003c; font-size:11px; font-weight:800; margin-bottom:4px;">[APPLE / iOS ENVIRONMENT]</div>
+                        <div class="card-name">&gt; iSH SHELL &amp; UTM</div>
+                        <div class="card-quote">Alpine Linux usermode shell and virtual machine host enabling Linux CLI utilities on iOS and iPadOS.</div>
+                    </div>
+                </div>
+            
+                <div class="card">
+                    <div class="card-body">
+                        <div style="color:#ff7b00; font-size:11px; font-weight:800; margin-bottom:4px;">[SERVER &amp; WEB HOSTING PANEL]</div>
+                        <div class="card-name">&gt; cPANEL &amp; WHM</div>
+                        <div class="card-quote">Industry-standard Linux web hosting control panel for managing domains, databases, server security, and web deployments.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="labs">
+            <div class="sec-head"><h2>06 // Ethical Hacking <span>Labs &amp; Guides</span></h2><span class="sub">[SAFE_PRACTICE_ENVIRONMENTS]</span></div>
+            <div class="grid-legends">
+                <div class="card">
+                    <div class="card-body">
+                        <div style="color:#00ff41; font-size:11px; font-weight:800; margin-bottom:4px;">[INTERACTIVE ROOMS]</div>
+                        <div class="card-name">&gt; TRYHACKME &amp; HACK THE BOX</div>
+                        <div class="card-quote">Guided cybersecurity training rooms and legal virtual machines to practice Linux, Nmap, and defense skills.</div>
+                        <a href="https://tryhackme.com" target="_blank" style="display:inline-block; margin-top:10px; color:#00ff41; font-size:11px; font-weight:800;">[ACCESS_LABS -&gt;]</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div style="color:#00ff41; font-size:11px; font-weight:800; margin-bottom:4px;">[WEB SECURITY ACADEMY]</div>
+                        <div class="card-name">&gt; PORTSWIGGER ACADEMY</div>
+                        <div class="card-quote">Free interactive labs and documentation covering web vulnerabilities, HTTP proxies, and secure coding.</div>
+                        <a href="https://portswigger.net" target="_blank" style="display:inline-block; margin-top:10px; color:#00ff41; font-size:11px; font-weight:800;">[START_TRAINING -&gt;]</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div style="color:#00ff41; font-size:11px; font-weight:800; margin-bottom:4px;">[LINUX &amp; CLI WARGAMES]</div>
+                        <div class="card-name">&gt; OVERTHEWIRE BANDIT</div>
+                        <div class="card-quote">Step-by-step terminal wargames designed to master Linux commands, SSH, permissions, and shell scripting.</div>
+                        <a href="https://overthewire.org" target="_blank" style="display:inline-block; margin-top:10px; color:#00ff41; font-size:11px; font-weight:800;">[LAUNCH_SHELL -&gt;]</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    
+        <section id="cpanel-panel">
+            <div class="sec-head"><h2>07 // cPanel &amp; WHM <span>Server Control</span></h2><span class="sub">[HOSTING_ADMIN_SIMULATOR // ROOT_ACCESS]</span></div>
+            <div style="background:#0a0a0c; border:1px solid #ff7b00; border-radius:8px; overflow:hidden; box-shadow:0 0 18px rgba(255,123,0,0.15);">
+                <div style="background:#1f1205; padding:10px 16px; border-bottom:1px solid #ff7b00; display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:900; color:#ff7b00;">
+                    <span>cPanel &amp; WHM v118.0 // Server: motivationxunknown.com (192.168.1.15)</span>
+                    <span style="color:#00ff41;">[STATUS: ONLINE]</span>
+                </div>
+                <div style="padding:16px; display:flex; flex-wrap:wrap; gap:10px; border-bottom:1px solid #1f1f23; background:#080808;">
+                    <button onclick="runCpanel('status')" style="background:transparent; border:1px solid #ff7b00; color:#ff7b00; padding:7px 12px; font-family:inherit; font-size:11px; font-weight:800; cursor:pointer;">[CHECK_SERVICES]</button>
+                    <button onclick="runCpanel('ssl')" style="background:transparent; border:1px solid #00ff41; color:#00ff41; padding:7px 12px; font-family:inherit; font-size:11px; font-weight:800; cursor:pointer;">[AUTOSSL_CERT]</button>
+                    <button onclick="runCpanel('domains')" style="background:transparent; border:1px solid #ff7b00; color:#ff7b00; padding:7px 12px; font-family:inherit; font-size:11px; font-weight:800; cursor:pointer;">[LIST_DOMAINS]</button>
+                    <button onclick="runCpanel('whm')" style="background:transparent; border:1px solid #ff003c; color:#ff003c; padding:7px 12px; font-family:inherit; font-size:11px; font-weight:800; cursor:pointer;">[WHMAPI1_SUMMARY]</button>
+                </div>
+                <div id="cpanel-out" style="padding:16px; font-size:12px; color:#e4e4e7; min-height:130px; white-space:pre-wrap; background:#050505;">root@cpanel-server [~]# Click any cPanel / WHM control button above to inspect server status...</div>
+            </div>
+        </section>
+    </main>
+    <script>
+        async function newQuote() {
+            const r = await fetch("/api/quote");
+            const d = await r.json();
+            document.getElementById("q-text").innerText = '> "' + d.text + '"';
+            document.getElementById("q-auth").innerText = "[SOURCE: " + d.author + "]";
+        }
+        let t = 1500, iv = null;
+        function upd() {
+            document.getElementById("t-val").innerText = String(Math.floor(t/60)).padStart(2,"0") + ":" + String(t%60).padStart(2,"0");
+        }
+        function startT() {
+            if (!iv) iv = setInterval(() => {
+                if (t > 0) { t--; upd(); }
+                else { clearInterval(iv); iv = null; alert("[!] SESSION COMPLETE. STAY HARD."); }
+            }, 1000);
+        }
+        function resetT() { clearInterval(iv); iv = null; t = 1500; upd(); }
+    
+        function runCmd(e, osType) {
+            if (e.key !== "Enter") return;
+            const inp = document.getElementById(osType + "-in");
+            const out = document.getElementById(osType + "-out");
+            const raw = inp.value.trim();
+            if (!raw) return;
+            const cmd = raw.toLowerCase();
+            const prompt = osType === "kali" ? "guest@kali:~$ " : "[guest@blackarch ~]# ";
+            let reply = "";
+
+            if (cmd === "clear") { out.innerText = ""; inp.value = ""; return; }
+            else if (cmd === "help") {
+                reply = "Available beginner commands:\n  help      - Show this command list\n  whoami    - Display current operator privilege\n  ls        - List local payloads & tools\n  neofetch  - Show OS system specifications\n  nmap      - Simulate safe port discovery on localhost\n  stayhard  - Trigger David Goggins override\n  clear     - Clear terminal screen";
+            } else if (cmd === "whoami") {
+                reply = osType === "kali" ? "guest (Beginner Access - Ready to Grind)" : "blackarch_initiate (Access Level: 01)";
+            } else if (cmd === "ls") {
+                reply = "war_plan.sh   flipper_one.bin   david_goggins.txt   nmap_scan.log";
+            } else if (cmd === "neofetch") {
+                reply = osType === "kali"
+                    ? "OS: Kali Linux Rolling x86_64\nKernel: 6.x-kali-amd64\nShell: zsh / bash\nTools: 600+ Pentest Utilities"
+                    : "OS: BlackArch Linux x86_64\nKernel: Arch Hardened\nPackages: 2800+ Security Tools\nStatus: ARMED";
+            } else if (cmd.startsWith("nmap")) {
+                reply = "Starting Nmap 7.94 ( https://nmap.org )\nScanning 127.0.0.1 [1000 ports]\nPORT     STATE SERVICE\n80/tcp   open  http (motivationxunknown.com)\nNmap done: 1 IP address (1 host up) scanned in 0.14 seconds";
+            } else if (cmd === "stayhard") {
+                reply = "[!] WHO IS GONNA CARRY THE BOATS?! IF YOU CAN DO IT, DO IT. IF YOU CAN'T, DO IT HARDER!";
+            } else {
+                reply = "bash: " + raw + ": command not found (type 'help' for beginner commands)";
+            }
+
+            out.innerText += "\n" + prompt + raw + "\n" + reply + "\n";
+            out.scrollTop = out.scrollHeight;
+            inp.value = "";
+        }
+
+    
+        function runCpanel(action) {
+            const out = document.getElementById("cpanel-out");
+            if (action === "status") {
+                out.innerText = "root@cpanel-server [~]# /scripts/restartsrv_httpd --status\n[OK] Apache/Flask Web Server (Port 80) : RUNNING\n[OK] MySQL / MariaDB Database        : ACTIVE\n[OK] Exim Mail & cPHulk BruteForce   : PROTECTED";
+            } else if (action === "ssl") {
+                out.innerText = "root@cpanel-server [~]# /usr/local/cpanel/bin/autossl_check --user=brian\n[+] Domain: motivationxunknown.com\n[+] Issuer: cPanel, Inc. Certification Authority\n[+] Status: TLS 1.3 / HTTPS Valid & Active";
+            } else if (action === "domains") {
+                out.innerText = "root@cpanel-server [~]# whmapi1 get_domain_info\n- Primary Domain : motivationxunknown.com\n- Document Root  : /home/brian/web-motivasi\n- Python App     : app.py (Flask Production Mode)";
+            } else if (action === "whm") {
+                out.innerText = "root@cpanel-server [~]# whmapi1 systemloadavg\n[+] Load Average  : 0.14, 0.18, 0.12 (Healthy)\n[+] Disk Usage    : 12% Used / Unlimited Bandwidth\n[+] Firewall CSF  : ENABLED (Zero Intrusion Detected)";
+            }
+        }
+
+    </script>
+</body>
+</html>
