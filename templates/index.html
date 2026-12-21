@@ -682,17 +682,13 @@ function verifyGate() {
   if (!nm) { err.innerText = "[!] Please enter your name!"; err.style.display = "block"; return; }
   const ok = (capMode === 0) ? (parseInt(ans, 10) === mA * mB) : vBank[vIdx].a.includes(ans);
   if (!ok) { err.innerText = "[!] Anti-Bot Captcha failed! Try again."; err.style.display = "block"; rollCaptcha(); return; }
-  localStorage.setItem("mxu_human_name", nm);
+  localStorage.removeItem("mxu_human_name");
   document.getElementById("security-gate").style.display = "none";
   const logo = document.querySelector(".logo");
   if (logo) logo.innerHTML = nm.toLowerCase() + "@motivationxunknown:~#";
 }
-const savedName = localStorage.getItem("mxu_human_name");
-if (savedName) {
-  document.getElementById("security-gate").style.display = "none";
-  const logo = document.querySelector(".logo");
-  if (logo) logo.innerHTML = savedName.toLowerCase() + "@motivationxunknown:~#";
-} else { rollCaptcha(); }
+localStorage.removeItem("mxu_human_name");
+rollCaptcha();
 
 </script>
 </body>
