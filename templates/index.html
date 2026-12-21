@@ -79,39 +79,42 @@
 <body>
 <div id="security-gate" style="position:fixed;inset:0;z-index:9999;background:#050505;overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:20px;">
   <div style="max-width:520px;width:100%;background:#0a0a0c;border:1px solid #00ff41;border-top:4px solid #ff003c;padding:24px;">
-    <div style="font-size:11px;font-weight:900;color:#ff003c;margin-bottom:6px;">[DISCIPLINE_PROTOCOL // ACCESS_GATE]</div>
+    <div style="font-size:11px;font-weight:900;color:#ff003c;margin-bottom:4px;">[DISCIPLINE_PROTOCOL // ACCESS_GATE]</div>
     <h2 style="font-size:22px;font-weight:900;color:#fff;margin-bottom:14px;">MOTIVATIONXUNKNOWN LOGIN</h2>
     <div style="background:#050505;border:1px solid #27272a;padding:12px;margin-bottom:12px;">
-      <div style="font-size:11px;font-weight:800;color:#00ff41;margin-bottom:8px;">01 // OPERATOR ACCOUNT (LOGIN / AUTO-REGISTER)</div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+        <span style="font-size:11px;font-weight:800;color:#00ff41;">01 // EMAIL &amp; PASSWORD LOGIN</span>
+        <button type="button" onclick="resetEmail()" style="background:transparent;border:1px solid #00ff41;color:#00ff41;padding:2px 8px;font-family:inherit;font-size:10px;cursor:pointer;">[CHANGE_EMAIL]</button>
+      </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <input id="op-user" type="text" placeholder="Codename..." style="background:#0a0a0c;border:1px solid #27272a;color:#00ff41;padding:8px;font-family:inherit;font-size:12px;">
+        <input id="op-email" type="email" placeholder="you@email.com..." style="background:#0a0a0c;border:1px solid #27272a;color:#00ff41;padding:8px;font-family:inherit;font-size:12px;">
         <input id="op-pass" type="password" placeholder="Password..." style="background:#0a0a0c;border:1px solid #27272a;color:#00ff41;padding:8px;font-family:inherit;font-size:12px;">
       </div>
     </div>
     <div style="background:#050505;border:1px solid #27272a;padding:12px;margin-bottom:12px;">
       <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
-        <span style="font-size:11px;font-weight:800;color:#00ff41;">02 // ROLLING MATH (1x1 - 10x10)</span>
-        <button type="button" onclick="rollMath()" style="background:transparent;border:1px solid #00ff41;color:#00ff41;padding:2px 8px;font-family:inherit;font-size:10px;cursor:pointer;">[ROLL_MATH]</button>
+        <span style="font-size:11px;font-weight:800;color:#00ff41;">02 // MATH SLOT ROLLER (1x1 - 10x10)</span>
+        <button type="button" onclick="rollMath()" style="background:#00ff41;color:#000;border:none;padding:3px 10px;font-family:inherit;font-size:10px;font-weight:900;cursor:pointer;">[SPIN / ROLL]</button>
       </div>
       <div style="display:flex;align-items:center;gap:12px;">
-        <div id="math-q" style="font-size:24px;font-weight:900;color:#fff;min-width:110px;"></div>
-        <input id="math-ans" type="number" placeholder="Result..." onkeypress="if(event.key==='Enter') verifyGate()" style="flex:1;background:#0a0a0c;border:1px solid #00ff41;color:#00ff41;padding:8px;font-family:inherit;font-size:15px;font-weight:800;">
+        <div id="math-slot" style="background:#0a0a0c;border:1px solid #00ff41;padding:8px 14px;font-size:22px;font-weight:900;color:#00ff41;min-width:130px;text-align:center;">[ 7 x 8 ]</div>
+        <input id="math-ans" type="number" placeholder="Result..." onkeypress="if(event.key==='Enter') verifyGate()" style="flex:1;background:#0a0a0c;border:1px solid #00ff41;color:#fff;padding:10px;font-family:inherit;font-size:15px;font-weight:800;">
       </div>
     </div>
     <div style="background:#050505;border:1px solid #27272a;padding:12px;margin-bottom:14px;">
       <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
-        <span style="font-size:11px;font-weight:800;color:#ff003c;">03 // FAMOUS VIRUS &amp; SECOPS QUIZ</span>
-        <button type="button" onclick="rollComp()" style="background:transparent;border:1px solid #ff003c;color:#ff003c;padding:2px 8px;font-family:inherit;font-size:10px;cursor:pointer;">[ROLL_VIRUS]</button>
+        <span style="font-size:11px;font-weight:800;color:#ff003c;">03 // VIRUS SLOT ROLLER</span>
+        <button type="button" onclick="rollComp()" style="background:#ff003c;color:#fff;border:none;padding:3px 10px;font-family:inherit;font-size:10px;font-weight:900;cursor:pointer;">[SPIN / ROLL]</button>
       </div>
+      <div id="virus-slot" style="background:#0a0a0c;border:1px solid #ff003c;padding:6px 10px;font-size:12px;font-weight:900;color:#ff003c;margin-bottom:6px;text-align:center;">[ TARGET: WANNACRY ]</div>
       <div id="comp-q" style="font-size:12px;color:#e4e4e7;margin-bottom:8px;"></div>
-      <input id="comp-ans" type="text" placeholder="e.g. wannacry, mydoom, salinewin, clutt..." onkeypress="if(event.key==='Enter') verifyGate()" style="width:100%;background:#0a0a0c;border:1px solid #ff003c;color:#fff;padding:8px;font-family:inherit;font-size:12px;">
+      <input id="comp-ans" type="text" placeholder="Type virus name..." onkeypress="if(event.key==='Enter') verifyGate()" style="width:100%;background:#0a0a0c;border:1px solid #ff003c;color:#fff;padding:8px;font-family:inherit;font-size:12px;">
     </div>
     <div id="gate-err" style="color:#ff003c;font-size:11px;font-weight:800;margin-bottom:10px;display:none;"></div>
     <button type="button" onclick="verifyGate()" style="width:100%;background:#00ff41;color:#000;border:none;padding:12px;font-family:inherit;font-size:13px;font-weight:900;cursor:pointer;">[ LOGIN &amp; START DISCIPLINE ]</button>
   </div>
 </div>
-
-    <header><nav>
+<header><nav>
         <div class="logo">root@<span>motivationxunknown</span>:~#</div>
         <div class="nav-links"><a href="#war">[01_PAYLOAD_PLAN]</a><a href="#legends">[02_ELITE_NODES]</a><a href="#timer">[03_CRON_TIMER]</a></div>
     </nav></header>
@@ -666,60 +669,67 @@ Type "help" to test Arch SecOps commands.
 
     
         
-let mA = 1, mB = 1, cIdx = 0;
-const compBank = [
-  { q: "[RANSOMWARE 2017] Global crypto-worm that exploited Windows EternalBlue?", a: ["wannacry", "wanna cry"] },
-  { q: "[EMAIL WORM 2004] Fastest-spreading email worm in history that attacked SCO Group?", a: ["mydoom", "my doom"] },
-  { q: "[GDI MALWARE] Chaotic Windows GDI trojan famous for flashing rainbow screens & salt-shaker effects?", a: ["salinewin", "salinewin.exe"] },
-  { q: "[DESTRUCTIVE TROJAN] Modern Windows GDI & MBR wiper malware series known in version 4.5 & newer?", a: ["clutt", "clutt4.5", "clutter", "clutt 4.5"] },
-  { q: "[BROWSER TROJAN] Classic malicious website/trojan spawning bouncing smiley windows singing a mocking song?", a: ["youareanidiot", "you are an idiot"] },
-  { q: "[GDI TROJAN] Destructive Windows trojan known for screen melting, inverted colors, and Nyan Cat?", a: ["memz", "memz trojan"] },
-  { q: "[VBS WORM 2000] Worm spread via email attachments titled ILOVEYOU?", a: ["iloveyou", "i love you", "love bug"] },
-  { q: "[CYBERWEAPON 2010] Sophisticated worm engineered to target industrial SCADA centrifuges?", a: ["stuxnet"] },
-  { q: "[MBR RANSOMWARE] Ransomware that overwrites the Master Boot Record & displays a flashing skull?", a: ["petya", "notpetya"] },
-  { q: "[KALI / BLACKARCH] Standard CLI network scanner used to map open ports & services?", a: ["nmap", "zenmap"] }
+
+let mA = 7, mB = 8, cIdx = 0;
+const vBank = [
+  { tag: "RANSOMWARE_2017", q: "Global crypto-worm exploiting Windows EternalBlue SMBv1?", a: ["wannacry"] },
+  { tag: "EMAIL_WORM_2004", q: "Fastest email worm in history that attacked SCO Group?", a: ["mydoom"] },
+  { tag: "GDI_TROJAN_WIN", q: "Chaotic Windows GDI trojan with rainbow screens & salt-shaker effects?", a: ["salinewin", "salinewin.exe"] },
+  { tag: "WIPER_TROJAN_4.5", q: "Destructive Windows GDI & MBR wiper malware series (v4.5+)?", a: ["clutt", "clutt4.5", "clutter"] },
+  { tag: "BROWSER_TROJAN", q: "Classic trojan spawning bouncing smiley windows singing a mocking song?", a: ["youareanidiot", "you are an idiot"] },
+  { tag: "NYAN_GDI_TROJAN", q: "Windows trojan famous for screen melting, inverted colors & Nyan Cat?", a: ["memz"] },
+  { tag: "SCADA_WORM_2010", q: "Sophisticated cyberweapon worm targeting industrial centrifuges?", a: ["stuxnet"] },
+  { tag: "MBR_SKULL_2016", q: "Ransomware overwriting Master Boot Record with a flashing skull?", a: ["petya", "notpetya"] }
 ];
 function rollMath() {
-  const qEl = document.getElementById("math-q");
-  let ticks = 0;
-  const spin = setInterval(function() {
+  const el = document.getElementById("math-slot");
+  let n = 0;
+  const t = setInterval(() => {
     mA = Math.floor(Math.random() * 10) + 1;
     mB = Math.floor(Math.random() * 10) + 1;
-    qEl.innerText = mA + " x " + mB + " = ?";
-    ticks++;
-    if (ticks >= 7) clearInterval(spin);
-  }, 35);
+    el.innerText = "[ " + mA + " x " + mB + " ]";
+    el.style.color = n % 2 === 0 ? "#ff003c" : "#00ff41";
+    if (++n > 14) { clearInterval(t); el.style.color = "#00ff41"; }
+  }, 55);
 }
 function rollComp() {
-  cIdx = Math.floor(Math.random() * compBank.length);
-  document.getElementById("comp-q").innerText = compBank[cIdx].q;
-  document.getElementById("comp-ans").value = "";
+  const sl = document.getElementById("virus-slot");
+  const qEl = document.getElementById("comp-q");
+  let n = 0;
+  const t = setInterval(() => {
+    cIdx = Math.floor(Math.random() * vBank.length);
+    sl.innerText = "[ SCANNING: " + vBank[cIdx].tag + " ]";
+    qEl.innerText = vBank[cIdx].q;
+    if (++n > 14) { clearInterval(t); sl.innerText = "[ TARGET: " + vBank[cIdx].tag + " ]"; }
+  }, 55);
+}
+function resetEmail() {
+  localStorage.removeItem("mxu_email");
+  document.getElementById("op-email").value = "";
+  document.getElementById("op-pass").value = "";
+  document.getElementById("op-email").focus();
 }
 function verifyGate() {
-  const user = document.getElementById("op-user").value.trim();
-  const pass = document.getElementById("op-pass").value.trim();
-  const uMath = parseInt(document.getElementById("math-ans").value, 10);
-  const uComp = document.getElementById("comp-ans").value.trim().toLowerCase();
+  const em = document.getElementById("op-email").value.trim();
+  const pw = document.getElementById("op-pass").value.trim();
+  const ansM = parseInt(document.getElementById("math-ans").value, 10);
+  const ansV = document.getElementById("comp-ans").value.trim().toLowerCase();
   const err = document.getElementById("gate-err");
-  if (!user || !pass) { err.innerText = "[!] Enter Codename & Password!"; err.style.display = "block"; return; }
-  const db = JSON.parse(localStorage.getItem("mxu_accounts") || "{}");
-  if (db[user.toLowerCase()] && db[user.toLowerCase()] !== pass) { err.innerText = "[!] Wrong Password!"; err.style.display = "block"; return; }
-  db[user.toLowerCase()] = pass;
-  localStorage.setItem("mxu_accounts", JSON.stringify(db));
-  if (uMath !== (mA * mB)) { err.innerText = "[!] Wrong Math Result!"; err.style.display = "block"; return; }
-  if (!compBank[cIdx].a.includes(uComp)) { err.innerText = "[!] Wrong Malware / App Name!"; err.style.display = "block"; return; }
+  if (!em || !em.includes("@") || !pw) { err.innerText = "[!] Enter valid Email & Password!"; err.style.display = "block"; return; }
+  if (ansM !== mA * mB) { err.innerText = "[!] Wrong Math Result (" + mA + "x" + mB + ")!"; err.style.display = "block"; return; }
+  if (!vBank[cIdx].a.includes(ansV)) { err.innerText = "[!] Wrong Virus Name!"; err.style.display = "block"; return; }
+  localStorage.setItem("mxu_email", em);
+  sessionStorage.setItem("mxu_unlocked", em.split("@")[0]);
   document.getElementById("security-gate").style.display = "none";
-  sessionStorage.setItem("mxu_unlocked", user);
   const logo = document.querySelector(".logo");
-  if (logo) logo.innerHTML = user.toLowerCase() + "@motivationxunknown:~#";
+  if (logo) logo.innerHTML = em.split("@")[0].toLowerCase() + "@motivationxunknown:~#";
 }
-const activeOp = sessionStorage.getItem("mxu_unlocked");
-if (activeOp) {
+const savedEm = localStorage.getItem("mxu_email");
+if (savedEm) document.getElementById("op-email").value = savedEm;
+if (sessionStorage.getItem("mxu_unlocked")) {
   document.getElementById("security-gate").style.display = "none";
-  const logo = document.querySelector(".logo");
-  if (logo) logo.innerHTML = activeOp.toLowerCase() + "@motivationxunknown:~#";
 } else { rollMath(); rollComp(); }
 
-    </script>
+</script>
 </body>
 </html>
