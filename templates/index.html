@@ -77,6 +77,40 @@
     </style>
 </head>
 <body>
+
+    <div id="security-gate" style="position:fixed; inset:0; z-index:9999; background:#050505; display:flex; align-items:center; justify-content:center; padding:20px; background-image:radial-gradient(#0f2912 1px, transparent 1px); background-size:20px 20px;">
+        <div style="max-width:540px; width:100%; background:#0a0a0c; border:1px solid #00ff41; border-top:4px solid #ff003c; padding:28px; box-shadow:0 0 40px rgba(0,255,65,0.2);">
+            <div style="font-size:11px; font-weight:900; color:#ff003c; letter-spacing:2px; margin-bottom:6px;">[SYSTEM_LOCKED // AUTHENTICATION_REQUIRED]</div>
+            <h2 style="font-size:24px; font-weight:900; color:#fff; margin-bottom:6px;">MOTIVATIONXUNKNOWN GATE</h2>
+            <p style="font-size:12px; color:#a1a1aa; margin-bottom:20px;">Solve both challenges (Rolling Math 1x1–10x10 &amp; Computer/SecOps App Quiz) to unlock access.</p>
+
+            <!-- CHALLENGE 1: ROLLING MATH -->
+            <div style="background:#050505; border:1px solid #27272a; padding:16px; margin-bottom:16px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                    <span style="font-size:11px; font-weight:800; color:#00ff41;">01 // ROLLING MATH (1x1 - 10x10)</span>
+                    <button type="button" onclick="rollMath()" style="background:transparent; border:1px solid #00ff41; color:#00ff41; padding:4px 10px; font-family:inherit; font-size:10px; font-weight:800; cursor:pointer;">[ROLL_MATH]</button>
+                </div>
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <div id="math-q" style="font-size:26px; font-weight:900; color:#fff; min-width:110px;">7 x 8 = ?</div>
+                    <input id="math-ans" type="number" placeholder="Answer..." onkeypress="if(event.key==='Enter') verifyGate()" style="flex:1; background:#0a0a0c; border:1px solid #00ff41; color:#00ff41; padding:10px; font-family:inherit; font-size:15px; font-weight:800; outline:none;">
+                </div>
+            </div>
+
+            <!-- CHALLENGE 2: COMPUTER / HACKING APP QUIZ -->
+            <div style="background:#050505; border:1px solid #27272a; padding:16px; margin-bottom:20px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                    <span style="font-size:11px; font-weight:800; color:#ff003c;">02 // OS &amp; SECOPS APP IDENTIFICATION</span>
+                    <button type="button" onclick="rollComp()" style="background:transparent; border:1px solid #ff003c; color:#ff003c; padding:4px 10px; font-family:inherit; font-size:10px; font-weight:800; cursor:pointer;">[ROLL_QUESTION]</button>
+                </div>
+                <div id="comp-q" style="font-size:13px; color:#e4e4e7; margin-bottom:10px; line-height:1.5;">Loading question...</div>
+                <input id="comp-ans" type="text" placeholder="Type app name (e.g. nmap, wireshark, cmd)..." onkeypress="if(event.key==='Enter') verifyGate()" style="width:100%; background:#0a0a0c; border:1px solid #ff003c; color:#fff; padding:10px; font-family:inherit; font-size:13px; outline:none;">
+            </div>
+
+            <div id="gate-err" style="color:#ff003c; font-size:12px; font-weight:800; margin-bottom:12px; display:none;">[!] ACCESS DENIED: Incorrect Math or App Name!</div>
+            <button type="button" onclick="verifyGate()" style="width:100%; background:#00ff41; color:#000; border:none; padding:14px; font-family:inherit; font-size:13px; font-weight:900; letter-spacing:1.5px; cursor:pointer;">[ UNLOCK &amp; ENTER SYSTEM ]</button>
+        </div>
+    </div>
+
     <header><nav>
         <div class="logo">root@<span>motivationxunknown</span>:~#</div>
         <div class="nav-links"><a href="#war">[01_PAYLOAD_PLAN]</a><a href="#legends">[02_ELITE_NODES]</a><a href="#timer">[03_CRON_TIMER]</a></div>
@@ -629,6 +663,59 @@ Type "help" to test Arch SecOps commands.
         function prevTrack() { curIdx = (curIdx - 1 + playlist.length) % playlist.length; startAudio(); }
 
         renderPlaylist();
+
+    
+        let mA = 1, mB = 1, cIdx = 0;
+        const compBank = [
+            { q: "[KALI / BLACKARCH] Popular CLI network scanner used to discover open ports & services on a host?", a: ["nmap", "zenmap"] },
+            { q: "[WINDOWS / LINUX] Standard GUI packet analyzer used to capture and inspect network traffic?", a: ["wireshark"] },
+            { q: "[KALI / BLACKARCH] Famous exploitation framework developed by Rapid7 for penetration testing?", a: ["metasploit", "msfconsole", "metasploit framework"] },
+            { q: "[WINDOWS] Built-in Windows tool used to view and edit the system registry database?", a: ["regedit", "registry editor"] },
+            { q: "[WINDOWS / LINUX] Intercepting HTTP proxy tool widely used for web application security testing?", a: ["burpsuite", "burp suite", "burp"] },
+            { q: "[WINDOWS] Classic Windows command-line interpreter (short 3-letter command)?", a: ["cmd", "command prompt"] },
+            { q: "[KALI / BLACKARCH] Fast password cracker tool that utilizes GPU power to crack hashes?", a: ["hashcat"] },
+            { q: "[WINDOWS] Open-source x64/x32 binary debugger for Windows reverse engineering?", a: ["x64dbg", "x32dbg"] },
+            { q: "[KALI / BLACKARCH] Wireless security auditing suite used for monitoring & cracking WEP/WPA?", a: ["aircrack", "aircrack-ng"] },
+            { q: "[BLACKARCH] Default package manager command in Arch & BlackArch Linux to install tools?", a: ["pacman"] }
+        ];
+
+        function rollMath() {
+            const qEl = document.getElementById("math-q");
+            let ticks = 0;
+            const spin = setInterval(() => {
+                mA = Math.floor(Math.random() * 10) + 1;
+                mB = Math.floor(Math.random() * 10) + 1;
+                qEl.innerText = mA + " x " + mB + " = ?";
+                ticks++;
+                if (ticks >= 8) clearInterval(spin);
+            }, 45);
+        }
+
+        function rollComp() {
+            cIdx = Math.floor(Math.random() * compBank.length);
+            document.getElementById("comp-q").innerText = compBank[cIdx].q;
+            document.getElementById("comp-ans").value = "";
+        }
+
+        function verifyGate() {
+            const uMath = parseInt(document.getElementById("math-ans").value, 10);
+            const uComp = document.getElementById("comp-ans").value.trim().toLowerCase();
+            const err = document.getElementById("gate-err");
+
+            if (uMath === (mA * mB) && compBank[cIdx].a.includes(uComp)) {
+                document.getElementById("security-gate").style.display = "none";
+                sessionStorage.setItem("mxu_unlocked", "1");
+            } else {
+                err.style.display = "block";
+            }
+        }
+
+        if (sessionStorage.getItem("mxu_unlocked") === "1") {
+            document.getElementById("security-gate").style.display = "none";
+        } else {
+            rollMath();
+            rollComp();
+        }
 
     </script>
 </body>
