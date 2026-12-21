@@ -120,6 +120,47 @@
             </div>
         </section>
 
+        
+        <section id="playlist-player">
+            <div class="sec-head"><h2>00B // Unknown <span>Grind Playlist</span></h2><span class="sub">[CUSTOM_AUDIO_ENGINE // SPOTIFY_HACK_EDITION]</span></div>
+            <div style="background:#0a0a0c; border:1px solid #00ff41; border-left:4px solid #ff003c; border-radius:8px; overflow:hidden; box-shadow:0 0 25px rgba(0,255,65,0.12);">
+                
+                <!-- Top Now Playing Bar -->
+                <div style="background:#050505; padding:20px; border-bottom:1px solid #1f1f23; display:flex; flex-wrap:wrap; gap:20px; align-items:center; justify-content:space-between;">
+                    <div style="display:flex; align-items:center; gap:16px;">
+                        <div id="cover-art" style="width:72px; height:72px; background:#09090b; border:1px solid #ff003c; display:flex; flex-direction:column; align-items:center; justify-content:center; font-weight:900; color:#00ff41; font-size:11px; text-align:center; box-shadow:0 0 12px rgba(255,0,60,0.3);">
+                            <span style="font-size:22px; color:#ff003c;">&#9760;</span>
+                            <span>UNKNOWN</span>
+                        </div>
+                        <div>
+                            <div style="font-size:10px; font-weight:900; color:#ff003c; letter-spacing:2px;">[NOW_STREAMING // ORIGINAL_MIX]</div>
+                            <div id="track-title" style="font-size:20px; font-weight:900; color:#ffffff; margin:2px 0;">01. WHO IS GONNA CARRY THE BOATS</div>
+                            <div id="track-artist" style="font-size:12px; color:#00ff41;">The Unknown ft. David Goggins &bull; 140 BPM (HARDCORE_SYNTH)</div>
+                        </div>
+                    </div>
+
+                    <!-- Controls -->
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <button onclick="prevTrack()" class="btn-hack" style="padding:10px 14px;">|&lt; PREV</button>
+                        <button id="play-pause-btn" onclick="togglePlay()" class="btn-red" style="padding:12px 24px; font-size:13px;">&#9654; PLAY</button>
+                        <button onclick="nextTrack()" class="btn-hack" style="padding:10px 14px;">NEXT &gt;|</button>
+                    </div>
+                </div>
+
+                <!-- Fake Hacker Equalizer Bar -->
+                <div id="eq-bar" style="height:28px; background:#050505; border-bottom:1px solid #1f1f23; display:flex; align-items:flex-end; gap:3px; padding:4px 20px;"></div>
+
+                <!-- Tracklist Table -->
+                <div style="padding:12px 20px;">
+                    <div style="display:flex; justify-content:space-between; font-size:10px; color:#71717a; font-weight:800; padding-bottom:8px; border-bottom:1px solid #1f1f23; letter-spacing:1px;">
+                        <span># // TRACK_PAYLOAD</span>
+                        <span>TEMPO / MODE</span>
+                    </div>
+                    <div id="track-list-box" style="display:flex; flex-direction:column; margin-top:6px;"></div>
+                </div>
+            </div>
+        </section>
+
         <section id="terminals">
             <div class="sec-head"><h2>00 // Dual <span>Live Terminals</span> &amp; Sources</h2><span class="sub">[BEGINNER_ACCESS_SHELL // TYPE "help"]</span></div>
             
@@ -422,6 +463,96 @@ Type "help" to test Arch SecOps commands.
                 out.innerText = "root@cpanel-server [~]# whmapi1 systemloadavg\n[+] Load Average  : 0.14, 0.18, 0.12 (Healthy)\n[+] Disk Usage    : 12% Used / Unlimited Bandwidth\n[+] Firewall CSF  : ENABLED (Zero Intrusion Detected)";
             }
         }
+
+    
+        const playlist = [
+            { title: "01. WHO IS GONNA CARRY THE BOATS", artist: "The Unknown ft. David Goggins", bpm: 140, freq: 55, mode: "140 BPM // BOAT_CREW", src: "" },
+            { title: "02. 40% RULE OVERRIDE", artist: "The Unknown // BlackArch Division", bpm: 150, freq: 65, mode: "150 BPM // SAVAGE_PHONK", src: "" },
+            { title: "03. EXPLOIT YOUR LIMITS", artist: "root@motivationxunknown", bpm: 130, freq: 49, mode: "130 BPM // DEEP_FOCUS", src: "" },
+            { title: "04. ZERO EXCUSES (MIDNIGHT GRIND)", artist: "The Unknown x Jocko", bpm: 160, freq: 73, mode: "160 BPM // ADRENALINE", src: "" }
+        ];
+
+        let curIdx = 0, isPlaying = false, audioCtx = null, stepTimer = null, eqTimer = null;
+        const htmlAudio = new Audio();
+
+        // Render Equalizer Bars
+        const eqBox = document.getElementById("eq-bar");
+        for (let i = 0; i < 48; i++) {
+            const b = document.createElement("div");
+            b.className = "eq-col";
+            b.style.cssText = "flex:1; background:#00ff41; height:3px; transition:height 0.1s;";
+            eqBox.appendChild(b);
+        }
+
+        function renderPlaylist() {
+            const box = document.getElementById("track-list-box");
+            box.innerHTML = "";
+            playlist.forEach((tr, i) => {
+                const active = i === curIdx;
+                const row = document.createElement("div");
+                row.onclick = () => { curIdx = i; startAudio(); };
+                row.style.cssText = `display:flex; justify-content:space-between; align-items:center; padding:10px 8px; cursor:pointer; border-bottom:1px solid #121215; font-size:12px; color:${active ? "#00ff41" : "#d4d4d8"}; background:${active ? "rgba(0,255,65,0.06)" : "transparent"}; font-weight:${active ? "900" : "600"};`;
+                row.innerHTML = `<span>${active && isPlaying ? "&#9654; " : ""}${tr.title} <span style="color:#71717a; font-size:11px;">— ${tr.artist}</span></span><span style="color:#ff003c; font-size:11px;">[${tr.mode}]</span>`;
+                box.appendChild(row);
+            });
+            document.getElementById("track-title").innerText = playlist[curIdx].title;
+            document.getElementById("track-artist").innerText = playlist[curIdx].artist + " • " + playlist[curIdx].mode;
+        }
+
+        function startAudio() {
+            stopAudio();
+            isPlaying = true;
+            document.getElementById("play-pause-btn").innerHTML = "&#10074;&#10074; PAUSE";
+            renderPlaylist();
+            const tr = playlist[curIdx];
+
+            if (tr.src) {
+                htmlAudio.src = tr.src;
+                htmlAudio.play();
+            } else {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const intervalMs = Math.round((60 / tr.bpm) * 1000 / 2);
+                let step = 0;
+                stepTimer = setInterval(() => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = step % 4 === 0 ? "sawtooth" : "square";
+                    const f = step % 4 === 0 ? tr.freq : (step % 2 === 0 ? tr.freq * 1.5 : tr.freq * 2);
+                    osc.frequency.setValueAtTime(f, audioCtx.currentTime);
+                    gain.gain.setValueAtTime(step % 4 === 0 ? 0.16 : 0.06, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.15);
+                    step++;
+                }, intervalMs);
+            }
+
+            eqTimer = setInterval(() => {
+                document.querySelectorAll(".eq-col").forEach((bar, idx) => {
+                    const h = Math.floor(Math.random() * 18) + 3;
+                    bar.style.height = h + "px";
+                    bar.style.background = h > 15 ? "#ff003c" : "#00ff41";
+                });
+            }, 110);
+        }
+
+        function stopAudio() {
+            isPlaying = false;
+            clearInterval(stepTimer);
+            clearInterval(eqTimer);
+            htmlAudio.pause();
+            document.getElementById("play-pause-btn").innerHTML = "&#9654; PLAY";
+            document.querySelectorAll(".eq-col").forEach(b => { b.style.height = "3px"; b.style.background = "#00ff41"; });
+            renderPlaylist();
+        }
+
+        function togglePlay() { isPlaying ? stopAudio() : startAudio(); }
+        function nextTrack() { curIdx = (curIdx + 1) % playlist.length; startAudio(); }
+        function prevTrack() { curIdx = (curIdx - 1 + playlist.length) % playlist.length; startAudio(); }
+
+        renderPlaylist();
 
     </script>
 </body>
