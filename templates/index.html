@@ -83,12 +83,13 @@
     <h2 style="font-size:20px;font-weight:900;color:#fff;margin-bottom:14px;">MOTIVATIONXUNKNOWN</h2>
     <div style="margin-bottom:14px;">
       <div style="font-size:11px;font-weight:800;color:#00ff41;margin-bottom:6px;">ENTER YOUR NAME</div>
-      <input id="op-name" type="text" placeholder="Type your name..." onkeypress="if(event.key==='Enter') verifyGate()" style="width:100%;background:#050505;border:1px solid #00ff41;color:#00ff41;padding:10px;font-family:inherit;font-size:14px;outline:none;">
+      <input id="op-name" type="text" placeholder="Type your name..." onkeydown="if(event.key==='Enter'){event.preventDefault();verifyGate();}" style="width:100%;background:#050505;border:1px solid #00ff41;color:#00ff41;padding:10px;font-family:inherit;font-size:14px;outline:none;">
     </div>
     <div id="gate-err" style="color:#ff003c;font-size:11px;font-weight:800;margin-bottom:10px;display:none;"></div>
     <button type="button" onclick="verifyGate()" style="width:100%;background:#00ff41;color:#000;border:none;padding:12px;font-family:inherit;font-size:13px;font-weight:900;cursor:pointer;">[ ENTER WEBSITE ]</button>
   </div>
 </div>
+
 <header><nav>
         <div class="logo">root@<span>motivationxunknown</span>:~#</div>
         <div class="nav-links"><a href="#war">[01_PAYLOAD_PLAN]</a><a href="#legends">[02_ELITE_NODES]</a><a href="#timer">[03_CRON_TIMER]</a></div>
@@ -647,15 +648,20 @@ Type "help" to test Arch SecOps commands.
 
 
 
-function verifyGate() {
-  const nm = document.getElementById("op-name").value.trim();
-  const err = document.getElementById("gate-err");
-  if (!nm) { err.innerText = "[!] Please enter your name!"; err.style.display = "block"; return; }
-  document.getElementById("security-gate").style.display = "none";
-  const logo = document.querySelector(".logo");
-  if (logo) logo.innerHTML = nm.toLowerCase() + "@motivationxunknown:~#";
-}
 
+function verifyGate() {
+  var inp = document.getElementById("op-name");
+  var nm = inp ? inp.value.trim() : "";
+  var err = document.getElementById("gate-err");
+  if (!nm) {
+    if (err) { err.innerText = "[!] Please enter your name!"; err.style.display = "block"; }
+    return;
+  }
+  var gate = document.getElementById("security-gate");
+  if (gate) gate.style.display = "none";
+  var logo = document.querySelector(".logo");
+  if (logo) logo.innerHTML = nm.toLowerCase() + "@<span>motivationxunknown</span>:~#";
+}
 </script>
 </body>
 </html>
