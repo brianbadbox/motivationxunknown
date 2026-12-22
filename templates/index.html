@@ -150,6 +150,7 @@
 
                 <!-- Fake Hacker Equalizer Bar -->
                 <div id="eq-bar" style="height:28px; background:#050505; border-bottom:1px solid #1f1f23; display:flex; align-items:flex-end; gap:3px; padding:4px 20px;"></div>
+                <div id="lyric-display" style="display:none; background:#08080a; border-bottom:1px solid #1f1f23; padding:12px 20px; text-align:center; font-size:13px; font-weight:800; color:#00ff41; letter-spacing:0.5px;">[LYRIC_TERMINAL // STANDBY]</div>
 
                 <!-- Tracklist Table -->
                 <div style="padding:12px 20px;">
@@ -489,29 +490,70 @@ Type "help" to test Arch SecOps commands.
             document.getElementById("play-pause-btn").innerHTML = "&#10074;&#10074; PAUSE";
             renderPlaylist();
             const tr = playlist[curIdx];
+            const lyrBox = document.getElementById("lyric-display");
+
             if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            const intervalMs = Math.round((60 / tr.bpm) * 1000 / 2);
-            let step = 0;
-            stepTimer = setInterval(() => {
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = step % 4 === 0 ? "sawtooth" : "square";
-                const f = step % 4 === 0 ? tr.freq : (step % 2 === 0 ? tr.freq * 1.5 : tr.freq * 2);
-                osc.frequency.setValueAtTime(f, audioCtx.currentTime);
-                gain.gain.setValueAtTime(step % 4 === 0 ? 0.16 : 0.06, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start();
-                osc.stop(audioCtx.currentTime + 0.15);
-                step++;
-            }, intervalMs);
+
+            if (curIdx === 4) {
+                // Lagu #05 Khusus: Melodi "The One That Got Away" + Live Lyrics Sinkron
+                if (lyrBox) lyrBox.style.display = "block";
+                const melody = [
+                    { f: 329.63, l: "♪ Summer after high school, when we first met..." },
+                    { f: 329.63, l: "♪ Summer after high school, when we first met..." },
+                    { f: 369.99, l: "♪ We make-out in your Mustang to Radiohead..." },
+                    { f: 415.30, l: "♪ We make-out in your Mustang to Radiohead..." },
+                    { f: 369.99, l: "♪ And on my 18th birthday, we got matching tattoos..." },
+                    { f: 329.63, l: "♪ Used to steal your parents' liquor and climb to the roof..." },
+                    { f: 277.18, l: "♪ Talk about our future like we had a clue..." },
+                    { f: 246.94, l: "♪ Never planned that one day I'd be losing you..." },
+                    { f: 415.30, l: "♪ In another life, I would be your girl..." },
+                    { f: 493.88, l: "♪ We'd keep all our promises, be us against the world..." },
+                    { f: 440.00, l: "♪ In another life, I would make you stay..." },
+                    { f: 415.30, l: "♪ So I don't have to say you were the one that got away..." },
+                    { f: 369.99, l: "♪ The one that got away..." },
+                    { f: 329.63, l: "♪ [SYSTEM_OVERRIDE: USE THE PAIN AS FUEL — STAY HARD]" }
+                ];
+                let step = 0;
+                stepTimer = setInterval(() => {
+                    const note = melody[step % melody.length];
+                    if (lyrBox) lyrBox.innerText = note.l;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = "triangle";
+                    osc.frequency.setValueAtTime(note.f, audioCtx.currentTime);
+                    gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.55);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.55);
+                    step++;
+                }, 620);
+            } else {
+                if (lyrBox) lyrBox.style.display = "none";
+                const intervalMs = Math.round((60 / tr.bpm) * 1000 / 2);
+                let step = 0;
+                stepTimer = setInterval(() => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = step % 4 === 0 ? "sawtooth" : "square";
+                    const f = step % 4 === 0 ? tr.freq : (step % 2 === 0 ? tr.freq * 1.5 : tr.freq * 2);
+                    osc.frequency.setValueAtTime(f, audioCtx.currentTime);
+                    gain.gain.setValueAtTime(step % 4 === 0 ? 0.16 : 0.06, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.15);
+                    step++;
+                }, intervalMs);
+            }
 
             eqTimer = setInterval(() => {
                 document.querySelectorAll(".eq-col").forEach((bar) => {
                     const h = Math.floor(Math.random() * 18) + 3;
                     bar.style.height = h + "px";
-                    bar.style.background = h > 15 ? "#ff003c" : "#00ff41";
+                    bar.style.background = curIdx === 4 ? "#00ff41" : (h > 15 ? "#ff003c" : "#00ff41");
                 });
             }, 110);
         }
@@ -520,6 +562,8 @@ Type "help" to test Arch SecOps commands.
             isPlaying = false;
             clearInterval(stepTimer);
             clearInterval(eqTimer);
+            const lyrBox = document.getElementById("lyric-display");
+            if (lyrBox) lyrBox.style.display = "none";
             document.getElementById("play-pause-btn").innerHTML = "&#9654; PLAY";
             document.querySelectorAll(".eq-col").forEach(b => { b.style.height = "3px"; b.style.background = "#00ff41"; });
             renderPlaylist();
