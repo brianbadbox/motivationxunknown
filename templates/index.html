@@ -1111,24 +1111,7 @@ C:\Users\Administrator&gt; dir /s
 
     
         // Auto-Running Hollywood Mode on Top Kali Linux Terminal
-        (function() {
-            var kOut = document.getElementById("kali-out");
-            if (!kOut) return;
-            var hFrames = [
-                "[HOLLYWOOD::PANE_01] htop - CPU[|||||||||||||| 89.4%] MEM[6.2G/16.0G] TASKS: 312\n[HOLLYWOOD::PANE_02] 0x00401000: 48 89 e5 48 83 ec 20 89 7d fc 48 89 75 f0 8b 45",
-                "[HOLLYWOOD::PANE_03] cmatrix -s | bmon -p eth0 RX: 14.8 MiB/s  TX: 9.2 MiB/s\n[HOLLYWOOD::PANE_04] [01001000 01001111 01001100 01001100 01011001 01010111 01001111 01001111 01000100]",
-                "[HOLLYWOOD::PANE_05] ccze -A < /var/log/syslog | kernel: [UFW BLOCK] IN=eth0 SRC=185.220.101.4\n[HOLLYWOOD::PANE_06] jp2a --colors avatar.png :: RENDERING ASCII MATRIX STREAM [OK]",
-                "[HOLLYWOOD::PANE_07] mtr --report 10.10.14.99 | HOP_1: 1.2ms -> HOP_2: 14.8ms -> TOR_NODE: 42.1ms\n[HOLLYWOOD::PANE_08] tree /usr/share/wordlists | 1,432,910 payloads indexed [READY]"
-            ];
-            var hIdx = 0;
-            kOut.innerText = "┌──(guest㉿kali)-[~]\n└─$ hollywood\n[INIT] Spawning tmux split-panes (htop, bmon, cmatrix, hexdump, tree)...\n";
-            setInterval(function() {
-                kOut.innerText += hFrames[hIdx % hFrames.length] + "\n";
-                if (kOut.innerText.length > 3200) kOut.innerText = kOut.innerText.slice(-1800);
-                kOut.scrollTop = kOut.scrollHeight;
-                hIdx++;
-            }, 380);
-        })();
+        
 
     
         // Center Kali Linux Hollywood 4-Pane Simulator
