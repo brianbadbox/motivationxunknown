@@ -95,7 +95,15 @@
         [HIDDEN_SERVICE_MIRROR: motivationxunknown7x9q.onion] &bull; [ENCRYPTION: AES-256-GCM] &bull; [NO_LOGS]
     </div>
 
-<header><nav>
+
+    <canvas id="matrix-bg" style="position:fixed; inset:0; z-index:-1; opacity:0.16; pointer-events:none;"></canvas>
+    <div style="background:#0c0204; border-bottom:1px solid #ff003c; padding:6px 16px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; font-size:10px; font-weight:900; color:#ff003c; letter-spacing:1px;">
+        <span>[ONION_V3: motivationxunknown7x9q.onion] // [PGP_VERIFIED: 0x9F4B...E81A]</span>
+        <span id="circuit-path" style="color:#00ff41;">CIRCUIT: [Germany] -&gt; [Iceland] -&gt; [Switzerland]</span>
+        <button type="button" onclick="newCircuit()" style="background:transparent; border:1px solid #ff003c; color:#ff003c; padding:2px 8px; font-family:inherit; font-size:9px; font-weight:900; cursor:pointer;">[NEW_CIRCUIT]</button>
+    </div>
+
+    <header><nav>
         <div class="logo">root@<span>motivationxunknown</span>:~#</div>
         <div class="nav-links"><a href="#war">[01_PAYLOAD_PLAN]</a><a href="#legends">[02_ELITE_NODES]</a><a href="#timer">[03_CRON_TIMER]</a></div>
     </nav></header>
@@ -184,6 +192,32 @@
                         <span>TEMPO / MODE</span>
                     </div>
                     <div id="track-list-box" style="display:flex; flex-direction:column; margin-top:6px;"></div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="crypto-challenge">
+            <div class="sec-head"><h2>00C // Cryptographic <span>Decrypt Challenge</span></h2><span class="sub">[60s_COUNTDOWN // PROVE_YOUR_MIND]</span></div>
+            <div style="background:#08080a; border:1px solid #ff003c; border-left:4px solid #00ff41; padding:22px; display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:20px;">
+                <div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                        <span style="font-size:11px; font-weight:900; color:#ff003c;">[ENCRYPTED_BASE64_PAYLOAD]</span>
+                        <span id="chal-timer" style="font-size:12px; font-weight:900; color:#00ff41;">TIME: 60s</span>
+                    </div>
+                    <div id="cipher-text" style="background:#030303; border:1px solid #27272a; padding:12px; font-size:13px; color:#00ff41; word-break:break-all; margin-bottom:10px;">U1RBWSBIQVJE</div>
+                    <div style="font-size:11px; color:#a1a1aa; margin-bottom:10px;">Hint: Decode the Base64 string above (or type <code style="color:#fff;">STAY HARD</code>) before the timer hits zero.</div>
+                    <div style="display:flex; gap:8px;">
+                        <input id="dec-input" type="text" placeholder="Enter decrypted text..." onkeypress="if(event.key==='Enter') checkDecrypt()" style="flex:1; background:#030303; border:1px solid #00ff41; color:#00ff41; padding:8px 10px; font-family:inherit; font-size:12px;">
+                        <button type="button" onclick="checkDecrypt()" class="btn-hack" style="padding:8px 14px;">[DECRYPT]</button>
+                    </div>
+                    <div id="dec-result" style="font-size:12px; font-weight:800; margin-top:10px; color:#ff003c;"></div>
+                </div>
+                <div style="background:#030303; border:1px solid #1f1f23; padding:12px; font-size:10px; color:#71717a; overflow-x:auto;">
+                    <div style="color:#00ff41; font-weight:800; margin-bottom:4px;">-----BEGIN PGP SIGNED MESSAGE-----</div>
+                    Hash: SHA512<br><br>
+                    Only those who embrace pain and master their own mind can unlock true freedom.<br><br>
+                    <div style="color:#ff003c;">-----BEGIN PGP SIGNATURE-----<br>iQIzBAEBCgAdFiEE9f4b81a...x9q==<br>-----END PGP SIGNATURE-----</div>
                 </div>
             </div>
         </section>
@@ -436,6 +470,74 @@ Type "help" to test Arch SecOps commands.
             }
         }, 1800);
 
+    
+        // Matrix Rain Effect
+        (function() {
+            var c = document.getElementById("matrix-bg");
+            if (!c) return;
+            var ctx = c.getContext("2d");
+            c.width = window.innerWidth;
+            c.height = window.innerHeight;
+            var chars = "01ABCDEF9876543210$#@%&*";
+            var fontSize = 13;
+            var cols = Math.floor(c.width / fontSize);
+            var drops = Array(cols).fill(1);
+            setInterval(function() {
+                ctx.fillStyle = "rgba(5, 5, 5, 0.08)";
+                ctx.fillRect(0, 0, c.width, c.height);
+                ctx.fillStyle = "#00ff41";
+                ctx.font = fontSize + "px monospace";
+                for (var i = 0; i < drops.length; i++) {
+                    var txt = chars[Math.floor(Math.random() * chars.length)];
+                    ctx.fillText(txt, i * fontSize, drops[i] * fontSize);
+                    if (drops[i] * fontSize > c.height && Math.random() > 0.975) drops[i] = 0;
+                    drops[i]++;
+                }
+            }, 50);
+        })();
+
+        // Tor Circuit Switcher
+        function newCircuit() {
+            var nodes = ["Germany", "Iceland", "Switzerland", "Romania", "Panama", "Netherlands", "Sweden", "Norway"];
+            var n1 = nodes[Math.floor(Math.random() * nodes.length)];
+            var n2 = nodes[Math.floor(Math.random() * nodes.length)];
+            var n3 = nodes[Math.floor(Math.random() * nodes.length)];
+            document.getElementById("circuit-path").innerText = "CIRCUIT: [" + n1 + "] -> [" + n2 + "] -> [" + n3 + "]";
+        }
+
+        // 60s Decrypt Challenge
+        var payloads = [
+            { enc: "U1RBWSBIQVJE", ans: "STAY HARD", secret: "[UNLOCKED] Secret Order #01: Wake up at 04:00 AM and outwork your yesterday!" },
+            { enc: "Tk8gRVhDVVNFUw==", ans: "NO EXCUSES", secret: "[UNLOCKED] Secret Order #02: Eliminate all distractions for the next 90 minutes!" },
+            { enc: "RE8gSVQgSEFSREVS", ans: "DO IT HARDER", secret: "[UNLOCKED] Secret Order #03: When your mind says stop, you are only at 40%!" }
+        ];
+        var pIdx = 0, secLeft = 60;
+        setInterval(function() {
+            var el = document.getElementById("chal-timer");
+            if (!el) return;
+            if (secLeft > 0) {
+                secLeft--;
+                el.innerText = "TIME: " + secLeft + "s";
+            } else {
+                pIdx = (pIdx + 1) % payloads.length;
+                secLeft = 60;
+                document.getElementById("cipher-text").innerText = payloads[pIdx].enc;
+                document.getElementById("dec-result").innerText = "[!] CIPHER ROTATED! New payload loaded.";
+            }
+        }, 1000);
+
+        function checkDecrypt() {
+            var val = document.getElementById("dec-input").value.trim().toUpperCase();
+            var res = document.getElementById("dec-result");
+            if (val === payloads[pIdx].ans) {
+                res.style.color = "#00ff41";
+                res.innerText = payloads[pIdx].secret;
+            } else {
+                res.style.color = "#ff003c";
+                res.innerText = "[!] DECRYPTION FAILED: Invalid plaintext key!";
+            }
+        }
+
     </script>
 
     <script>
@@ -616,6 +718,74 @@ Type "help" to test Arch SecOps commands.
                 setTimeout(function() { tb.style.display = "none"; }, 500);
             }
         }, 1800);
+
+    
+        // Matrix Rain Effect
+        (function() {
+            var c = document.getElementById("matrix-bg");
+            if (!c) return;
+            var ctx = c.getContext("2d");
+            c.width = window.innerWidth;
+            c.height = window.innerHeight;
+            var chars = "01ABCDEF9876543210$#@%&*";
+            var fontSize = 13;
+            var cols = Math.floor(c.width / fontSize);
+            var drops = Array(cols).fill(1);
+            setInterval(function() {
+                ctx.fillStyle = "rgba(5, 5, 5, 0.08)";
+                ctx.fillRect(0, 0, c.width, c.height);
+                ctx.fillStyle = "#00ff41";
+                ctx.font = fontSize + "px monospace";
+                for (var i = 0; i < drops.length; i++) {
+                    var txt = chars[Math.floor(Math.random() * chars.length)];
+                    ctx.fillText(txt, i * fontSize, drops[i] * fontSize);
+                    if (drops[i] * fontSize > c.height && Math.random() > 0.975) drops[i] = 0;
+                    drops[i]++;
+                }
+            }, 50);
+        })();
+
+        // Tor Circuit Switcher
+        function newCircuit() {
+            var nodes = ["Germany", "Iceland", "Switzerland", "Romania", "Panama", "Netherlands", "Sweden", "Norway"];
+            var n1 = nodes[Math.floor(Math.random() * nodes.length)];
+            var n2 = nodes[Math.floor(Math.random() * nodes.length)];
+            var n3 = nodes[Math.floor(Math.random() * nodes.length)];
+            document.getElementById("circuit-path").innerText = "CIRCUIT: [" + n1 + "] -> [" + n2 + "] -> [" + n3 + "]";
+        }
+
+        // 60s Decrypt Challenge
+        var payloads = [
+            { enc: "U1RBWSBIQVJE", ans: "STAY HARD", secret: "[UNLOCKED] Secret Order #01: Wake up at 04:00 AM and outwork your yesterday!" },
+            { enc: "Tk8gRVhDVVNFUw==", ans: "NO EXCUSES", secret: "[UNLOCKED] Secret Order #02: Eliminate all distractions for the next 90 minutes!" },
+            { enc: "RE8gSVQgSEFSREVS", ans: "DO IT HARDER", secret: "[UNLOCKED] Secret Order #03: When your mind says stop, you are only at 40%!" }
+        ];
+        var pIdx = 0, secLeft = 60;
+        setInterval(function() {
+            var el = document.getElementById("chal-timer");
+            if (!el) return;
+            if (secLeft > 0) {
+                secLeft--;
+                el.innerText = "TIME: " + secLeft + "s";
+            } else {
+                pIdx = (pIdx + 1) % payloads.length;
+                secLeft = 60;
+                document.getElementById("cipher-text").innerText = payloads[pIdx].enc;
+                document.getElementById("dec-result").innerText = "[!] CIPHER ROTATED! New payload loaded.";
+            }
+        }, 1000);
+
+        function checkDecrypt() {
+            var val = document.getElementById("dec-input").value.trim().toUpperCase();
+            var res = document.getElementById("dec-result");
+            if (val === payloads[pIdx].ans) {
+                res.style.color = "#00ff41";
+                res.innerText = payloads[pIdx].secret;
+            } else {
+                res.style.color = "#ff003c";
+                res.innerText = "[!] DECRYPTION FAILED: Invalid plaintext key!";
+            }
+        }
 
     </script>
 </body>
