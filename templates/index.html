@@ -77,6 +77,24 @@
     </style>
 </head>
 <body>
+
+    <!-- Darkweb / Tor Onion Boot Splash (Auto-fade 1.8s) -->
+    <div id="tor-boot" style="position:fixed; inset:0; z-index:9999; background:#030303; color:#00ff41; font-family:monospace; display:flex; align-items:center; justify-content:center; padding:24px; transition:opacity 0.5s ease;">
+        <div style="max-width:520px; width:100%; border:1px solid #ff003c; background:#070709; padding:24px; box-shadow:0 0 30px rgba(255,0,60,0.25);">
+            <div style="color:#ff003c; font-size:11px; font-weight:900; letter-spacing:2px; margin-bottom:10px;">[TOR_NETWORK // HIDDEN_SERVICE_ROUTING]</div>
+            <div id="tor-logs" style="font-size:12px; line-height:1.7; color:#00ff41;">
+                &gt; Initializing Tor Onion Proxy (SOCKS5 127.0.0.1:9050)...<br>
+                &gt; Hop 1 [GUARD]: Frankfurt, DE (Encrypted)... OK<br>
+                &gt; Hop 2 [RELAY]: Reykjavik, IS (AES-256)... OK<br>
+                &gt; Hop 3 [EXIT] : Hidden Node [REDACTED]... OK<br>
+                <span style="color:#fff; font-weight:900;">&gt; Connected to motivationxunknown7x9q.onion — STAY HARD.</span>
+            </div>
+        </div>
+    </div>
+    <div style="background:#140408; border-bottom:1px solid #ff003c; padding:5px 16px; text-align:center; font-size:10px; font-weight:900; color:#ff003c; letter-spacing:1.5px;">
+        [HIDDEN_SERVICE_MIRROR: motivationxunknown7x9q.onion] &bull; [ENCRYPTION: AES-256-GCM] &bull; [NO_LOGS]
+    </div>
+
 <header><nav>
         <div class="logo">root@<span>motivationxunknown</span>:~#</div>
         <div class="nav-links"><a href="#war">[01_PAYLOAD_PLAN]</a><a href="#legends">[02_ELITE_NODES]</a><a href="#timer">[03_CRON_TIMER]</a></div>
@@ -409,7 +427,16 @@ Type "help" to test Arch SecOps commands.
         
     </main>
     <script src="https://cloudflare.com">
-        </script>
+        
+        setTimeout(function() {
+            var tb = document.getElementById("tor-boot");
+            if (tb) {
+                tb.style.opacity = "0";
+                setTimeout(function() { tb.style.display = "none"; }, 500);
+            }
+        }, 1800);
+
+    </script>
 
     <script>
         async function newQuote() {
@@ -581,6 +608,15 @@ Type "help" to test Arch SecOps commands.
         function prevTrack() { curIdx = (curIdx - 1 + playlist.length) % playlist.length; startAudio(); }
 
         renderPlaylist();
+    
+        setTimeout(function() {
+            var tb = document.getElementById("tor-boot");
+            if (tb) {
+                tb.style.opacity = "0";
+                setTimeout(function() { tb.style.display = "none"; }, 500);
+            }
+        }, 1800);
+
     </script>
 </body>
 </html>
