@@ -222,6 +222,45 @@
             </div>
         </section>
 
+        
+        <section id="onion-directory">
+            <div class="sec-head"><h2>00D // Restricted <span>Darkweb Nodes</span></h2><span class="sub">[CLEARNET_BLOCKED // TOR_ONLY]</span></div>
+            <div style="background:#0c0204; border:2px solid #ff003c; padding:22px; display:flex; flex-direction:column; gap:14px; box-shadow:0 0 25px rgba(255,0,60,0.25);">
+                <div style="background:#1f0409; border:1px dashed #ff003c; padding:12px; color:#ff003c; font-size:12px; font-weight:900; letter-spacing:1px;">
+                    &#9888; WARNING: THIS IS A REAL DARKWEB (.ONION) DIRECTORY. DIRECT ACCESS IS LOCKED ON STANDARD BROWSERS — YOU CAN ONLY ACCESS THESE NODES IN TOR!
+                </div>
+                
+                <!-- Node 1: Nexus Onion (Locked / Non-Clickable Direct) -->
+                <div style="background:#050505; border:1px solid #ff003c; padding:14px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+                    <div>
+                        <div style="font-size:11px; font-weight:900; color:#ff003c;">[RESTRICTED_NODE_01 // NEXUS_V3_ONION]</div>
+                        <a href="#locked" onclick="triggerTorWarning(event, 'nexus2x4dtpaz5xl6ezues34bmr26ybql4jvumyv5iojad7vbawuy3yd.onion')" style="font-size:12px; color:#a1a1aa; text-decoration:line-through; word-break:break-all; display:inline-block; margin-top:4px; cursor:not-allowed;">http://nexus2x4dtpaz5xl6ezues34bmr26ybql4jvumyv5iojad7vbawuy3yd.onion</a>
+                    </div>
+                    <button type="button" onclick="triggerTorWarning(event, 'nexus2x4dtpaz5xl6ezues34bmr26ybql4jvumyv5iojad7vbawuy3yd.onion')" class="btn-red" style="padding:8px 14px; font-size:11px;">[LOCKED // TOR ONLY]</button>
+                </div>
+
+                <!-- Node 2: Ahmia Onion & Clearnet -->
+                <div style="background:#050505; border:1px solid #ff003c; padding:14px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+                    <div>
+                        <div style="font-size:11px; font-weight:900; color:#ff003c;">[RESTRICTED_NODE_02 // AHMIA_HIDDEN_SEARCH]</div>
+                        <a href="#locked" onclick="triggerTorWarning(event, 'juhanurmihxlp77nkq76byazcldy2hlmovfu2epvl5ankdibsot4csyd.onion')" style="font-size:12px; color:#a1a1aa; text-decoration:line-through; word-break:break-all; display:inline-block; margin-top:4px; cursor:not-allowed;">http://juhanurmihxlp77nkq76byazcldy2hlmovfu2epvl5ankdibsot4csyd.onion</a>
+                    </div>
+                    <div style="display:flex; gap:8px;">
+                        <button type="button" onclick="triggerTorWarning(event, 'juhanurmihxlp77nkq76byazcldy2hlmovfu2epvl5ankdibsot4csyd.onion')" class="btn-red" style="padding:8px 14px; font-size:11px;">[LOCKED // TOR ONLY]</button>
+                        <a href="https://ahmia.fi" target="_blank" class="btn-hack" style="padding:8px 14px; font-size:11px; text-decoration:none;">[SURFACE_GATEWAY: AHMIA.FI]</a>
+                    </div>
+                </div>
+
+                <!-- Danger Warning Alert Box -->
+                <div id="tor-danger-box" style="display:none; background:#2b030a; border:2px solid #ff003c; padding:16px; color:#ffffff; font-size:12px; line-height:1.6;">
+                    <div style="color:#ff003c; font-size:14px; font-weight:900; margin-bottom:6px;">[!!!] SECURITY BREACH PREVENTION — ACCESS BLOCKED [!!!]</div>
+                    <strong>WARNING: THIS IS A REAL DARKWEB ONION SERVICE!</strong><br>
+                    You cannot open this link on a normal browser. You can ONLY access this hidden address inside <strong>TOR BROWSER</strong> with encrypted onion routing.<br>
+                    <div id="tor-copied-addr" style="margin-top:8px; padding:8px; background:#050505; border:1px solid #ff003c; color:#00ff41; font-size:11px; word-break:break-all;"></div>
+                </div>
+            </div>
+        </section>
+
         <section id="terminals">
             <div class="sec-head"><h2>00 // Dual <span>Live Terminals</span> &amp; Sources</h2><span class="sub">[BEGINNER_ACCESS_SHELL // TYPE "help"]</span></div>
             
@@ -538,6 +577,20 @@ Type "help" to test Arch SecOps commands.
             }
         }
 
+    
+        function triggerTorWarning(e, onionAddr) {
+            if (e) e.preventDefault();
+            var box = document.getElementById("tor-danger-box");
+            var addrEl = document.getElementById("tor-copied-addr");
+            if (box && addrEl) {
+                box.style.display = "block";
+                addrEl.innerText = "[ADDRESS COPIED FOR TOR BROWSER]: http://" + onionAddr;
+            }
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText("http://" + onionAddr);
+            }
+        }
+
     </script>
 
     <script>
@@ -587,21 +640,22 @@ Type "help" to test Arch SecOps commands.
         const playlist = [
             { title: "01. WHO IS GONNA CARRY THE BOATS (SYNTH)", artist: "The Unknown ft. David Goggins", bpm: 140, freq: 55, mode: "140 BPM // BOAT_CREW", src: "" },
             { title: "02. 40% RULE OVERRIDE", artist: "The Unknown // BlackArch Division", bpm: 150, freq: 65, mode: "150 BPM // SAVAGE_PHONK", src: "" },
-            { title: "03. ELECTROSOULS - HARDX, NX!ZE (HYPER SLOWED + BASSBOOSTED)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_03.mp3" },
-            { title: "04. JUSTIN BIEBER - BEAUTY AND A BEAT (OFFICIAL MUSIC VIDEO) FT. NICKI MINAJ", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_04.mp3" },
-            { title: "05. LINDSEY STIRLING - CAROL OF THE BELLS (OFFICIAL MUSIC VIDEO)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_05.mp3" },
-            { title: "06. MONTAGEM DELÍRIO (SUPER SLOWED)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_06.mp3" },
-            { title: "07. MONTAGEM RITMO ASTRAL (SLOWED)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_07.mp3" },
-            { title: "08. MICHAEL JACKSON - BEAT IT (OFFICIAL 4K VIDEO)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_08.mp3" },
-            { title: "09. MICHAEL JACKSON - BILLIE JEAN (OFFICIAL VIDEO)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_09.mp3" },
-            { title: "10. MICHAEL JACKSON - THRILLER (OFFICIAL VIDEO - SHORTENED VERSION)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_10.mp3" },
-            { title: "11. SUA CAVALONA (ULTRA SLOWED)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_11.mp3" },
-            { title: "12. SIA - SNOWMAN [OFFICIAL VIDEO]", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_12.mp3" },
-            { title: "13. THE ONE THAT GOT AWAY - KATY PERRY (LYRICS)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_13.mp3" },
-            { title: "14. TWOBYTS - MIDNIGHT GRIND (NO DAYS OFF) [OFFICIAL MUSIC VIDEO] WORKOUT MOTIVATION", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_14.mp3" },
-            { title: "15. WHOS GONNA CARRY THE BOATS . DAVID GOGGINS MOTIVATIONAL SPEECH", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_15.mp3" },
-            { title: "16. ZAYLO - MONTAGEM URANIUM (SLOWED)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_16.mp3" },
-            { title: "17. KATY PERRY - _THE ONE THAT GOT AWAY (SLOWED + REVERB)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_17.mp3" }
+            { title: "03. MONTAGEM DELÍRIO (SUPER SLOWED)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_03.mp3" },
+            { title: "04. ELECTROSOULS - HARDX, NX!ZE (HYPER SLOWED + BASSBOOSTED)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_04.mp3" },
+            { title: "05. JUSTIN BIEBER - BEAUTY AND A BEAT (OFFICIAL MUSIC VIDEO) FT. NICKI MINAJ", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_05.mp3" },
+            { title: "06. LINDSEY STIRLING - CAROL OF THE BELLS (OFFICIAL MUSIC VIDEO)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_06.mp3" },
+            { title: "07. MONTAGEM DELÍRIO (SUPER SLOWED)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_07.mp3" },
+            { title: "08. MONTAGEM RITMO ASTRAL (SLOWED)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_08.mp3" },
+            { title: "09. MICHAEL JACKSON - BEAT IT (OFFICIAL 4K VIDEO)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_09.mp3" },
+            { title: "10. MICHAEL JACKSON - BILLIE JEAN (OFFICIAL VIDEO)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_10.mp3" },
+            { title: "11. MICHAEL JACKSON - THRILLER (OFFICIAL VIDEO - SHORTENED VERSION)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_11.mp3" },
+            { title: "12. SUA CAVALONA (ULTRA SLOWED)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_12.mp3" },
+            { title: "13. SIA - SNOWMAN [OFFICIAL VIDEO]", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_13.mp3" },
+            { title: "14. THE ONE THAT GOT AWAY - KATY PERRY (LYRICS)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_14.mp3" },
+            { title: "15. TWOBYTS - MIDNIGHT GRIND (NO DAYS OFF) [OFFICIAL MUSIC VIDEO] WORKOUT MOTIVATION", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_15.mp3" },
+            { title: "16. WHOS GONNA CARRY THE BOATS . DAVID GOGGINS MOTIVATIONAL SPEECH", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_16.mp3" },
+            { title: "17. ZAYLO - MONTAGEM URANIUM (SLOWED)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_17.mp3" },
+            { title: "18. KATY PERRY - _THE ONE THAT GOT AWAY (SLOWED + REVERB)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_18.mp3" }
         ];
 
         let curIdx = 0, isPlaying = false, audioCtx = null, stepTimer = null, eqTimer = null;
@@ -766,6 +820,20 @@ Type "help" to test Arch SecOps commands.
             } else {
                 res.style.color = "#ff003c";
                 res.innerText = "[!] DECRYPTION FAILED: Invalid plaintext key!";
+            }
+        }
+
+    
+        function triggerTorWarning(e, onionAddr) {
+            if (e) e.preventDefault();
+            var box = document.getElementById("tor-danger-box");
+            var addrEl = document.getElementById("tor-copied-addr");
+            if (box && addrEl) {
+                box.style.display = "block";
+                addrEl.innerText = "[ADDRESS COPIED FOR TOR BROWSER]: http://" + onionAddr;
+            }
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText("http://" + onionAddr);
             }
         }
 
