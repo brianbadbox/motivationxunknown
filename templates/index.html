@@ -506,7 +506,7 @@ Type "help" to test Arch SecOps commands.
             <!-- Center Top: Kali Linux Hollywood Split-Pane Console -->
             <div style="max-width:780px; margin:0 auto 22px auto; background:#030303; border:1px solid #00ff41; border-top:3px solid #00ff41; border-radius:6px; overflow:hidden; box-shadow:0 0 25px rgba(0,255,65,0.2);">
                 <div style="background:#0f1f12; padding:8px 14px; border-bottom:1px solid #00ff41; display:flex; justify-content:space-between; align-items:center; font-size:11px; font-weight:900; color:#00ff41;">
-                    <span>┌──(root㉿kali-hollywood)-[~] $ hollywood</span>
+                    <span>┌──(root㉿kali-linux-attack)-[~]</span>
                     <span style="color:#ff003c;">[TMUX_4_PANES // LIVE]</span>
                 </div>
                 <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:115px 115px; background:#050505;">
@@ -759,7 +759,7 @@ C:\Users\Administrator&gt; dir /s
                 tick++;
                 var cpu = Math.floor(Math.random() * 25) + 72;
                 var mem = (Math.random() * 2.4 + 6.1).toFixed(1);
-                p1.innerText = "[PANE_01 :: htop]\nCPU [" + "|".repeat(Math.floor(cpu/5)) + " " + cpu + "%]\nMEM [" + mem + "G / 16.0G]\nPID  USER   COMMAND\n1337 root   ./hollywood\n1402 root   tor --runasdaemon\n1890 root   nmap -sS -T4";
+                p1.innerText = "[PANE_01 :: htop]\nCPU [" + "|".repeat(Math.floor(cpu/5)) + " " + cpu + "%]\nMEM [" + mem + "G / 16.0G]\nPID  USER   COMMAND\n1337 root   ./kali_attack.sh\n1402 root   tor --runasdaemon\n1890 root   nmap -sS -T4";
                 
                 var hex = "";
                 for (var i = 0; i < 4; i++) {
@@ -1143,7 +1143,7 @@ C:\Users\Administrator&gt; dir /s
                 tick++;
                 var cpu = Math.floor(Math.random() * 25) + 72;
                 var mem = (Math.random() * 2.4 + 6.1).toFixed(1);
-                p1.innerText = "[PANE_01 :: htop]\nCPU [" + "|".repeat(Math.floor(cpu/5)) + " " + cpu + "%]\nMEM [" + mem + "G / 16.0G]\nPID  USER   COMMAND\n1337 root   ./hollywood\n1402 root   tor --runasdaemon\n1890 root   nmap -sS -T4";
+                p1.innerText = "[PANE_01 :: htop]\nCPU [" + "|".repeat(Math.floor(cpu/5)) + " " + cpu + "%]\nMEM [" + mem + "G / 16.0G]\nPID  USER   COMMAND\n1337 root   ./kali_attack.sh\n1402 root   tor --runasdaemon\n1890 root   nmap -sS -T4";
                 
                 var hex = "";
                 for (var i = 0; i < 4; i++) {
