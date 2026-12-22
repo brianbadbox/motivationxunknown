@@ -410,18 +410,7 @@ Type "help" to test Arch SecOps commands.
             document.getElementById("q-text").innerText = '> "' + d.text + '"';
             document.getElementById("q-auth").innerText = "[SOURCE: " + d.author + "]";
         }
-        let t = 1500, iv = null;
-        function upd() {
-            document.getElementById("t-val").innerText = String(Math.floor(t/60)).padStart(2,"0") + ":" + String(t%60).padStart(2,"0");
-        }
-        function startT() {
-            if (!iv) iv = setInterval(() => {
-                if (t > 0) { t--; upd(); }
-                else { clearInterval(iv); iv = null; alert("[!] SESSION COMPLETE. STAY HARD."); }
-            }, 1000);
-        }
-        function resetT() { clearInterval(iv); iv = null; t = 1500; upd(); }
-    
+
         function runCmd(e, osType) {
             if (e.key !== "Enter") return;
             const inp = document.getElementById(osType + "-in");
@@ -431,46 +420,33 @@ Type "help" to test Arch SecOps commands.
             const cmd = raw.toLowerCase();
             const prompt = osType === "kali" ? "guest@kali:~$ " : "[guest@blackarch ~]# ";
             let reply = "";
-
             if (cmd === "clear") { out.innerText = ""; inp.value = ""; return; }
-            else if (cmd === "help") {
-                reply = "Available beginner commands:\n  help      - Show this command list\n  whoami    - Display current operator privilege\n  ls        - List local payloads & tools\n  neofetch  - Show OS system specifications\n  nmap      - Simulate safe port discovery on localhost\n  stayhard  - Trigger David Goggins override\n  clear     - Clear terminal screen";
-            } else if (cmd === "whoami") {
-                reply = osType === "kali" ? "guest (Beginner Access - Ready to Grind)" : "blackarch_initiate (Access Level: 01)";
-            } else if (cmd === "ls") {
-                reply = "war_plan.sh   flipper_one.bin   david_goggins.txt   nmap_scan.log";
-            } else if (cmd === "neofetch") {
-                reply = osType === "kali"
-                    ? "OS: Kali Linux Rolling x86_64\nKernel: 6.x-kali-amd64\nShell: zsh / bash\nTools: 600+ Pentest Utilities"
-                    : "OS: BlackArch Linux x86_64\nKernel: Arch Hardened\nPackages: 2800+ Security Tools\nStatus: ARMED";
-            } else if (cmd.startsWith("nmap")) {
-                reply = "Starting Nmap 7.94 ( https://nmap.org )\nScanning 127.0.0.1 [1000 ports]\nPORT     STATE SERVICE\n80/tcp   open  http (motivationxunknown.com)\nNmap done: 1 IP address (1 host up) scanned in 0.14 seconds";
-            } else if (cmd === "stayhard") {
-                reply = "[!] WHO IS GONNA CARRY THE BOATS?! IF YOU CAN DO IT, DO IT. IF YOU CAN'T, DO IT HARDER!";
-            } else {
-                reply = "bash: " + raw + ": command not found (type 'help' for beginner commands)";
-            }
-
+            else if (cmd === "help") { reply = "Available commands: help, whoami, ls, neofetch, nmap, stayhard, clear"; }
+            else if (cmd === "whoami") { reply = osType === "kali" ? "guest (Kali Rolling)" : "blackarch_initiate"; }
+            else if (cmd === "ls") { reply = "war_plan.sh   flipper.bin   david_goggins.txt   nmap_scan.log"; }
+            else if (cmd === "neofetch") { reply = osType === "kali" ? "OS: Kali Linux Rolling x86_64 | Tools: 600+" : "OS: BlackArch Linux x86_64 | Tools: 2800+"; }
+            else if (cmd.startsWith("nmap")) { reply = "Starting Nmap 7.94...\n80/tcp open http (motivationxunknown)\n443/tcp open https"; }
+            else if (cmd === "stayhard") { reply = "[!] WHO IS GONNA CARRY THE BOATS?! DO IT HARDER!"; }
+            else { reply = "bash: " + raw + ": command not found (type help)"; }
             out.innerText += "\n" + prompt + raw + "\n" + reply + "\n";
             out.scrollTop = out.scrollHeight;
             inp.value = "";
         }
 
-    
         function runCpanel(action) {
             const out = document.getElementById("cpanel-out");
-            if (action === "status") {
-                out.innerText = "root@cpanel-server [~]# /scripts/restartsrv_httpd --status\n[OK] Apache/Flask Web Server (Port 80) : RUNNING\n[OK] MySQL / MariaDB Database        : ACTIVE\n[OK] Exim Mail & cPHulk BruteForce   : PROTECTED";
-            } else if (action === "ssl") {
-                out.innerText = "root@cpanel-server [~]# /usr/local/cpanel/bin/autossl_check --user=brian\n[+] Domain: motivationxunknown.com\n[+] Issuer: cPanel, Inc. Certification Authority\n[+] Status: TLS 1.3 / HTTPS Valid & Active";
-            } else if (action === "domains") {
-                out.innerText = "root@cpanel-server [~]# whmapi1 get_domain_info\n- Primary Domain : motivationxunknown.com\n- Document Root  : /home/brian/web-motivasi\n- Python App     : app.py (Flask Production Mode)";
-            } else if (action === "whm") {
-                out.innerText = "root@cpanel-server [~]# whmapi1 systemloadavg\n[+] Load Average  : 0.14, 0.18, 0.12 (Healthy)\n[+] Disk Usage    : 12% Used / Unlimited Bandwidth\n[+] Firewall CSF  : ENABLED (Zero Intrusion Detected)";
-            }
+            if (!out) return;
+            if (action === "status") out.innerText = "root@cpanel-server [~]# /scripts/restartsrv_httpd --status\n[OK] Web Server : RUNNING\n[OK] Database   : ACTIVE";
+            else if (action === "ssl") out.innerText = "root@cpanel-server [~]# autossl_check\n[+] Domain: motivationxunknown.vercel.app\n[+] Status: TLS 1.3 Valid";
+            else if (action === "domains") out.innerText = "root@cpanel-server [~]# whmapi1 get_domain_info\n- Primary: motivationxunknown.vercel.app\n- App: app.py (Flask)";
+            else if (action === "whm") out.innerText = "root@cpanel-server [~]# whmapi1 systemloadavg\n[+] Load Average: 0.12 | Firewall CSF: ENABLED";
         }
 
-    
+        let t = 1500, iv = null;
+        function upd() { document.getElementById("t-val").innerText = String(Math.floor(t/60)).padStart(2,"0") + ":" + String(t%60).padStart(2,"0"); }
+        function startT() { if (!iv) iv = setInterval(() => { if (t > 0) { t--; upd(); } else { clearInterval(iv); iv = null; alert("STAY HARD!"); } }, 1000); }
+        function resetT() { clearInterval(iv); iv = null; t = 1500; upd(); }
+
         const playlist = [
             { title: "01. WHO IS GONNA CARRY THE BOATS", artist: "The Unknown ft. David Goggins", bpm: 140, freq: 55, mode: "140 BPM // BOAT_CREW" },
             { title: "02. 40% RULE OVERRIDE", artist: "The Unknown // BlackArch Division", bpm: 150, freq: 65, mode: "150 BPM // SAVAGE_PHONK" },
@@ -480,18 +456,20 @@ Type "help" to test Arch SecOps commands.
         ];
 
         let curIdx = 0, isPlaying = false, audioCtx = null, stepTimer = null, eqTimer = null;
-
         const eqBox = document.getElementById("eq-bar");
-        eqBox.innerHTML = "";
-        for (let i = 0; i < 48; i++) {
-            const b = document.createElement("div");
-            b.className = "eq-col";
-            b.style.cssText = "flex:1; background:#00ff41; height:3px; transition:height 0.1s;";
-            eqBox.appendChild(b);
+        if (eqBox) {
+            eqBox.innerHTML = "";
+            for (let i = 0; i < 48; i++) {
+                const b = document.createElement("div");
+                b.className = "eq-col";
+                b.style.cssText = "flex:1; background:#00ff41; height:3px; transition:height 0.1s;";
+                eqBox.appendChild(b);
+            }
         }
 
         function renderPlaylist() {
             const box = document.getElementById("track-list-box");
+            if (!box) return;
             box.innerHTML = "";
             playlist.forEach((tr, i) => {
                 const active = i === curIdx;
@@ -511,7 +489,6 @@ Type "help" to test Arch SecOps commands.
             document.getElementById("play-pause-btn").innerHTML = "&#10074;&#10074; PAUSE";
             renderPlaylist();
             const tr = playlist[curIdx];
-
             if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
             const intervalMs = Math.round((60 / tr.bpm) * 1000 / 2);
             let step = 0;
@@ -553,254 +530,6 @@ Type "help" to test Arch SecOps commands.
         function prevTrack() { curIdx = (curIdx - 1 + playlist.length) % playlist.length; startAudio(); }
 
         renderPlaylist();
-            const tr = playlist[curIdx];
-
-            if (tr.src) {
-                htmlAudio.src = tr.src;
-                htmlAudio.play();
-            } else {
-                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                const intervalMs = Math.round((60 / tr.bpm) * 1000 / 2);
-                let step = 0;
-                stepTimer = setInterval(() => {
-                    const osc = audioCtx.createOscillator();
-                    const gain = audioCtx.createGain();
-                    osc.type = step % 4 === 0 ? "sawtooth" : "square";
-                    const f = step % 4 === 0 ? tr.freq : (step % 2 === 0 ? tr.freq * 1.5 : tr.freq * 2);
-                    osc.frequency.setValueAtTime(f, audioCtx.currentTime);
-                    gain.gain.setValueAtTime(step % 4 === 0 ? 0.16 : 0.06, audioCtx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
-                    osc.connect(gain);
-                    gain.connect(audioCtx.destination);
-                    osc.start();
-                    osc.stop(audioCtx.currentTime + 0.15);
-                    step++;
-                }, intervalMs);
-            }
-
-            eqTimer = setInterval(() => {
-                document.querySelectorAll(".eq-col").forEach((bar) => {
-                    const h = Math.floor(Math.random() * 18) + 3;
-                    bar.style.height = h + "px";
-                    bar.style.background = h > 15 ? "#ff003c" : "#00ff41";
-                });
-            }, 110);
-        }
-
-        function stopAudio() {
-            isPlaying = false;
-            clearInterval(stepTimer);
-            clearInterval(eqTimer);
-            htmlAudio.pause();
-            document.getElementById("play-pause-btn").innerHTML = "&#9654; PLAY";
-            document.querySelectorAll(".eq-col").forEach(b => { b.style.height = "3px"; b.style.background = "#00ff41"; });
-            renderPlaylist();
-        }
-
-        function togglePlay() { isPlaying ? stopAudio() : startAudio(); }
-        function nextTrack() { curIdx = (curIdx + 1) % playlist.length; startAudio(); }
-        function prevTrack() { curIdx = (curIdx - 1 + playlist.length) % playlist.length; startAudio(); }
-
-        renderPlaylist();
-            const tr = playlist[curIdx];
-
-            if (tr.src) {
-                htmlAudio.src = tr.src;
-                htmlAudio.play();
-            } else {
-                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                const intervalMs = Math.round((60 / tr.bpm) * 1000 / 2);
-                let step = 0;
-                stepTimer = setInterval(() => {
-                    const osc = audioCtx.createOscillator();
-                    const gain = audioCtx.createGain();
-                    osc.type = step % 4 === 0 ? "sawtooth" : "square";
-                    const f = step % 4 === 0 ? tr.freq : (step % 2 === 0 ? tr.freq * 1.5 : tr.freq * 2);
-                    osc.frequency.setValueAtTime(f, audioCtx.currentTime);
-                    gain.gain.setValueAtTime(step % 4 === 0 ? 0.16 : 0.06, audioCtx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
-                    osc.connect(gain);
-                    gain.connect(audioCtx.destination);
-                    osc.start();
-                    osc.stop(audioCtx.currentTime + 0.15);
-                    step++;
-                }, intervalMs);
-            }
-
-            eqTimer = setInterval(() => {
-                document.querySelectorAll(".eq-col").forEach((bar, idx) => {
-                    const h = Math.floor(Math.random() * 18) + 3;
-                    bar.style.height = h + "px";
-                    bar.style.background = h > 15 ? "#ff003c" : "#00ff41";
-                });
-            }, 110);
-        }
-
-        function stopAudio() {
-            isPlaying = false;
-            clearInterval(stepTimer);
-            clearInterval(eqTimer);
-            htmlAudio.pause();
-            document.getElementById("play-pause-btn").innerHTML = "&#9654; PLAY";
-            document.querySelectorAll(".eq-col").forEach(b => { b.style.height = "3px"; b.style.background = "#00ff41"; });
-            renderPlaylist();
-        }
-
-        function togglePlay() { isPlaying ? stopAudio() : startAudio(); }
-        function nextTrack() { curIdx = (curIdx + 1) % playlist.length; startAudio(); }
-        function prevTrack() { curIdx = (curIdx - 1 + playlist.length) % playlist.length; startAudio(); }
-
-        renderPlaylist();
-
-    
-        
-
-
-
-
-
-        var boardState = [], selectedSq = null, turn = "w";
-        var icons = { p:"♟", r:"♜", n:"♞", b:"♝", q:"♛", k:"♚", P:"♙", R:"♖", N:"♘", B:"♗", Q:"♕", K:"♔" };
-        var fQuotes = [
-            "All that matters on the chessboard is good moves.",
-            "I like the moment when I break a man's ego.",
-            "Tactics flow from a superior position.",
-            "You have to have the fighting spirit. Force moves and take chances."
-        ];
-
-        function initChess() {
-            boardState = [
-                ["r","n","b","q","k","b","n","r"],
-                ["p","p","p","p","p","p","p","p"],
-                ["","","","","","","",""],
-                ["","","","","","","",""],
-                ["","","","","","","",""],
-                ["","","","","","","",""],
-                ["P","P","P","P","P","P","P","P"],
-                ["R","N","B","Q","K","B","N","R"]
-            ];
-            selectedSq = null;
-            turn = "w";
-            drawBoard();
-        }
-
-        function isWhite(p) { return p && p === p.toUpperCase(); }
-        function isBlack(p) { return p && p === p.toLowerCase(); }
-
-        function isValidMove(r1, c1, r2, c2) {
-            var p = boardState[r1][c1];
-            var target = boardState[r2][c2];
-            if (!p || (r1 === r2 && c1 === c2)) return false;
-            if (isWhite(p) && isWhite(target)) return false;
-            if (isBlack(p) && isBlack(target)) return false;
-            var dr = r2 - r1, dc = c2 - c1, adr = Math.abs(dr), adc = Math.abs(dc);
-            var t = p.toLowerCase();
-            if (t === "p") {
-                var dir = isWhite(p) ? -1 : 1;
-                var startR = isWhite(p) ? 6 : 1;
-                if (dc === 0 && !target) {
-                    if (dr === dir) return true;
-                    if (r1 === startR && dr === 2 * dir && !boardState[r1 + dir][c1]) return true;
-                }
-                if (adc === 1 && dr === dir && target) return true;
-                return false;
-            }
-            if (t === "n") return (adr === 2 && adc === 1) || (adr === 1 && adc === 2);
-            if (t === "k") return adr <= 1 && adc <= 1;
-            if (t === "r" && dr !== 0 && dc !== 0) return false;
-            if (t === "b" && adr !== adc) return false;
-            if (t === "q" && dr !== 0 && dc !== 0 && adr !== adc) return false;
-            var sr = dr === 0 ? 0 : dr / adr, sc = dc === 0 ? 0 : dc / adc;
-            var cr = r1 + sr, cc = c1 + sc;
-            while (cr !== r2 || cc !== c2) {
-                if (boardState[cr][cc]) return false;
-                cr += sr; cc += sc;
-            }
-            return true;
-        }
-
-        function drawBoard() {
-            var el = document.getElementById("chess-board");
-            if (!el) return;
-            el.innerHTML = "";
-            for (var r = 0; r < 8; r++) {
-                for (var c = 0; c < 8; c++) {
-                    var cell = document.createElement("div");
-                    var isDark = (r + c) % 2 === 1;
-                    var isSel = selectedSq && selectedSq[0] === r && selectedSq[1] === c;
-                    var p = boardState[r][c];
-                    cell.style.cssText = "display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;user-select:none;background:" + (isSel ? "#ff003c" : (isDark ? "#0f2912" : "#18181b")) + ";color:" + (isWhite(p) ? "#ffffff" : "#00ff41") + ";";
-                    if (p) cell.innerText = icons[p];
-                    cell.onclick = (function(rr, cc) { return function() { onCellClick(rr, cc); }; })(r, c);
-                    el.appendChild(cell);
-                }
-            }
-        }
-
-        function onCellClick(r, c) {
-            if (turn !== "w") return;
-            var p = boardState[r][c];
-            if (selectedSq) {
-                var r1 = selectedSq[0], c1 = selectedSq[1];
-                if (isValidMove(r1, c1, r, c)) {
-                    var captured = boardState[r][c];
-                    boardState[r][c] = boardState[r1][c1];
-                    boardState[r1][c1] = "";
-                    if (boardState[r][c] === "P" && r === 0) boardState[r][c] = "Q";
-                    selectedSq = null;
-                    drawBoard();
-                    if (captured === "k") { document.getElementById("chess-status").innerText = "VICTORY! YOU DEFEATED BOBBY FISCHER!"; turn = "end"; return; }
-                    turn = "b";
-                    document.getElementById("chess-status").innerText = "Status: Bobby Fischer is thinking...";
-                    setTimeout(fischerMove, 350);
-                    return;
-                }
-                selectedSq = null;
-                drawBoard();
-            }
-            if (isWhite(p)) {
-                selectedSq = [r, c];
-                drawBoard();
-            }
-        }
-
-        function fischerMove() {
-            var moves = [];
-            var vals = { P:10, N:30, B:30, R:50, Q:90, K:900 };
-            for (var r1 = 0; r1 < 8; r1++) {
-                for (var c1 = 0; c1 < 8; c1++) {
-                    if (!isBlack(boardState[r1][c1])) continue;
-                    for (var r2 = 0; r2 < 8; r2++) {
-                        for (var c2 = 0; c2 < 8; c2++) {
-                            if (isValidMove(r1, c1, r2, c2)) {
-                                var tgt = boardState[r2][c2];
-                                var sc = tgt ? (vals[tgt] || 5) : 0;
-                                if (r2 >= 3 && r2 <= 4 && c2 >= 3 && c2 <= 4) sc += 3;
-                                moves.push({ r1:r1, c1:c1, r2:r2, c2:c2, sc:sc, tgt:tgt });
-                            }
-                        }
-                    }
-                }
-            }
-            if (!moves.length) { document.getElementById("chess-status").innerText = "GAME OVER!"; return; }
-            moves.sort(function(a, b) { return b.sc - a.sc; });
-            var top = moves.filter(function(m) { return m.sc === moves[0].sc; });
-            var mv = top[Math.floor(Math.random() * top.length)];
-            boardState[mv.r2][mv.c2] = boardState[mv.r1][mv.c1];
-            boardState[mv.r1][mv.c1] = "";
-            if (boardState[mv.r2][mv.c2] === "p" && mv.r2 === 7) boardState[mv.r2][mv.c2] = "q";
-            drawBoard();
-            var files = ["a","b","c","d","e","f","g","h"];
-            var notation = files[mv.c2] + (8 - mv.r2);
-            document.getElementById("fischer-msg").innerText = "Bobby Fischer moved to " + notation + ": \"" + fQuotes[Math.floor(Math.random() * fQuotes.length)] + "\"";
-            if (mv.tgt === "K") { document.getElementById("chess-status").innerText = "CHECKMATE! Bobby Fischer Wins!"; turn = "end"; return; }
-            turn = "w";
-            document.getElementById("chess-status").innerText = "Status: Your Turn (White)";
-        }
-
-        function resetChess() { initChess(); document.getElementById("chess-status").innerText = "Status: Your Turn (White)"; }
-        initChess();
-
     </script>
 </body>
 </html>
