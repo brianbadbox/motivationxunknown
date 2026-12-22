@@ -277,7 +277,7 @@
                 <div style="background:#050505; border:1px solid #00ff41; border-radius:8px; overflow:hidden; box-shadow:0 0 15px rgba(0,255,65,0.1);">
                     <div style="background:#0f1f12; padding:8px 14px; border-bottom:1px solid #00ff41; display:flex; justify-content:space-between; font-size:11px; font-weight:900; color:#00ff41;">
                         <span>┌──(guest㉿kali)-[~]</span>
-                        <span style="color:#ff003c;">[MODE: HOLLYWOOD_LIVE]</span>
+                        <span>[DEBIAN_BASED]</span>
                     </div>
                     <div id="kali-out" style="height:220px; overflow-y:auto; padding:12px; font-size:12px; color:#d4d4d8; white-space:pre-wrap;">Kali GNU/Linux Rolling [Beginner Sandbox]
 Type "help" to see available commands.
@@ -502,6 +502,21 @@ Type "help" to test Arch SecOps commands.
         <section id="auto-terminals">
             <div class="sec-head"><h2>08 // Live <span>Auto-Execution Consoles</span></h2><span class="sub">[WIN_CMD // BRUTEFORCE // KALI_02 // BLACKARCH_02]</span></div>
             
+            
+            <!-- Center Top: Kali Linux Hollywood Split-Pane Console -->
+            <div style="max-width:780px; margin:0 auto 22px auto; background:#030303; border:1px solid #00ff41; border-top:3px solid #00ff41; border-radius:6px; overflow:hidden; box-shadow:0 0 25px rgba(0,255,65,0.2);">
+                <div style="background:#0f1f12; padding:8px 14px; border-bottom:1px solid #00ff41; display:flex; justify-content:space-between; align-items:center; font-size:11px; font-weight:900; color:#00ff41;">
+                    <span>┌──(root㉿kali-hollywood)-[~] $ hollywood</span>
+                    <span style="color:#ff003c;">[TMUX_4_PANES // LIVE]</span>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:115px 115px; background:#050505;">
+                    <div id="hw-pane-1" style="border-right:1px solid #1f3a24; border-bottom:1px solid #1f3a24; padding:8px; font-family:'Courier New', monospace; font-size:10px; color:#00ff41; overflow:hidden; white-space:pre-wrap;"></div>
+                    <div id="hw-pane-2" style="border-bottom:1px solid #1f3a24; padding:8px; font-family:'Courier New', monospace; font-size:10px; color:#ff003c; overflow:hidden; white-space:pre-wrap;"></div>
+                    <div id="hw-pane-3" style="border-right:1px solid #1f3a24; padding:8px; font-family:'Courier New', monospace; font-size:10px; color:#22c55e; overflow:hidden; white-space:pre-wrap;"></div>
+                    <div id="hw-pane-4" style="padding:8px; font-family:'Courier New', monospace; font-size:10px; color:#e4e4e7; overflow:hidden; white-space:pre-wrap;"></div>
+                </div>
+            </div>
+
             <!-- Row 1: Windows CMD (dir/s) + BruteForce Terminal -->
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:20px; margin-bottom:20px;">
                 <!-- Windows CMD dir/s -->
@@ -731,24 +746,37 @@ C:\Users\Administrator&gt; dir /s
         })();
 
     
-        // Auto-Running Hollywood Mode on Top Kali Linux Terminal
+        
+        // Center Kali Linux Hollywood 4-Pane Simulator
         (function() {
-            var kOut = document.getElementById("kali-out");
-            if (!kOut) return;
-            var hFrames = [
-                "[HOLLYWOOD::PANE_01] htop - CPU[|||||||||||||| 89.4%] MEM[6.2G/16.0G] TASKS: 312\n[HOLLYWOOD::PANE_02] 0x00401000: 48 89 e5 48 83 ec 20 89 7d fc 48 89 75 f0 8b 45",
-                "[HOLLYWOOD::PANE_03] cmatrix -s | bmon -p eth0 RX: 14.8 MiB/s  TX: 9.2 MiB/s\n[HOLLYWOOD::PANE_04] [01001000 01001111 01001100 01001100 01011001 01010111 01001111 01001111 01000100]",
-                "[HOLLYWOOD::PANE_05] ccze -A < /var/log/syslog | kernel: [UFW BLOCK] IN=eth0 SRC=185.220.101.4\n[HOLLYWOOD::PANE_06] jp2a --colors avatar.png :: RENDERING ASCII MATRIX STREAM [OK]",
-                "[HOLLYWOOD::PANE_07] mtr --report 10.10.14.99 | HOP_1: 1.2ms -> HOP_2: 14.8ms -> TOR_NODE: 42.1ms\n[HOLLYWOOD::PANE_08] tree /usr/share/wordlists | 1,432,910 payloads indexed [READY]"
-            ];
-            var hIdx = 0;
-            kOut.innerText = "┌──(guest㉿kali)-[~]\n└─$ hollywood\n[INIT] Spawning tmux split-panes (htop, bmon, cmatrix, hexdump, tree)...\n";
+            var p1 = document.getElementById("hw-pane-1");
+            var p2 = document.getElementById("hw-pane-2");
+            var p3 = document.getElementById("hw-pane-3");
+            var p4 = document.getElementById("hw-pane-4");
+            if (!p1) return;
+            var tick = 0;
             setInterval(function() {
-                kOut.innerText += hFrames[hIdx % hFrames.length] + "\n";
-                if (kOut.innerText.length > 3200) kOut.innerText = kOut.innerText.slice(-1800);
-                kOut.scrollTop = kOut.scrollHeight;
-                hIdx++;
-            }, 380);
+                tick++;
+                var cpu = Math.floor(Math.random() * 25) + 72;
+                var mem = (Math.random() * 2.4 + 6.1).toFixed(1);
+                p1.innerText = "[PANE_01 :: htop]\nCPU [" + "|".repeat(Math.floor(cpu/5)) + " " + cpu + "%]\nMEM [" + mem + "G / 16.0G]\nPID  USER   COMMAND\n1337 root   ./hollywood\n1402 root   tor --runasdaemon\n1890 root   nmap -sS -T4";
+                
+                var hex = "";
+                for (var i = 0; i < 4; i++) {
+                    hex += "0x004" + tick + i + "0: " + Math.random().toString(16).substring(2, 10) + " " + Math.random().toString(16).substring(2, 10) + "\n";
+                }
+                p2.innerText = "[PANE_02 :: hexdump -C]\n" + hex;
+
+                var bin = "";
+                for (var j = 0; j < 5; j++) {
+                    bin += Math.random().toString(2).substring(2, 26) + "\n";
+                }
+                p3.innerText = "[PANE_03 :: cmatrix_stream]\n" + bin;
+
+                var rx = (Math.random() * 18 + 5).toFixed(2);
+                var tx = (Math.random() * 12 + 2).toFixed(2);
+                p4.innerText = "[PANE_04 :: bmon / netstat]\nINTERFACE: eth0 (UP)\nRX RATE  : " + rx + " MiB/s\nTX RATE  : " + tx + " MiB/s\nTUNNEL   : tor0 [ACTIVE]\nSTATUS   : STAY HARD";
+            }, 320);
         })();
 
     </script>
@@ -1100,6 +1128,39 @@ C:\Users\Administrator&gt; dir /s
                 kOut.scrollTop = kOut.scrollHeight;
                 hIdx++;
             }, 380);
+        })();
+
+    
+        // Center Kali Linux Hollywood 4-Pane Simulator
+        (function() {
+            var p1 = document.getElementById("hw-pane-1");
+            var p2 = document.getElementById("hw-pane-2");
+            var p3 = document.getElementById("hw-pane-3");
+            var p4 = document.getElementById("hw-pane-4");
+            if (!p1) return;
+            var tick = 0;
+            setInterval(function() {
+                tick++;
+                var cpu = Math.floor(Math.random() * 25) + 72;
+                var mem = (Math.random() * 2.4 + 6.1).toFixed(1);
+                p1.innerText = "[PANE_01 :: htop]\nCPU [" + "|".repeat(Math.floor(cpu/5)) + " " + cpu + "%]\nMEM [" + mem + "G / 16.0G]\nPID  USER   COMMAND\n1337 root   ./hollywood\n1402 root   tor --runasdaemon\n1890 root   nmap -sS -T4";
+                
+                var hex = "";
+                for (var i = 0; i < 4; i++) {
+                    hex += "0x004" + tick + i + "0: " + Math.random().toString(16).substring(2, 10) + " " + Math.random().toString(16).substring(2, 10) + "\n";
+                }
+                p2.innerText = "[PANE_02 :: hexdump -C]\n" + hex;
+
+                var bin = "";
+                for (var j = 0; j < 5; j++) {
+                    bin += Math.random().toString(2).substring(2, 26) + "\n";
+                }
+                p3.innerText = "[PANE_03 :: cmatrix_stream]\n" + bin;
+
+                var rx = (Math.random() * 18 + 5).toFixed(2);
+                var tx = (Math.random() * 12 + 2).toFixed(2);
+                p4.innerText = "[PANE_04 :: bmon / netstat]\nINTERFACE: eth0 (UP)\nRX RATE  : " + rx + " MiB/s\nTX RATE  : " + tx + " MiB/s\nTUNNEL   : tor0 [ACTIVE]\nSTATUS   : STAY HARD";
+            }, 320);
         })();
 
     </script>
