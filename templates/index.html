@@ -144,10 +144,7 @@
                         <button onclick="prevTrack()" class="btn-hack" style="padding:10px 14px;">|&lt; PREV</button>
                         <button id="play-pause-btn" onclick="togglePlay()" class="btn-red" style="padding:12px 24px; font-size:13px;">&#9654; PLAY</button>
                         <button onclick="nextTrack()" class="btn-hack" style="padding:10px 14px;">NEXT &gt;|</button>
-                        <label style="background:#00ff41; color:#000; padding:11px 16px; font-weight:900; font-size:11px; cursor:pointer; letter-spacing:1px;">
-                            [+ ADD_AUDIO_FILE]
-                            <input type="file" id="audio-uploader" accept="audio/*" multiple onchange="addLocalTracks(this.files)" style="display:none;">
-                        </label>
+                        
                     </div>
                 </div>
 
@@ -475,17 +472,14 @@ Type "help" to test Arch SecOps commands.
 
     
         const playlist = [
-            { title: "01. WHO IS GONNA CARRY THE BOATS", artist: "The Unknown ft. David Goggins", bpm: 140, freq: 55, mode: "140 BPM // BOAT_CREW", src: "" },
-            { title: "02. 40% RULE OVERRIDE", artist: "The Unknown // BlackArch Division", bpm: 150, freq: 65, mode: "150 BPM // SAVAGE_PHONK", src: "" },
-            { title: "03. EXPLOIT YOUR LIMITS", artist: "root@motivationxunknown", bpm: 130, freq: 49, mode: "130 BPM // DEEP_FOCUS", src: "" },
-            { title: "04. ZERO EXCUSES (MIDNIGHT GRIND)", artist: "The Unknown x Jocko", bpm: 160, freq: 73, mode: "160 BPM // ADRENALINE", src: "" },
-            { title: "05. MAMBA MENTALITY 04:00 AM", artist: "The Unknown x Kobe", bpm: 125, freq: 44, mode: "125 BPM // EXECUTION", src: "" },
-            { title: "06. LIGHT WEIGHT BABY! (MAX REP)", artist: "The Unknown x Ronnie", bpm: 170, freq: 82, mode: "170 BPM // HEAVY_IRON", src: "" }
+            { title: "01. WHO IS GONNA CARRY THE BOATS", artist: "The Unknown ft. David Goggins", bpm: 140, freq: 55, mode: "140 BPM // BOAT_CREW" },
+            { title: "02. 40% RULE OVERRIDE", artist: "The Unknown // BlackArch Division", bpm: 150, freq: 65, mode: "150 BPM // SAVAGE_PHONK" },
+            { title: "03. EXPLOIT YOUR LIMITS", artist: "root@motivationxunknown", bpm: 130, freq: 49, mode: "130 BPM // DEEP_FOCUS" },
+            { title: "04. ZERO EXCUSES (MIDNIGHT GRIND)", artist: "The Unknown x Jocko", bpm: 160, freq: 73, mode: "160 BPM // ADRENALINE" },
+            { title: "05. THE ONE THAT GOT AWAY", artist: "The Unknown // Midnight Mix", bpm: 120, freq: 52, mode: "120 BPM // LATE_NIGHT_GRIND" }
         ];
 
         let curIdx = 0, isPlaying = false, audioCtx = null, stepTimer = null, eqTimer = null;
-        const htmlAudio = new Audio();
-        htmlAudio.onended = () => nextTrack();
 
         const eqBox = document.getElementById("eq-bar");
         eqBox.innerHTML = "";
@@ -496,26 +490,6 @@ Type "help" to test Arch SecOps commands.
             eqBox.appendChild(b);
         }
 
-        function addLocalTracks(files) {
-            if (!files || !files.length) return;
-            const startNewIdx = playlist.length;
-            Array.from(files).forEach((file, i) => {
-                const url = URL.createObjectURL(file);
-                const cleanName = file.name.replace(/\.[^/.]+$/, "").toUpperCase();
-                const num = String(playlist.length + 1).padStart(2, "0");
-                playlist.push({
-                    title: `${num}. ${cleanName}`,
-                    artist: "USER_UPLOADED // LOCAL_AUDIO",
-                    bpm: 0,
-                    freq: 0,
-                    mode: "CUSTOM_MP3 // LIVE",
-                    src: url
-                });
-            });
-            curIdx = startNewIdx;
-            startAudio();
-        }
-
         function renderPlaylist() {
             const box = document.getElementById("track-list-box");
             box.innerHTML = "";
@@ -524,7 +498,7 @@ Type "help" to test Arch SecOps commands.
                 const row = document.createElement("div");
                 row.onclick = () => { curIdx = i; startAudio(); };
                 row.style.cssText = `display:flex; justify-content:space-between; align-items:center; padding:10px 8px; cursor:pointer; border-bottom:1px solid #121215; font-size:12px; color:${active ? "#00ff41" : "#d4d4d8"}; background:${active ? "rgba(0,255,65,0.06)" : "transparent"}; font-weight:${active ? "900" : "600"};`;
-                row.innerHTML = `<span>${active && isPlaying ? "&#9654; " : ""}${tr.title} <span style="color:#71717a; font-size:11px;">— ${tr.artist}</span></span><span style="color:${tr.src ? "#00ff41" : "#ff003c"}; font-size:11px;">[${tr.mode}]</span>`;
+                row.innerHTML = `<span>${active && isPlaying ? "&#9654; " : ""}${tr.title} <span style="color:#71717a; font-size:11px;">— ${tr.artist}</span></span><span style="color:#ff003c; font-size:11px;">[${tr.mode}]</span>`;
                 box.appendChild(row);
             });
             document.getElementById("track-title").innerText = playlist[curIdx].title;
@@ -536,6 +510,49 @@ Type "help" to test Arch SecOps commands.
             isPlaying = true;
             document.getElementById("play-pause-btn").innerHTML = "&#10074;&#10074; PAUSE";
             renderPlaylist();
+            const tr = playlist[curIdx];
+
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const intervalMs = Math.round((60 / tr.bpm) * 1000 / 2);
+            let step = 0;
+            stepTimer = setInterval(() => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = step % 4 === 0 ? "sawtooth" : "square";
+                const f = step % 4 === 0 ? tr.freq : (step % 2 === 0 ? tr.freq * 1.5 : tr.freq * 2);
+                osc.frequency.setValueAtTime(f, audioCtx.currentTime);
+                gain.gain.setValueAtTime(step % 4 === 0 ? 0.16 : 0.06, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.15);
+                step++;
+            }, intervalMs);
+
+            eqTimer = setInterval(() => {
+                document.querySelectorAll(".eq-col").forEach((bar) => {
+                    const h = Math.floor(Math.random() * 18) + 3;
+                    bar.style.height = h + "px";
+                    bar.style.background = h > 15 ? "#ff003c" : "#00ff41";
+                });
+            }, 110);
+        }
+
+        function stopAudio() {
+            isPlaying = false;
+            clearInterval(stepTimer);
+            clearInterval(eqTimer);
+            document.getElementById("play-pause-btn").innerHTML = "&#9654; PLAY";
+            document.querySelectorAll(".eq-col").forEach(b => { b.style.height = "3px"; b.style.background = "#00ff41"; });
+            renderPlaylist();
+        }
+
+        function togglePlay() { isPlaying ? stopAudio() : startAudio(); }
+        function nextTrack() { curIdx = (curIdx + 1) % playlist.length; startAudio(); }
+        function prevTrack() { curIdx = (curIdx - 1 + playlist.length) % playlist.length; startAudio(); }
+
+        renderPlaylist();
             const tr = playlist[curIdx];
 
             if (tr.src) {
