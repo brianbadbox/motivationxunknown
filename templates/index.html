@@ -585,11 +585,23 @@ Type "help" to test Arch SecOps commands.
         function resetT() { clearInterval(iv); iv = null; t = 1500; upd(); }
 
         const playlist = [
-            { title: "01. WHO IS GONNA CARRY THE BOATS", artist: "The Unknown ft. David Goggins", bpm: 140, freq: 55, mode: "140 BPM // BOAT_CREW" },
-            { title: "02. 40% RULE OVERRIDE", artist: "The Unknown // BlackArch Division", bpm: 150, freq: 65, mode: "150 BPM // SAVAGE_PHONK" },
-            { title: "03. EXPLOIT YOUR LIMITS", artist: "root@motivationxunknown", bpm: 130, freq: 49, mode: "130 BPM // DEEP_FOCUS" },
-            { title: "04. ZERO EXCUSES (MIDNIGHT GRIND)", artist: "The Unknown x Jocko", bpm: 160, freq: 73, mode: "160 BPM // ADRENALINE" },
-            { title: "05. THE ONE THAT GOT AWAY", artist: "The Unknown // Midnight Mix", bpm: 120, freq: 52, mode: "120 BPM // LATE_NIGHT_GRIND" }
+            { title: "01. WHO IS GONNA CARRY THE BOATS (SYNTH)", artist: "The Unknown ft. David Goggins", bpm: 140, freq: 55, mode: "140 BPM // BOAT_CREW", src: "" },
+            { title: "02. 40% RULE OVERRIDE", artist: "The Unknown // BlackArch Division", bpm: 150, freq: 65, mode: "150 BPM // SAVAGE_PHONK", src: "" },
+            { title: "03. ELECTROSOULS - HARDX, NX!ZE (HYPER SLOWED + BASSBOOSTED)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_03.mp3" },
+            { title: "04. JUSTIN BIEBER - BEAUTY AND A BEAT (OFFICIAL MUSIC VIDEO) FT. NICKI MINAJ", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_04.mp3" },
+            { title: "05. LINDSEY STIRLING - CAROL OF THE BELLS (OFFICIAL MUSIC VIDEO)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_05.mp3" },
+            { title: "06. MONTAGEM DELÍRIO (SUPER SLOWED)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_06.mp3" },
+            { title: "07. MONTAGEM RITMO ASTRAL (SLOWED)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_07.mp3" },
+            { title: "08. MICHAEL JACKSON - BEAT IT (OFFICIAL 4K VIDEO)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_08.mp3" },
+            { title: "09. MICHAEL JACKSON - BILLIE JEAN (OFFICIAL VIDEO)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_09.mp3" },
+            { title: "10. MICHAEL JACKSON - THRILLER (OFFICIAL VIDEO - SHORTENED VERSION)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_10.mp3" },
+            { title: "11. SUA CAVALONA (ULTRA SLOWED)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_11.mp3" },
+            { title: "12. SIA - SNOWMAN [OFFICIAL VIDEO]", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_12.mp3" },
+            { title: "13. THE ONE THAT GOT AWAY - KATY PERRY (LYRICS)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_13.mp3" },
+            { title: "14. TWOBYTS - MIDNIGHT GRIND (NO DAYS OFF) [OFFICIAL MUSIC VIDEO] WORKOUT MOTIVATION", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_14.mp3" },
+            { title: "15. WHOS GONNA CARRY THE BOATS . DAVID GOGGINS MOTIVATIONAL SPEECH", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_15.mp3" },
+            { title: "16. ZAYLO - MONTAGEM URANIUM (SLOWED)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_16.mp3" },
+            { title: "17. KATY PERRY - _THE ONE THAT GOT AWAY (SLOWED + REVERB)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_17.mp3" }
         ];
 
         let curIdx = 0, isPlaying = false, audioCtx = null, stepTimer = null, eqTimer = null;
@@ -627,46 +639,17 @@ Type "help" to test Arch SecOps commands.
             renderPlaylist();
             const tr = playlist[curIdx];
             const lyrBox = document.getElementById("lyric-display");
+            if (lyrBox) lyrBox.style.display = "none";
 
-            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-
-            if (curIdx === 4) {
-                // Lagu #05 Khusus: Melodi "The One That Got Away" + Live Lyrics Sinkron
-                if (lyrBox) lyrBox.style.display = "block";
-                const melody = [
-                    { f: 329.63, l: "♪ Summer after high school, when we first met..." },
-                    { f: 329.63, l: "♪ Summer after high school, when we first met..." },
-                    { f: 369.99, l: "♪ We make-out in your Mustang to Radiohead..." },
-                    { f: 415.30, l: "♪ We make-out in your Mustang to Radiohead..." },
-                    { f: 369.99, l: "♪ And on my 18th birthday, we got matching tattoos..." },
-                    { f: 329.63, l: "♪ Used to steal your parents' liquor and climb to the roof..." },
-                    { f: 277.18, l: "♪ Talk about our future like we had a clue..." },
-                    { f: 246.94, l: "♪ Never planned that one day I'd be losing you..." },
-                    { f: 415.30, l: "♪ In another life, I would be your girl..." },
-                    { f: 493.88, l: "♪ We'd keep all our promises, be us against the world..." },
-                    { f: 440.00, l: "♪ In another life, I would make you stay..." },
-                    { f: 415.30, l: "♪ So I don't have to say you were the one that got away..." },
-                    { f: 369.99, l: "♪ The one that got away..." },
-                    { f: 329.63, l: "♪ [SYSTEM_OVERRIDE: USE THE PAIN AS FUEL — STAY HARD]" }
-                ];
-                let step = 0;
-                stepTimer = setInterval(() => {
-                    const note = melody[step % melody.length];
-                    if (lyrBox) lyrBox.innerText = note.l;
-                    const osc = audioCtx.createOscillator();
-                    const gain = audioCtx.createGain();
-                    osc.type = "triangle";
-                    osc.frequency.setValueAtTime(note.f, audioCtx.currentTime);
-                    gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.55);
-                    osc.connect(gain);
-                    gain.connect(audioCtx.destination);
-                    osc.start();
-                    osc.stop(audioCtx.currentTime + 0.55);
-                    step++;
-                }, 620);
+            if (tr.src) {
+                if (!window.realAudio) {
+                    window.realAudio = new Audio();
+                    window.realAudio.onended = function() { nextTrack(); };
+                }
+                window.realAudio.src = tr.src;
+                window.realAudio.play();
             } else {
-                if (lyrBox) lyrBox.style.display = "none";
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
                 const intervalMs = Math.round((60 / tr.bpm) * 1000 / 2);
                 let step = 0;
                 stepTimer = setInterval(() => {
@@ -689,7 +672,7 @@ Type "help" to test Arch SecOps commands.
                 document.querySelectorAll(".eq-col").forEach((bar) => {
                     const h = Math.floor(Math.random() * 18) + 3;
                     bar.style.height = h + "px";
-                    bar.style.background = curIdx === 4 ? "#00ff41" : (h > 15 ? "#ff003c" : "#00ff41");
+                    bar.style.background = h > 15 ? "#ff003c" : "#00ff41";
                 });
             }, 110);
         }
@@ -698,8 +681,7 @@ Type "help" to test Arch SecOps commands.
             isPlaying = false;
             clearInterval(stepTimer);
             clearInterval(eqTimer);
-            const lyrBox = document.getElementById("lyric-display");
-            if (lyrBox) lyrBox.style.display = "none";
+            if (window.realAudio) { window.realAudio.pause(); }
             document.getElementById("play-pause-btn").innerHTML = "&#9654; PLAY";
             document.querySelectorAll(".eq-col").forEach(b => { b.style.height = "3px"; b.style.background = "#00ff41"; });
             renderPlaylist();
