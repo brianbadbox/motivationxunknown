@@ -798,97 +798,147 @@ Type "help" to test Arch SecOps commands.
 
 
 
-        var game = null, selectedSq = null;
-        var pieceIcons = {
-            p:"♟", r:"♜", n:"♞", b:"♝", q:"♛", k:"♚",
-            P:"♙", R:"♖", N:"♘", B:"♗", Q:"♕", K:"♔"
-        };
-        var fischerQuotes = [
-            "My opponents make good moves too. Sometimes I do not take those things into consideration.",
+        var boardState = [], selectedSq = null, turn = "w";
+        var icons = { p:"♟", r:"♜", n:"♞", b:"♝", q:"♛", k:"♚", P:"♙", R:"♖", N:"♘", B:"♗", Q:"♕", K:"♔" };
+        var fQuotes = [
             "All that matters on the chessboard is good moves.",
-            "You have to have the fighting spirit. You have to force moves and take chances.",
             "I like the moment when I break a man's ego.",
-            "Tactics flow from a superior position."
+            "Tactics flow from a superior position.",
+            "You have to have the fighting spirit. Force moves and take chances."
         ];
 
         function initChess() {
-            if (typeof Chess === "undefined") return;
-            game = new Chess();
+            boardState = [
+                ["r","n","b","q","k","b","n","r"],
+                ["p","p","p","p","p","p","p","p"],
+                ["","","","","","","",""],
+                ["","","","","","","",""],
+                ["","","","","","","",""],
+                ["","","","","","","",""],
+                ["P","P","P","P","P","P","P","P"],
+                ["R","N","B","Q","K","B","N","R"]
+            ];
             selectedSq = null;
+            turn = "w";
             drawBoard();
         }
 
+        function isWhite(p) { return p && p === p.toUpperCase(); }
+        function isBlack(p) { return p && p === p.toLowerCase(); }
+
+        function isValidMove(r1, c1, r2, c2) {
+            var p = boardState[r1][c1];
+            var target = boardState[r2][c2];
+            if (!p || (r1 === r2 && c1 === c2)) return false;
+            if (isWhite(p) && isWhite(target)) return false;
+            if (isBlack(p) && isBlack(target)) return false;
+            var dr = r2 - r1, dc = c2 - c1, adr = Math.abs(dr), adc = Math.abs(dc);
+            var t = p.toLowerCase();
+            if (t === "p") {
+                var dir = isWhite(p) ? -1 : 1;
+                var startR = isWhite(p) ? 6 : 1;
+                if (dc === 0 && !target) {
+                    if (dr === dir) return true;
+                    if (r1 === startR && dr === 2 * dir && !boardState[r1 + dir][c1]) return true;
+                }
+                if (adc === 1 && dr === dir && target) return true;
+                return false;
+            }
+            if (t === "n") return (adr === 2 && adc === 1) || (adr === 1 && adc === 2);
+            if (t === "k") return adr <= 1 && adc <= 1;
+            if (t === "r" && dr !== 0 && dc !== 0) return false;
+            if (t === "b" && adr !== adc) return false;
+            if (t === "q" && dr !== 0 && dc !== 0 && adr !== adc) return false;
+            var sr = dr === 0 ? 0 : dr / adr, sc = dc === 0 ? 0 : dc / adc;
+            var cr = r1 + sr, cc = c1 + sc;
+            while (cr !== r2 || cc !== c2) {
+                if (boardState[cr][cc]) return false;
+                cr += sr; cc += sc;
+            }
+            return true;
+        }
+
         function drawBoard() {
-            var boardEl = document.getElementById("chess-board");
-            if (!boardEl || !game) return;
-            boardEl.innerHTML = "";
-            var b = game.board();
-            var files = ["a","b","c","d","e","f","g","h"];
+            var el = document.getElementById("chess-board");
+            if (!el) return;
+            el.innerHTML = "";
             for (var r = 0; r < 8; r++) {
                 for (var c = 0; c < 8; c++) {
-                    var sq = files[c] + (8 - r);
                     var cell = document.createElement("div");
                     var isDark = (r + c) % 2 === 1;
-                    cell.style.cssText = "display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;user-select:none;background:" + (sq === selectedSq ? "#ff003c" : (isDark ? "#0f2912" : "#18181b")) + ";color:" + (b[r][c] && b[r][c].color === "w" ? "#ffffff" : "#00ff41") + ";";
-                    if (b[r][c]) {
-                        var key = b[r][c].color === "w" ? b[r][c].type.toUpperCase() : b[r][c].type;
-                        cell.innerText = pieceIcons[key];
-                    }
-                    cell.onclick = (function(s) { return function() { onSqClick(s); }; })(sq);
-                    boardEl.appendChild(cell);
+                    var isSel = selectedSq && selectedSq[0] === r && selectedSq[1] === c;
+                    var p = boardState[r][c];
+                    cell.style.cssText = "display:flex;align-items:center;justify-content:center;font-size:28px;cursor:pointer;user-select:none;background:" + (isSel ? "#ff003c" : (isDark ? "#0f2912" : "#18181b")) + ";color:" + (isWhite(p) ? "#ffffff" : "#00ff41") + ";";
+                    if (p) cell.innerText = icons[p];
+                    cell.onclick = (function(rr, cc) { return function() { onCellClick(rr, cc); }; })(r, c);
+                    el.appendChild(cell);
                 }
             }
         }
 
-        function onSqClick(sq) {
-            if (!game || game.game_over() || game.turn() !== "w") return;
+        function onCellClick(r, c) {
+            if (turn !== "w") return;
+            var p = boardState[r][c];
             if (selectedSq) {
-                var move = game.move({ from: selectedSq, to: sq, promotion: "q" });
-                selectedSq = null;
-                drawBoard();
-                if (move) {
-                    updateChessStatus();
-                    if (!game.game_over()) setTimeout(fischerMove, 350);
+                var r1 = selectedSq[0], c1 = selectedSq[1];
+                if (isValidMove(r1, c1, r, c)) {
+                    var captured = boardState[r][c];
+                    boardState[r][c] = boardState[r1][c1];
+                    boardState[r1][c1] = "";
+                    if (boardState[r][c] === "P" && r === 0) boardState[r][c] = "Q";
+                    selectedSq = null;
+                    drawBoard();
+                    if (captured === "k") { document.getElementById("chess-status").innerText = "VICTORY! YOU DEFEATED BOBBY FISCHER!"; turn = "end"; return; }
+                    turn = "b";
+                    document.getElementById("chess-status").innerText = "Status: Bobby Fischer is thinking...";
+                    setTimeout(fischerMove, 350);
                     return;
                 }
+                selectedSq = null;
+                drawBoard();
             }
-            var p = game.get(sq);
-            if (p && p.color === "w") {
-                selectedSq = sq;
+            if (isWhite(p)) {
+                selectedSq = [r, c];
                 drawBoard();
             }
         }
 
         function fischerMove() {
-            var moves = game.moves({ verbose: true });
-            if (moves.length === 0) return;
-            var best = moves[Math.floor(Math.random() * moves.length)];
-            var vals = { p: 1, n: 3, b: 3, r: 5, q: 9 };
-            var bestScore = -1;
-            moves.forEach(function(m) {
-                var sc = m.captured ? (vals[m.captured] || 1) * 10 : 0;
-                if (m.san.indexOf("+") !== -1) sc += 3;
-                if (m.to === "e5" || m.to === "d5" || m.to === "e4" || m.to === "d4") sc += 2;
-                if (sc > bestScore) { bestScore = sc; best = m; }
-            });
-            game.move(best);
+            var moves = [];
+            var vals = { P:10, N:30, B:30, R:50, Q:90, K:900 };
+            for (var r1 = 0; r1 < 8; r1++) {
+                for (var c1 = 0; c1 < 8; c1++) {
+                    if (!isBlack(boardState[r1][c1])) continue;
+                    for (var r2 = 0; r2 < 8; r2++) {
+                        for (var c2 = 0; c2 < 8; c2++) {
+                            if (isValidMove(r1, c1, r2, c2)) {
+                                var tgt = boardState[r2][c2];
+                                var sc = tgt ? (vals[tgt] || 5) : 0;
+                                if (r2 >= 3 && r2 <= 4 && c2 >= 3 && c2 <= 4) sc += 3;
+                                moves.push({ r1:r1, c1:c1, r2:r2, c2:c2, sc:sc, tgt:tgt });
+                            }
+                        }
+                    }
+                }
+            }
+            if (!moves.length) { document.getElementById("chess-status").innerText = "GAME OVER!"; return; }
+            moves.sort(function(a, b) { return b.sc - a.sc; });
+            var top = moves.filter(function(m) { return m.sc === moves[0].sc; });
+            var mv = top[Math.floor(Math.random() * top.length)];
+            boardState[mv.r2][mv.c2] = boardState[mv.r1][mv.c1];
+            boardState[mv.r1][mv.c1] = "";
+            if (boardState[mv.r2][mv.c2] === "p" && mv.r2 === 7) boardState[mv.r2][mv.c2] = "q";
             drawBoard();
-            document.getElementById("fischer-msg").innerText = "Bobby Fischer played " + best.san + ": \"" + fischerQuotes[Math.floor(Math.random() * fischerQuotes.length)] + "\"";
-            updateChessStatus();
+            var files = ["a","b","c","d","e","f","g","h"];
+            var notation = files[mv.c2] + (8 - mv.r2);
+            document.getElementById("fischer-msg").innerText = "Bobby Fischer moved to " + notation + ": \"" + fQuotes[Math.floor(Math.random() * fQuotes.length)] + "\"";
+            if (mv.tgt === "K") { document.getElementById("chess-status").innerText = "CHECKMATE! Bobby Fischer Wins!"; turn = "end"; return; }
+            turn = "w";
+            document.getElementById("chess-status").innerText = "Status: Your Turn (White)";
         }
 
-        function updateChessStatus() {
-            var st = document.getElementById("chess-status");
-            if (game.in_checkmate()) st.innerText = "CHECKMATE! " + (game.turn() === "w" ? "Bobby Fischer Wins!" : "YOU DEFEATED BOBBY FISCHER!");
-            else if (game.in_draw()) st.innerText = "GAME OVER: Draw!";
-            else st.innerText = (game.turn() === "w" ? "Status: Your Turn (White)" : "Status: Bobby Fischer is thinking...") + (game.in_check() ? " [CHECK!]" : "");
-        }
-
-        function resetChess() {
-            if (game) { game.reset(); selectedSq = null; drawBoard(); document.getElementById("chess-status").innerText = "Status: Your Turn (White)"; }
-        }
-
-        window.addEventListener("load", initChess);
+        function resetChess() { initChess(); document.getElementById("chess-status").innerText = "Status: Your Turn (White)"; }
+        initChess();
 
     </script>
 </body>
