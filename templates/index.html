@@ -147,8 +147,21 @@
         </section>
 
         
+        
+        <section id="video-v1">
+            <div class="sec-head"><h2>00B-1 // Video <span>Archive [V1]</span></h2><span class="sub">[VISUAL_PROTOTYPE_FEED]</span></div>
+            <div style="background:#0a0a0c; border:1px solid #00ff41; border-left:4px solid #ff003c; border-radius:8px; padding:20px; box-shadow:0 0 25px rgba(0,255,65,0.12);">
+                <div style="font-size:11px; font-weight:900; color:#ff003c; letter-spacing:1.5px; margin-bottom:6px;">[RELEASE: V1 // PROTOTYPE_STREAM]</div>
+                <h3 style="font-size:18px; font-weight:900; color:#ffffff; margin-bottom:12px;">This is your video <span style="color:#00ff41; font-size:13px; font-weight:700;">(this just a prototype video the real of it is coming soon)</span></h3>
+                <video controls preload="metadata" style="width:100%; max-height:460px; background:#000000; border:1px solid #27272a; border-radius:6px;">
+                    <source src="/static/video/v1_video.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </section>
+
         <section id="playlist-player">
-            <div class="sec-head"><h2>00B // Choose Your <span>Favorite Music For Discipline</span></h2><span class="sub">(THIS IS JUST A PROTOTYPE OF THE MUSIC)</span></div>
+            <div class="sec-head"><h2>00B // Choose Your <span>Favorite Music For Discipline [V2]</span></h2><span class="sub">[WE UPGRADED V1 TO V2 // THIS IS JUST A PROTOTYPE OF THE MUSIC]</span></div>
             <div style="background:#0a0a0c; border:1px solid #00ff41; border-left:4px solid #ff003c; border-radius:8px; overflow:hidden; box-shadow:0 0 25px rgba(0,255,65,0.12);">
                 
                 <!-- Top Now Playing Bar -->
@@ -826,24 +839,98 @@ C:\Users\Administrator&gt; dir /s
         function resetT() { clearInterval(iv); iv = null; t = 1500; upd(); }
 
         const playlist = [
-            { title: "01. WHO IS GONNA CARRY THE BOATS (SYNTH)", artist: "The Unknown ft. David Goggins", bpm: 140, freq: 55, mode: "140 BPM // BOAT_CREW", src: "" },
-            { title: "02. 40% RULE OVERRIDE", artist: "The Unknown // BlackArch Division", bpm: 150, freq: 65, mode: "150 BPM // SAVAGE_PHONK", src: "" },
-            { title: "03. MONTAGEM DELÍRIO (SUPER SLOWED)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_03.mp3" },
-            { title: "04. ELECTROSOULS - HARDX, NX!ZE (HYPER SLOWED + BASSBOOSTED)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_04.mp3" },
-            { title: "05. JUSTIN BIEBER - BEAUTY AND A BEAT (OFFICIAL MUSIC VIDEO) FT. NICKI MINAJ", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_05.mp3" },
-            { title: "06. LINDSEY STIRLING - CAROL OF THE BELLS (OFFICIAL MUSIC VIDEO)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_06.mp3" },
-            { title: "07. MONTAGEM DELÍRIO (SUPER SLOWED)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_07.mp3" },
-            { title: "08. MONTAGEM RITMO ASTRAL (SLOWED)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_08.mp3" },
-            { title: "09. MICHAEL JACKSON - BEAT IT (OFFICIAL 4K VIDEO)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_09.mp3" },
-            { title: "10. MICHAEL JACKSON - BILLIE JEAN (OFFICIAL VIDEO)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_10.mp3" },
-            { title: "11. MICHAEL JACKSON - THRILLER (OFFICIAL VIDEO - SHORTENED VERSION)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_11.mp3" },
-            { title: "12. SUA CAVALONA (ULTRA SLOWED)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_12.mp3" },
-            { title: "13. SIA - SNOWMAN [OFFICIAL VIDEO]", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_13.mp3" },
-            { title: "14. THE ONE THAT GOT AWAY - KATY PERRY (LYRICS)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_14.mp3" },
-            { title: "15. TWOBYTS - MIDNIGHT GRIND (NO DAYS OFF) [OFFICIAL MUSIC VIDEO] WORKOUT MOTIVATION", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_15.mp3" },
-            { title: "16. WHOS GONNA CARRY THE BOATS . DAVID GOGGINS MOTIVATIONAL SPEECH", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_16.mp3" },
-            { title: "17. ZAYLO - MONTAGEM URANIUM (SLOWED)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_17.mp3" },
-            { title: "18. KATY PERRY - _THE ONE THAT GOT AWAY (SLOWED + REVERB)", artist: "The Unknown // Custom Archive", bpm: 130, freq: 55, mode: "REAL_AUDIO // MP3", src: "/static/audio/track_18.mp3" }
+            { title: "01. ELECTROSOULS - HARDX, NX!ZE (HYPER SLOWED + BASSBOOSTED) [V1]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V1 // MP3", src: "/static/audio/track_v2_01.mp3" },
+            { title: "02. JUSTIN BIEBER - BEAUTY AND A BEAT (OFFICIAL MUSIC VIDEO) FT. NICKI MINAJ [V1]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V1 // MP3", src: "/static/audio/track_v2_02.mp3" },
+            { title: "03. LINDSEY STIRLING - CAROL OF THE BELLS (OFFICIAL MUSIC VIDEO) [V1]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V1 // MP3", src: "/static/audio/track_v2_03.mp3" },
+            { title: "04. MONTAGEM DELÍRIO (SUPER SLOWED) [V1]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V1 // MP3", src: "/static/audio/track_v2_04.mp3" },
+            { title: "05. MONTAGEM RITMO ASTRAL (SLOWED) [V1]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V1 // MP3", src: "/static/audio/track_v2_05.mp3" },
+            { title: "06. MICHAEL JACKSON - BEAT IT (OFFICIAL 4K VIDEO) [V1]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V1 // MP3", src: "/static/audio/track_v2_06.mp3" },
+            { title: "07. MICHAEL JACKSON - BILLIE JEAN (OFFICIAL VIDEO) [V1]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V1 // MP3", src: "/static/audio/track_v2_07.mp3" },
+            { title: "08. MICHAEL JACKSON - THRILLER (OFFICIAL VIDEO - SHORTENED VERSION) [V1]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V1 // MP3", src: "/static/audio/track_v2_08.mp3" },
+            { title: "09. SUA CAVALONA (ULTRA SLOWED) [V1]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V1 // MP3", src: "/static/audio/track_v2_09.mp3" },
+            { title: "10. SIA - SNOWMAN [OFFICIAL VIDEO] [V1]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V1 // MP3", src: "/static/audio/track_v2_10.mp3" },
+            { title: "11. THE ONE THAT GOT AWAY - KATY PERRY (LYRICS) [V1]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V1 // MP3", src: "/static/audio/track_v2_11.mp3" },
+            { title: "12. TWOBYTS - MIDNIGHT GRIND (NO DAYS OFF) [OFFICIAL MUSIC VIDEO] WORKOUT MOTIVATION [V1]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V1 // MP3", src: "/static/audio/track_v2_12.mp3" },
+            { title: "13. WHOS GONNA CARRY THE BOATS . DAVID GOGGINS MOTIVATIONAL SPEECH [V1]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V1 // MP3", src: "/static/audio/track_v2_13.mp3" },
+            { title: "14. ZAYLO - MONTAGEM URANIUM (SLOWED) [V1]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V1 // MP3", src: "/static/audio/track_v2_14.mp3" },
+            { title: "15. KATY PERRY - _THE ONE THAT GOT AWAY (SLOWED + REVERB) [V1]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V1 // MP3", src: "/static/audio/track_v2_15.mp3" },
+            { title: "16. AARON SMITH - DANCIN (KRONO REMIX) - LYRICS(1) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_16.mp3" },
+            { title: "17. AARON SMITH - DANCIN (KRONO REMIX) - LYRICS [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_17.mp3" },
+            { title: "18. CHRIS GREY - LET THE WORLD BURN (OFFICIAL LYRIC VIDEO) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_18.mp3" },
+            { title: "19. DEMI LOVATO - HEART ATTACK (LYRICS) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_19.mp3" },
+            { title: "20. DRAKE - GODS PLAN [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_20.mp3" },
+            { title: "21. EMIN, JONY - KAMIN (ENGLISH TRANSLATION) (LYRICS) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_21.mp3" },
+            { title: "22. FUNK ABNORMAL (MEGA SLOWED) - DJ V12 [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_22.mp3" },
+            { title: "23. GODS PLAN X LOVE ME (DRAKE X JMSN) LYRICS AESTHETIC ENGLISH SONGS MASHUP [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_23.mp3" },
+            { title: "24. IMAGINE DRAGONS X J.I.D - ENEMY (FROM THE SERIES ARCANE LEAGUE OF LEGENDS) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_24.mp3" },
+            { title: "25. JMSN - LOVE ME (LYRICS) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_25.mp3" },
+            { title: "26. JOHN MICHAEL HOWELL - STORY OF A WARRIOR [OFFICIAL MUSIC VIDEO] [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_26.mp3" },
+            { title: "27. KALI UCHIS - MOONLIGHT (OFFICIAL MUSIC VIDEO) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_27.mp3" },
+            { title: "28. MONTAGEM DELÍRIO (SUPER SLOWED) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_28.mp3" },
+            { title: "29. MONTAGEM URANIUM (SLOWED) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_29.mp3" },
+            { title: "30. MARSHMELLO - ALONE (OFFICIAL MUSIC VIDEO) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_30.mp3" },
+            { title: "31. MEANT TO BE - SLOWED [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_31.mp3" },
+            { title: "32. MEANT TO BE [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_32.mp3" },
+            { title: "33. MY ORDINARY LIFE-THE LIVING TOMBSTONE [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_33.mp3" },
+            { title: "34. RAVYN LENAE - LOVE ME NOT (LYRICS) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_34.mp3" },
+            { title: "35. REX ORANGE COUNTY - WHAT ABOUT ME (LYRICS) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_35.mp3" },
+            { title: "36. SEM CONTROLE (SLOWED) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_36.mp3" },
+            { title: "37. SEM CONTROLE (ULTRA SLOWED) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_37.mp3" },
+            { title: "38. SEM CONTROLE [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_38.mp3" },
+            { title: "39. STARSET-MY DEMONS (LYRICS VIDEO) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_39.mp3" },
+            { title: "40. THE LIVING TOMBSTONE, FT. EUROBEAT BRONY-DISCORD (LYRICS VIDEO) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_40.mp3" },
+            { title: "41. ZERICXXN - MALEMO [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_41.mp3" },
+            { title: "42. DISCORD X MY ORDINARY LIFE FULL MASHUP [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_42.mp3" },
+            { title: "43. KAGE [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_43.mp3" },
+            { title: "44. LATE NIGHT DRIVE HOME - STRESS RELIEF (OFFICIAL LYRIC VIDEO) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_44.mp3" },
+            { title: "45. NIGHTFXRCE - SEM CONTROLE (MEGA SLOWED) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_45.mp3" },
+            { title: "46. 𝐊𝐚𝐠𝐞 (𝐒𝐋𝐎𝐖𝐄𝐃 + 𝐑𝐄𝐕𝐄𝐑𝐁) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_46.mp3" },
+            { title: "47. AARON SMITH - DANCIN (KRONO REMIX) - LYRICS(1) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_47.mp3" },
+            { title: "48. AARON SMITH - DANCIN (KRONO REMIX) - LYRICS [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_48.mp3" },
+            { title: "49. CHRIS GREY - LET THE WORLD BURN (OFFICIAL LYRIC VIDEO) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_49.mp3" },
+            { title: "50. DEMI LOVATO - HEART ATTACK (LYRICS) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_50.mp3" },
+            { title: "51. DRAKE - GODS PLAN [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_51.mp3" },
+            { title: "52. EMIN, JONY - KAMIN (ENGLISH TRANSLATION) (LYRICS) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_52.mp3" },
+            { title: "53. FUNK ABNORMAL (MEGA SLOWED) - DJ V12 [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_53.mp3" },
+            { title: "54. GODS PLAN X LOVE ME (DRAKE X JMSN) LYRICS AESTHETIC ENGLISH SONGS MASHUP [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_54.mp3" },
+            { title: "55. IMAGINE DRAGONS X J.I.D - ENEMY (FROM THE SERIES ARCANE LEAGUE OF LEGENDS) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_55.mp3" },
+            { title: "56. JMSN - LOVE ME (LYRICS) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_56.mp3" },
+            { title: "57. JOHN MICHAEL HOWELL - STORY OF A WARRIOR [OFFICIAL MUSIC VIDEO] [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_57.mp3" },
+            { title: "58. KALI UCHIS - MOONLIGHT (OFFICIAL MUSIC VIDEO) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_58.mp3" },
+            { title: "59. MONTAGEM DELÍRIO (SUPER SLOWED) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_59.mp3" },
+            { title: "60. MONTAGEM URANIUM (SLOWED) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_60.mp3" },
+            { title: "61. MARSHMELLO - ALONE (OFFICIAL MUSIC VIDEO) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_61.mp3" },
+            { title: "62. MEANT TO BE - SLOWED [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_62.mp3" },
+            { title: "63. MEANT TO BE [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_63.mp3" },
+            { title: "64. MY ORDINARY LIFE-THE LIVING TOMBSTONE [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_64.mp3" },
+            { title: "65. RAVYN LENAE - LOVE ME NOT (LYRICS) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_65.mp3" },
+            { title: "66. REX ORANGE COUNTY - WHAT ABOUT ME (LYRICS) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_66.mp3" },
+            { title: "67. SEM CONTROLE (SLOWED) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_67.mp3" },
+            { title: "68. SEM CONTROLE (ULTRA SLOWED) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_68.mp3" },
+            { title: "69. SEM CONTROLE [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_69.mp3" },
+            { title: "70. STARSET-MY DEMONS (LYRICS VIDEO) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_70.mp3" },
+            { title: "71. THE LIVING TOMBSTONE, FT. EUROBEAT BRONY-DISCORD (LYRICS VIDEO) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_71.mp3" },
+            { title: "72. ZERICXXN - MALEMO [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_72.mp3" },
+            { title: "73. DISCORD X MY ORDINARY LIFE FULL MASHUP [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_73.mp3" },
+            { title: "74. KAGE [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_74.mp3" },
+            { title: "75. LATE NIGHT DRIVE HOME - STRESS RELIEF (OFFICIAL LYRIC VIDEO) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_75.mp3" },
+            { title: "76. NIGHTFXRCE - SEM CONTROLE (MEGA SLOWED) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_76.mp3" },
+            { title: "77. 𝐊𝐚𝐠𝐞 (𝐒𝐋𝐎𝐖𝐄𝐃 + 𝐑𝐄𝐕𝐄𝐑𝐁) [V2]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V2 // MP3", src: "/static/audio/track_v2_77.mp3" },
+            { title: "78. ELECTROSOULS - HARDX, NX!ZE (HYPER SLOWED + BASSBOOSTED) [V1]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V1 // MP3", src: "/static/audio/track_v2_78.mp3" },
+            { title: "79. JUSTIN BIEBER - BEAUTY AND A BEAT (OFFICIAL MUSIC VIDEO) FT. NICKI MINAJ [V1]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V1 // MP3", src: "/static/audio/track_v2_79.mp3" },
+            { title: "80. LINDSEY STIRLING - CAROL OF THE BELLS (OFFICIAL MUSIC VIDEO) [V1]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V1 // MP3", src: "/static/audio/track_v2_80.mp3" },
+            { title: "81. MONTAGEM DELÍRIO (SUPER SLOWED) [V1]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V1 // MP3", src: "/static/audio/track_v2_81.mp3" },
+            { title: "82. MONTAGEM RITMO ASTRAL (SLOWED) [V1]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V1 // MP3", src: "/static/audio/track_v2_82.mp3" },
+            { title: "83. MICHAEL JACKSON - BEAT IT (OFFICIAL 4K VIDEO) [V1]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V1 // MP3", src: "/static/audio/track_v2_83.mp3" },
+            { title: "84. MICHAEL JACKSON - BILLIE JEAN (OFFICIAL VIDEO) [V1]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V1 // MP3", src: "/static/audio/track_v2_84.mp3" },
+            { title: "85. MICHAEL JACKSON - THRILLER (OFFICIAL VIDEO - SHORTENED VERSION) [V1]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V1 // MP3", src: "/static/audio/track_v2_85.mp3" },
+            { title: "86. SUA CAVALONA (ULTRA SLOWED) [V1]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V1 // MP3", src: "/static/audio/track_v2_86.mp3" },
+            { title: "87. SIA - SNOWMAN [OFFICIAL VIDEO] [V1]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V1 // MP3", src: "/static/audio/track_v2_87.mp3" },
+            { title: "88. THE ONE THAT GOT AWAY - KATY PERRY (LYRICS) [V1]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V1 // MP3", src: "/static/audio/track_v2_88.mp3" },
+            { title: "89. TWOBYTS - MIDNIGHT GRIND (NO DAYS OFF) [OFFICIAL MUSIC VIDEO] WORKOUT MOTIVATION [V1]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V1 // MP3", src: "/static/audio/track_v2_89.mp3" },
+            { title: "90. WHOS GONNA CARRY THE BOATS . DAVID GOGGINS MOTIVATIONAL SPEECH [V1]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V1 // MP3", src: "/static/audio/track_v2_90.mp3" },
+            { title: "91. ZAYLO - MONTAGEM URANIUM (SLOWED) [V1]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V1 // MP3", src: "/static/audio/track_v2_91.mp3" },
+            { title: "92. KATY PERRY - _THE ONE THAT GOT AWAY (SLOWED + REVERB) [V1]", artist: "The Unknown // V2 Audio Engine", bpm: 130, freq: 55, mode: "UPGRADED_V1 // MP3", src: "/static/audio/track_v2_92.mp3" }
         ];
 
         let curIdx = 0, isPlaying = false, audioCtx = null, stepTimer = null, eqTimer = null;
