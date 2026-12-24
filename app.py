@@ -81,5 +81,62 @@ def robots():
     txt = "User-agent: *\nAllow: /\nSitemap: https://motivationxunknown.vercel.app/sitemap.xml"
     return app.response_class(txt, mimetype="text/plain")
 
+import os, time, hmac, hashlib
+from flask import abort
+
+# Anti-Brute-Force Tracker (Max 3 percobaan per 15 menit)
+FAILED_ATTEMPTS = {}
+MAX_ATTEMPTS = 3
+LOCKOUT_SECONDS = 900
+
+# Password diambil dari brankas Environment Variable Vercel (aman dari GitHub Public)
+MASTER_PASS = os.environ.get("ADMIN_MASTER_PASS", "UNKNOWN_ROOT_2026")
+SALT = b"mxu_hardened_salt_2026"
+DERIVED_KEY = hashlib.pbkdf2_hmac("sha256", MASTER_PASS.encode("utf-8"), SALT, 600000)
+
+@app.after_request
+def add_security_headers(response):
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    return response
+
+@app.route("/api/admin-auth", methods=["POST"])
+def admin_auth():
+    client_ip = request.headers.get("X-Forwarded-For", request.remote_addr or "unknown").split(",")[0].strip()
+    now = time.time()
+
+    # Cek apakah IP sedang dikunci karena brute-force
+    record = FAILED_ATTEMPTS.get(client_ip, {"count": 0, "lock_until": 0})
+    if now < record["lock_until"]:
+        wait_min = int((record["lock_until"] - now) // 60) + 1
+        return jsonify({"ok": False, "msg": f"IP LOCKED (BRUTE-FORCE DETECTED). Wait {wait_min}m."}), 429
+
+    # Validasi ketat tipe data JSON (Anti-Injection)
+    if not request.is_json:
+        return jsonify({"ok": False, "msg": "Invalid payload format"}), 400
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({"ok": False, "msg": "Malformed request"}), 400
+
+    pw = data.get("password", "")
+    if not isinstance(pw, str) or len(pw) == 0 or len(pw) > 128:
+        return jsonify({"ok": False, "msg": "Invalid passkey length"}), 400
+
+    # Verifikasi PBKDF2 600.000 iterasi + Constant-Time Compare
+    candidate_key = hashlib.pbkdf2_hmac("sha256", pw.encode("utf-8"), SALT, 600000)
+    if hmac.compare_digest(candidate_key, DERIVED_KEY):
+        FAILED_ATTEMPTS.pop(client_ip, None)
+        return jsonify({"ok": True})
+
+    # Catat kegagalan & kunci jika mencapai 3x salah
+    record["count"] += 1
+    if record["count"] >= MAX_ATTEMPTS:
+        record["lock_until"] = now + LOCKOUT_SECONDS
+        record["count"] = 0
+    FAILED_ATTEMPTS[client_ip] = record
+    time.sleep(1.2)  # Perlambat otomatis untuk menggagalkan script brute-force
+    return jsonify({"ok": False, "msg": "INVALID PASSKEY"}), 401
+
 if __name__ == "__main__":
     app.run(debug=True, host="0.0.0.0", port=80)
