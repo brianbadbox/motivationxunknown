@@ -138,5 +138,59 @@ def admin_auth():
     time.sleep(1.2)  # Perlambat otomatis untuk menggagalkan script brute-force
     return jsonify({"ok": False, "msg": "INVALID PASSKEY"}), 401
 
+
+import urllib.request, json as pyjson
+
+FB_URL = "https://motivationxunknown-chat-default-rtdb.asia-southeast1.firebasedatabase.app"
+
+def smart_ai_reply(msg):
+    m = msg.lower()
+    if any(k in m for k in ["siapa", "who", "unknown", "creator", "pencipta"]):
+        return "[AI_NODE]: You are inside motivationxunknown, forged by The Unknown. Your message has been routed straight to the Creator's encrypted inbox."
+    if any(k in m for k in ["motivasi", "malas", "capek", "tired", "give up", "menyerah"]):
+        return "[AI_NODE]: Remember the 40% Rule. When your mind tells you to quit, you are only 40% done. Stay hard! (Forwarded to Creator)."
+    if any(k in m for k in ["kali", "blackarch", "hack", "nmap", "linux", "cmd"]):
+        return "[AI_NODE]: Use the 1:1 OS Terminals at the bottom of this site to practice your commands. Your message is also queued for the Creator."
+    return "[AI_NODE]: Message received and forwarded directly to The Unknown (Creator). Stay disciplined while awaiting direct reply."
+
+@app.route("/api/chat", methods=["GET", "POST"])
+def handle_chat():
+    db_endpoint = FB_URL + "/messages.json"
+    if request.method == "GET":
+        try:
+            req = urllib.request.urlopen(db_endpoint, timeout=5)
+            raw = pyjson.loads(req.read().decode("utf-8")) or {}
+            items = [dict(v, id=k) for k, v in raw.items()]
+            items.sort(key=lambda x: x.get("ts", 0))
+            return jsonify({"ok": True, "messages": items[-50:]})
+        except Exception:
+            return jsonify({"ok": True, "messages": []})
+
+    data = request.get_json(silent=True) or {}
+    sender = str(data.get("sender", "Visitor"))[:30]
+    text = str(data.get("text", "")).strip()[:500]
+    is_creator = bool(data.get("is_creator", False))
+    admin_pw = str(data.get("password", ""))
+
+    if not text:
+        return jsonify({"ok": False}), 400
+
+    if is_creator:
+        cand = hashlib.pbkdf2_hmac("sha256", admin_pw.encode("utf-8"), SALT, 600000)
+        if not hmac.compare_digest(cand, DERIVED_KEY):
+            return jsonify({"ok": False, "msg": "Unauthorized Creator"}), 401
+        entry = {"sender": "THE UNKNOWN [CREATOR]", "text": text, "role": "creator", "ts": time.time()}
+        req = urllib.request.Request(db_endpoint, data=pyjson.dumps(entry).encode("utf-8"), headers={"Content-Type": "application/json"}, method="POST")
+        urllib.request.urlopen(req, timeout=5)
+        return jsonify({"ok": True})
+
+    now = time.time()
+    user_entry = {"sender": sender, "text": text, "role": "user", "ts": now}
+    ai_entry = {"sender": "UNKNOWN_AI", "text": smart_ai_reply(text), "role": "ai", "ts": now + 0.1}
+    for item in [user_entry, ai_entry]:
+        req = urllib.request.Request(db_endpoint, data=pyjson.dumps(item).encode("utf-8"), headers={"Content-Type": "application/json"}, method="POST")
+        urllib.request.urlopen(req, timeout=5)
+    return jsonify({"ok": True})
+
 if __name__ == "__main__":
     app.run(debug=True, host="0.0.0.0", port=80)
