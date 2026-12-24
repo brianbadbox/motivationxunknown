@@ -97,6 +97,10 @@
 
 
     <canvas id="matrix-bg" style="position:fixed; inset:0; z-index:-1; opacity:0.16; pointer-events:none;"></canvas>
+        <div style="background:#030303; border-bottom:1px solid #00ff41; padding:6px 16px; display:flex; justify-content:space-between; align-items:center; font-size:10px; font-weight:900; color:#00ff41; letter-spacing:1px;">
+        <span>[SYSTEM: MOTIVATIONXUNKNOWN // ENCRYPTED_NODE]</span>
+        <button type="button" id="admin-trigger-btn" onclick="openAdminModal()" style="background:#00ff41; color:#000000; border:none; padding:4px 12px; font-family:inherit; font-size:10px; font-weight:900; cursor:pointer; letter-spacing:1px;">[ADMIN_AUTH]</button>
+    </div>
     <div style="background:#0c0204; border-bottom:1px solid #ff003c; padding:6px 16px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; font-size:10px; font-weight:900; color:#ff003c; letter-spacing:1px;">
         <span>[ONION_V3: motivationxunknown7x9q.onion] // [PGP_VERIFIED: 0x9F4B...E81A]</span>
         <span id="circuit-path" style="color:#00ff41;">CIRCUIT: [Germany] -&gt; [Iceland] -&gt; [Switzerland]</span>
@@ -238,7 +242,11 @@
         
         <section id="onion-directory">
             <div class="sec-head"><h2>00D // Restricted <span>Darkweb Nodes</span></h2><span class="sub">[CLEARNET_BLOCKED // TOR_ONLY]</span></div>
-            <div style="background:#0c0204; border:2px solid #ff003c; padding:22px; display:flex; flex-direction:column; gap:14px; box-shadow:0 0 25px rgba(255,0,60,0.25);">
+                <div style="background:#030303; border-bottom:1px solid #00ff41; padding:6px 16px; display:flex; justify-content:space-between; align-items:center; font-size:10px; font-weight:900; color:#00ff41; letter-spacing:1px;">
+        <span>[SYSTEM: MOTIVATIONXUNKNOWN // ENCRYPTED_NODE]</span>
+        <button type="button" id="admin-trigger-btn" onclick="openAdminModal()" style="background:#00ff41; color:#000000; border:none; padding:4px 12px; font-family:inherit; font-size:10px; font-weight:900; cursor:pointer; letter-spacing:1px;">[ADMIN_AUTH]</button>
+    </div>
+    <div style="background:#0c0204; border:2px solid #ff003c; padding:22px; display:flex; flex-direction:column; gap:14px; box-shadow:0 0 25px rgba(255,0,60,0.25);">
                 <div style="background:#1f0409; border:1px dashed #ff003c; padding:12px; color:#ff003c; font-size:12px; font-weight:900; letter-spacing:1px;">
                     &#9888; WARNING: THIS IS A REAL DARKWEB (.ONION) DIRECTORY. DIRECT ACCESS IS LOCKED ON STANDARD BROWSERS — YOU CAN ONLY ACCESS THESE NODES IN TOR!
                 </div>
