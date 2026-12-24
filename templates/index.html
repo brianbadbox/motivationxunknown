@@ -99,7 +99,7 @@
     <canvas id="matrix-bg" style="position:fixed; inset:0; z-index:-1; opacity:0.16; pointer-events:none;"></canvas>
         <div style="background:#030303; border-bottom:1px solid #00ff41; padding:6px 16px; display:flex; justify-content:space-between; align-items:center; font-size:10px; font-weight:900; color:#00ff41; letter-spacing:1px;">
         <span>[SYSTEM: MOTIVATIONXUNKNOWN // ENCRYPTED_NODE]</span>
-        <button type="button" id="admin-trigger-btn" onclick="openAdminModal()" style="background:#00ff41; color:#000000; border:none; padding:4px 12px; font-family:inherit; font-size:10px; font-weight:900; cursor:pointer; letter-spacing:1px;">[ADMIN_AUTH]</button>
+        
     </div>
     <div style="background:#0c0204; border-bottom:1px solid #ff003c; padding:6px 16px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; font-size:10px; font-weight:900; color:#ff003c; letter-spacing:1px;">
         <span>[ONION_V3: motivationxunknown7x9q.onion] // [PGP_VERIFIED: 0x9F4B...E81A]</span>
@@ -109,7 +109,7 @@
 
     <header><nav>
         <div class="logo">root@<span>motivationxunknown</span>:~#</div>
-        <div class="nav-links"><a href="#war">[01_PAYLOAD_PLAN]</a><a href="#legends">[02_ELITE_NODES]</a><a href="#timer">[03_CRON_TIMER]</a></div>
+        <div class="nav-links"><a href="#war">[01_PAYLOAD_PLAN]</a><a href="#legends">[02_ELITE_NODES]</a><a href="#timer">[03_CRON_TIMER]</a><a href="#admin" id="admin-trigger-btn" onclick="event.preventDefault();openAdminModal();" style="background:#00ff41;color:#000;padding:3px 9px;border-radius:3px;">[ADMIN_AUTH]</a></div>
     </nav></header>
     <main>
         <section class="hero">
@@ -244,7 +244,7 @@
             <div class="sec-head"><h2>00D // Restricted <span>Darkweb Nodes</span></h2><span class="sub">[CLEARNET_BLOCKED // TOR_ONLY]</span></div>
                 <div style="background:#030303; border-bottom:1px solid #00ff41; padding:6px 16px; display:flex; justify-content:space-between; align-items:center; font-size:10px; font-weight:900; color:#00ff41; letter-spacing:1px;">
         <span>[SYSTEM: MOTIVATIONXUNKNOWN // ENCRYPTED_NODE]</span>
-        <button type="button" id="admin-trigger-btn" onclick="openAdminModal()" style="background:#00ff41; color:#000000; border:none; padding:4px 12px; font-family:inherit; font-size:10px; font-weight:900; cursor:pointer; letter-spacing:1px;">[ADMIN_AUTH]</button>
+        
     </div>
     <div style="background:#0c0204; border:2px solid #ff003c; padding:22px; display:flex; flex-direction:column; gap:14px; box-shadow:0 0 25px rgba(255,0,60,0.25);">
                 <div style="background:#1f0409; border:1px dashed #ff003c; padding:12px; color:#ff003c; font-size:12px; font-weight:900; letter-spacing:1px;">
