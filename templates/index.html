@@ -634,6 +634,51 @@ C:\Users\Administrator&gt; dir /s
 
             </div>
         </section>
+    
+        <section id="full-os-terminals">
+            <div class="sec-head"><h2>10 // Full 1:1 <span>OS Terminal Suite</span></h2><span class="sub">[KALI_ZSH // BLACKARCH_SECOPS // WINDOWS_CMD // TYPE "help"]</span></div>
+            <div style="display:flex; flex-direction:column; gap:24px;">
+                <div onclick="document.getElementById('k1-in').focus()" style="background:#0a0c10; border:1px solid #2b313c; border-radius:8px; overflow:hidden; font-family:monospace;">
+                    <div style="background:#1c1f26; padding:8px 14px; border-bottom:1px solid #2b313c; display:flex; justify-content:space-between;">
+                        <span style="font-size:12px; color:#d4d4d8; font-weight:700;">root@kali: ~ (zsh)</span>
+                        <span style="font-size:10px; color:#38bdf8; font-weight:800;">[KALI_ROLLING_1:1]</span>
+                    </div>
+                    <div id="k1-out" style="height:280px; overflow-y:auto; padding:14px; font-size:13px; color:#e2e8f0; white-space:pre-wrap; line-height:1.45;"></div>
+                    <div style="padding:0 14px 14px 14px; font-size:13px;">
+                        <div id="k1-prompt-top" style="color:#38bdf8; font-weight:700;">┌──(root㉿kali)-[~]</div>
+                        <div style="display:flex; align-items:center;">
+                            <span style="color:#38bdf8; font-weight:700; margin-right:8px;">└─#</span>
+                            <input id="k1-in" type="text" autocomplete="off" spellcheck="false" onkeydown="handleTermKey(event, 'kali')" style="flex:1; background:transparent; border:none; color:#ffffff; font-family:inherit; font-size:13px; outline:none;">
+                        </div>
+                    </div>
+                </div>
+                <div onclick="document.getElementById('ba1-in').focus()" style="background:#070709; border:1px solid #ff003c; border-radius:8px; overflow:hidden; font-family:monospace;">
+                    <div style="background:#1a050a; padding:8px 14px; border-bottom:1px solid #ff003c; display:flex; justify-content:space-between;">
+                        <span style="font-size:12px; color:#ff003c; font-weight:800;">[root@blackarch ~]# (arch-secops)</span>
+                        <span style="font-size:10px; color:#ff003c; font-weight:800;">[BLACKARCH_1:1]</span>
+                    </div>
+                    <div id="ba1-out" style="height:280px; overflow-y:auto; padding:14px; font-size:13px; color:#e4e4e7; white-space:pre-wrap; line-height:1.45;"></div>
+                    <div style="padding:0 14px 14px 14px; display:flex; align-items:center; font-size:13px;">
+                        <span id="ba1-prompt" style="color:#ff003c; font-weight:800; margin-right:8px;">[root@blackarch ~]#</span>
+                        <input id="ba1-in" type="text" autocomplete="off" spellcheck="false" onkeydown="handleTermKey(event, 'arch')" style="flex:1; background:transparent; border:none; color:#00ff41; font-family:inherit; font-size:13px; outline:none;">
+                    </div>
+                </div>
+                <div onclick="document.getElementById('win1-in').focus()" style="background:#0c0c0c; border:1px solid #52525b; border-radius:6px; overflow:hidden; font-family:'Consolas', monospace;">
+                    <div style="background:#ffffff; padding:6px 12px; display:flex; justify-content:space-between; color:#000000; font-size:12px; font-weight:700;">
+                        <span>C:\_ Command Prompt - cmd.exe</span>
+                        <span>&#8212; &nbsp; &#9744; &nbsp; &#10005;</span>
+                    </div>
+                    <div id="win1-out" style="height:280px; overflow-y:auto; padding:12px 14px; font-size:13px; color:#cccccc; white-space:pre-wrap; line-height:1.4;">Microsoft Windows [Version 10.0.22631.4602]
+(c) Microsoft Corporation. All rights reserved.
+
+</div>
+                    <div style="padding:0 14px 14px 14px; display:flex; align-items:center; font-size:13px;">
+                        <span id="win1-prompt" style="color:#cccccc; margin-right:4px;">C:\Users\Administrator&gt;</span>
+                        <input id="win1-in" type="text" autocomplete="off" spellcheck="false" onkeydown="handleTermKey(event, 'win')" style="flex:1; background:transparent; border:none; color:#cccccc; font-family:inherit; font-size:13px; outline:none;">
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
     <script src="https://cloudflare.com">
         
@@ -890,7 +935,116 @@ C:\Users\Administrator&gt; dir /s
             btn.innerText = active ? "[ENABLE LIVE TEXT EDIT]" : "[DISABLE LIVE TEXT EDIT]";
         }
 
-    </script>
+    
+const vfs = {
+  kali: { cwd: "/root", hist: [], hIdx: -1,
+    files: { "/root": ["Desktop", "Documents", "Downloads", "web-motivasi", "exploit.py", "targets.txt"], "/root/web-motivasi": ["app.py", "vercel.json", "templates", "public"], "/root/Desktop": ["flipper.sub"], "/root/Documents": ["goggins.txt"], "/root/Downloads": ["rockyou.txt"] },
+    contents: { "exploit.py": "#!/usr/bin/env python3\nprint('[+] Target audited: STAY HARD')", "targets.txt": "127.0.0.1\nmotivationxunknown.vercel.app", "goggins.txt": "RULE 01: 40% Rule.\nRULE 02: Who is gonna carry the boats?!" }
+  },
+  arch: { cwd: "/root", hist: [], hIdx: -1,
+    files: { "/root": ["arsenal", "wordlists", "kernel_audit.c", "torrc.conf"], "/root/arsenal": ["radare2", "pwntools", "john", "hashcat"], "/root/wordlists": ["rockyou.txt"] },
+    contents: { "kernel_audit.c": "#include <stdio.h>\nint main(){ printf(\"BlackArch Ready\\n\"); return 0; }", "torrc.conf": "SocksPort 9050\nHiddenServicePort 80 127.0.0.1:8000" }
+  },
+  win: { cwd: "C:\\Users\\Administrator", hist: [], hIdx: -1,
+    dirs: { "C:\\Users\\Administrator": ["Desktop", "Documents", "secret_vault.txt", "system_log.dat"], "C:\\Windows\\System32": ["cmd.exe", "regedit.exe", "ntoskrnl.exe"] },
+    contents: { "secret_vault.txt": "SYSTEM ACCESS: AUTHORIZED\r\nMOTTO: DO IT HARDER.", "system_log.dat": "[OK] Firewall: ENFORCED" }
+  }
+};
+function handleTermKey(e, os) {
+  const inp = document.getElementById(os === "kali" ? "k1-in" : (os === "arch" ? "ba1-in" : "win1-in"));
+  const st = vfs[os];
+  if (e.key === "ArrowUp") { e.preventDefault(); if (st.hIdx < st.hist.length - 1) { st.hIdx++; inp.value = st.hist[st.hist.length - 1 - st.hIdx]; } }
+  else if (e.key === "ArrowDown") { e.preventDefault(); if (st.hIdx > 0) { st.hIdx--; inp.value = st.hist[st.hist.length - 1 - st.hIdx]; } else { st.hIdx = -1; inp.value = ""; } }
+  else if (e.key === "Enter") { const raw = inp.value; inp.value = ""; if (raw.trim()) { st.hist.push(raw); st.hIdx = -1; } execOS(os, raw); }
+}
+function execOS(os, raw) {
+  const out = document.getElementById(os === "kali" ? "k1-out" : (os === "arch" ? "ba1-out" : "win1-out"));
+  const trim = raw.trim(), args = trim.split(/\s+/), cmd = (args[0] || "").toLowerCase();
+  if (os === "kali") {
+    const dp = vfs.kali.cwd === "/root" ? "~" : vfs.kali.cwd;
+    out.innerText += `┌──(root㉿kali)-[${dp}]\n└─# ${raw}\n`;
+    if (!trim) return;
+    if (cmd === "clear") { out.innerText = ""; return; }
+    let r = "";
+    if (cmd === "help") r = "Commands: ls [-la], cd <dir>, pwd, cat <file>, mkdir, touch, rm, whoami, id, uname -a, ip a, nmap, msfconsole, sqlmap, neofetch, ps aux, history, clear";
+    else if (cmd === "pwd") r = vfs.kali.cwd;
+    else if (cmd === "whoami") r = "root";
+    else if (cmd === "id") r = "uid=0(root) gid=0(root) groups=0(root)";
+    else if (cmd === "uname") r = "Linux kali 6.8.11-kali-amd64 #1 SMP x86_64 GNU/Linux";
+    else if (cmd === "ls") { const l = vfs.kali.files[vfs.kali.cwd] || []; r = (args[1] && args[1].includes("l")) ? l.map(f => (f.includes(".") ? "-rw-r--r-- 1 root root 2048 " : "drwxr-xr-x 2 root root 4096 ") + f).join("\n") : l.join("  "); }
+    else if (cmd === "cd") { const t = args[1]; if (!t || t === "~" || t === "..") vfs.kali.cwd = "/root"; else if (vfs.kali.files[vfs.kali.cwd + "/" + t]) vfs.kali.cwd += "/" + t; else r = `zsh: cd: no such file or directory: ${t}`; document.getElementById("k1-prompt-top").innerText = `┌──(root㉿kali)-[${vfs.kali.cwd === "/root" ? "~" : vfs.kali.cwd}]`; }
+    else if (cmd === "cat") r = vfs.kali.contents[args[1]] || `cat: ${args[1] || ""}: No such file or directory`;
+    else if (cmd === "mkdir" && args[1]) { vfs.kali.files[vfs.kali.cwd].push(args[1]); vfs.kali.files[vfs.kali.cwd + "/" + args[1]] = []; }
+    else if (cmd === "touch" && args[1]) { vfs.kali.files[vfs.kali.cwd].push(args[1]); vfs.kali.contents[args[1]] = ""; }
+    else if (cmd === "rm" && args[1]) { vfs.kali.files[vfs.kali.cwd] = vfs.kali.files[vfs.kali.cwd].filter(x => x !== args[1]); }
+    else if (cmd === "ip" || cmd === "ifconfig") r = "eth0: inet 192.168.1.15/24 brd 192.168.1.255 scope global eth0";
+    else if (cmd === "nmap") r = `Starting Nmap 7.94SVN on ${args[1] || "127.0.0.1"}\n22/tcp open ssh\n80/tcp open http\n443/tcp open https`;
+    else if (cmd === "msfconsole") r = "=[ metasploit v6.4.12-dev ]\n+ -- --=[ 2420 exploits - 1245 auxiliary - 422 post ]\nmsf6 > Ready.";
+    else if (cmd === "sqlmap") r = "[*] sqlmap 1.8.6#stable - Usage: sqlmap -u \"http://target/page?id=1\" --dbs";
+    else if (cmd === "neofetch") r = "root@kali | OS: Kali Linux Rolling x86_64 | Kernel: 6.8.11-kali-amd64 | Shell: zsh 5.9";
+    else if (cmd === "ps") r = "PID TTY TIME CMD\n1337 pts/0 00:00:04 python3\n1402 ? 00:00:02 tor";
+    else if (cmd === "history") r = vfs.kali.hist.map((h, i) => ` ${i+1} ${h}`).join("\n");
+    else if (cmd === "echo") r = args.slice(1).join(" ");
+    else r = `zsh: command not found: ${args[0]}`;
+    if (r) out.innerText += r + "\n";
+    out.scrollTop = out.scrollHeight;
+  } else { execOS_Part2(os, raw, trim, args, cmd, out); }
+}
+
+
+function execOS_Part2(os, raw, trim, args, cmd, out) {
+  if (os === "arch") {
+    const dp = vfs.arch.cwd === "/root" ? "~" : vfs.arch.cwd;
+    out.innerText += `[root@blackarch ${dp}]# ${raw}\n`;
+    if (!trim) return;
+    if (cmd === "clear") { out.innerText = ""; return; }
+    let r = "";
+    if (cmd === "help") r = "BlackArch Commands: ls, cd <dir>, pwd, cat <file>, pacman -Syu, pacman -Ss <pkg>, neofetch, radare2, john, aircrack-ng, uname -a, clear";
+    else if (cmd === "pwd") r = vfs.arch.cwd;
+    else if (cmd === "uname") r = "Linux blackarch 6.9.7-arch1-1 #1 SMP x86_64 GNU/Linux";
+    else if (cmd === "ls") r = (vfs.arch.files[vfs.arch.cwd] || []).join("  ");
+    else if (cmd === "cd") { const t = args[1]; if (!t || t === "~" || t === "..") vfs.arch.cwd = "/root"; else if (vfs.arch.files[vfs.arch.cwd + "/" + t]) vfs.arch.cwd += "/" + t; else r = `bash: cd: ${t}: No such file or directory`; document.getElementById("ba1-prompt").innerText = `[root@blackarch ${vfs.arch.cwd === "/root" ? "~" : vfs.arch.cwd}]#`; }
+    else if (cmd === "cat") r = vfs.arch.contents[args[1]] || `cat: ${args[1] || ""}: No such file or directory`;
+    else if (cmd === "pacman") r = args[1] === "-Syu" ? ":: Synchronizing package databases...\n blackarch is up to date (2845 tools indexed)" : `blackarch/${args[2] || "exploit"} 2.4.1-1 [installed]`;
+    else if (cmd === "neofetch") r = "root@blackarch | OS: BlackArch Linux x86_64 | Kernel: 6.9.7-arch1-1 | Packages: 2845";
+    else if (cmd === "radare2" || cmd === "r2") r = "[0x00401000]> Radare2 5.9.2 x86-64 initialized.";
+    else if (cmd === "john") r = "John the Ripper 1.9.0-jumbo-1 OMP [AVX2] - Ready.";
+    else if (cmd === "aircrack-ng") r = "Aircrack-ng 1.7 - Monitor mode interface wlan0mon ready.";
+    else r = `bash: ${args[0]}: command not found (type "help")`;
+    if (r) out.innerText += r + "\n";
+    out.scrollTop = out.scrollHeight;
+  } else if (os === "win") {
+    out.innerText += `${vfs.win.cwd}>${raw}\n`;
+    if (!trim) { out.innerText += "\n"; return; }
+    if (cmd === "cls" || cmd === "clear") { out.innerText = ""; return; }
+    let r = "";
+    if (cmd === "help") r = "Windows CMD Commands: DIR, DIR /S, CD, CLS, VER, SYSTEMINFO, IPCONFIG, TASKLIST, NETSTAT, TREE, TYPE <file>, PING, WHOAMI";
+    else if (cmd === "ver") r = "Microsoft Windows [Version 10.0.22631.4602]";
+    else if (cmd === "whoami") r = "desktop-mxu\\administrator";
+    else if (cmd === "dir") {
+      if (args[1] && args[1].toLowerCase() === "/s") r = " Volume in drive C is OS_CORE\n Directory of C:\\Users\\Administrator\n12/24/2026  11:32 AM  1,024 secret_vault.txt\n Directory of C:\\Windows\\System32\n12/24/2026  11:32 AM  289,792 cmd.exe\n12/24/2026  11:32 AM  10,485,760 ntoskrnl.exe";
+      else r = ` Directory of ${vfs.win.cwd}\n` + (vfs.win.dirs[vfs.win.cwd] || []).map(it => it.includes(".") ? `12/24/2026  11:32 AM      2,048 ${it}` : `12/24/2026  11:32 AM  <DIR>     ${it}`).join("\n");
+    } else if (cmd === "cd") {
+      const t = args[1];
+      if (!t) r = vfs.win.cwd;
+      else if (t === "..") vfs.win.cwd = "C:\\Users\\Administrator";
+      else if (t.toLowerCase().includes("system32")) vfs.win.cwd = "C:\\Windows\\System32";
+      else r = "The system cannot find the path specified.";
+      document.getElementById("win1-prompt").innerText = vfs.win.cwd + ">";
+    } else if (cmd === "type") r = vfs.win.contents[args[1]] || "The system cannot find the file specified.";
+    else if (cmd === "ipconfig") r = "Windows IP Configuration\nEthernet0: IPv4 Address: 192.168.1.15 | Gateway: 192.168.1.1";
+    else if (cmd === "systeminfo") r = "Host Name: DESKTOP-MXU | OS: Microsoft Windows 11 Pro | RAM: 16,384 MB";
+    else if (cmd === "tasklist") r = "System Idle Process (0) | cmd.exe (4812) | python.exe (7390)";
+    else if (cmd === "netstat") r = "TCP 0.0.0.0:80 LISTENING | TCP 127.0.0.1:9050 LISTENING";
+    else if (cmd === "tree") r = "C:.\n├───Desktop\n├───Documents\n└───Windows\\System32";
+    else if (cmd === "ping") r = `Pinging ${args[1] || "motivationxunknown.vercel.app"}: Reply time=14ms TTL=57 (0% loss)`;
+    else r = `'${args[0]}' is not recognized as an internal or external command.`;
+    if (r) out.innerText += r + "\n\n";
+    out.scrollTop = out.scrollHeight;
+  }
+}
+
+</script>
 
     <script>
         async function newQuote() {
@@ -1332,7 +1486,116 @@ C:\Users\Administrator&gt; dir /s
             btn.innerText = active ? "[ENABLE LIVE TEXT EDIT]" : "[DISABLE LIVE TEXT EDIT]";
         }
 
-    </script>
+    
+const vfs = {
+  kali: { cwd: "/root", hist: [], hIdx: -1,
+    files: { "/root": ["Desktop", "Documents", "Downloads", "web-motivasi", "exploit.py", "targets.txt"], "/root/web-motivasi": ["app.py", "vercel.json", "templates", "public"], "/root/Desktop": ["flipper.sub"], "/root/Documents": ["goggins.txt"], "/root/Downloads": ["rockyou.txt"] },
+    contents: { "exploit.py": "#!/usr/bin/env python3\nprint('[+] Target audited: STAY HARD')", "targets.txt": "127.0.0.1\nmotivationxunknown.vercel.app", "goggins.txt": "RULE 01: 40% Rule.\nRULE 02: Who is gonna carry the boats?!" }
+  },
+  arch: { cwd: "/root", hist: [], hIdx: -1,
+    files: { "/root": ["arsenal", "wordlists", "kernel_audit.c", "torrc.conf"], "/root/arsenal": ["radare2", "pwntools", "john", "hashcat"], "/root/wordlists": ["rockyou.txt"] },
+    contents: { "kernel_audit.c": "#include <stdio.h>\nint main(){ printf(\"BlackArch Ready\\n\"); return 0; }", "torrc.conf": "SocksPort 9050\nHiddenServicePort 80 127.0.0.1:8000" }
+  },
+  win: { cwd: "C:\\Users\\Administrator", hist: [], hIdx: -1,
+    dirs: { "C:\\Users\\Administrator": ["Desktop", "Documents", "secret_vault.txt", "system_log.dat"], "C:\\Windows\\System32": ["cmd.exe", "regedit.exe", "ntoskrnl.exe"] },
+    contents: { "secret_vault.txt": "SYSTEM ACCESS: AUTHORIZED\r\nMOTTO: DO IT HARDER.", "system_log.dat": "[OK] Firewall: ENFORCED" }
+  }
+};
+function handleTermKey(e, os) {
+  const inp = document.getElementById(os === "kali" ? "k1-in" : (os === "arch" ? "ba1-in" : "win1-in"));
+  const st = vfs[os];
+  if (e.key === "ArrowUp") { e.preventDefault(); if (st.hIdx < st.hist.length - 1) { st.hIdx++; inp.value = st.hist[st.hist.length - 1 - st.hIdx]; } }
+  else if (e.key === "ArrowDown") { e.preventDefault(); if (st.hIdx > 0) { st.hIdx--; inp.value = st.hist[st.hist.length - 1 - st.hIdx]; } else { st.hIdx = -1; inp.value = ""; } }
+  else if (e.key === "Enter") { const raw = inp.value; inp.value = ""; if (raw.trim()) { st.hist.push(raw); st.hIdx = -1; } execOS(os, raw); }
+}
+function execOS(os, raw) {
+  const out = document.getElementById(os === "kali" ? "k1-out" : (os === "arch" ? "ba1-out" : "win1-out"));
+  const trim = raw.trim(), args = trim.split(/\s+/), cmd = (args[0] || "").toLowerCase();
+  if (os === "kali") {
+    const dp = vfs.kali.cwd === "/root" ? "~" : vfs.kali.cwd;
+    out.innerText += `┌──(root㉿kali)-[${dp}]\n└─# ${raw}\n`;
+    if (!trim) return;
+    if (cmd === "clear") { out.innerText = ""; return; }
+    let r = "";
+    if (cmd === "help") r = "Commands: ls [-la], cd <dir>, pwd, cat <file>, mkdir, touch, rm, whoami, id, uname -a, ip a, nmap, msfconsole, sqlmap, neofetch, ps aux, history, clear";
+    else if (cmd === "pwd") r = vfs.kali.cwd;
+    else if (cmd === "whoami") r = "root";
+    else if (cmd === "id") r = "uid=0(root) gid=0(root) groups=0(root)";
+    else if (cmd === "uname") r = "Linux kali 6.8.11-kali-amd64 #1 SMP x86_64 GNU/Linux";
+    else if (cmd === "ls") { const l = vfs.kali.files[vfs.kali.cwd] || []; r = (args[1] && args[1].includes("l")) ? l.map(f => (f.includes(".") ? "-rw-r--r-- 1 root root 2048 " : "drwxr-xr-x 2 root root 4096 ") + f).join("\n") : l.join("  "); }
+    else if (cmd === "cd") { const t = args[1]; if (!t || t === "~" || t === "..") vfs.kali.cwd = "/root"; else if (vfs.kali.files[vfs.kali.cwd + "/" + t]) vfs.kali.cwd += "/" + t; else r = `zsh: cd: no such file or directory: ${t}`; document.getElementById("k1-prompt-top").innerText = `┌──(root㉿kali)-[${vfs.kali.cwd === "/root" ? "~" : vfs.kali.cwd}]`; }
+    else if (cmd === "cat") r = vfs.kali.contents[args[1]] || `cat: ${args[1] || ""}: No such file or directory`;
+    else if (cmd === "mkdir" && args[1]) { vfs.kali.files[vfs.kali.cwd].push(args[1]); vfs.kali.files[vfs.kali.cwd + "/" + args[1]] = []; }
+    else if (cmd === "touch" && args[1]) { vfs.kali.files[vfs.kali.cwd].push(args[1]); vfs.kali.contents[args[1]] = ""; }
+    else if (cmd === "rm" && args[1]) { vfs.kali.files[vfs.kali.cwd] = vfs.kali.files[vfs.kali.cwd].filter(x => x !== args[1]); }
+    else if (cmd === "ip" || cmd === "ifconfig") r = "eth0: inet 192.168.1.15/24 brd 192.168.1.255 scope global eth0";
+    else if (cmd === "nmap") r = `Starting Nmap 7.94SVN on ${args[1] || "127.0.0.1"}\n22/tcp open ssh\n80/tcp open http\n443/tcp open https`;
+    else if (cmd === "msfconsole") r = "=[ metasploit v6.4.12-dev ]\n+ -- --=[ 2420 exploits - 1245 auxiliary - 422 post ]\nmsf6 > Ready.";
+    else if (cmd === "sqlmap") r = "[*] sqlmap 1.8.6#stable - Usage: sqlmap -u \"http://target/page?id=1\" --dbs";
+    else if (cmd === "neofetch") r = "root@kali | OS: Kali Linux Rolling x86_64 | Kernel: 6.8.11-kali-amd64 | Shell: zsh 5.9";
+    else if (cmd === "ps") r = "PID TTY TIME CMD\n1337 pts/0 00:00:04 python3\n1402 ? 00:00:02 tor";
+    else if (cmd === "history") r = vfs.kali.hist.map((h, i) => ` ${i+1} ${h}`).join("\n");
+    else if (cmd === "echo") r = args.slice(1).join(" ");
+    else r = `zsh: command not found: ${args[0]}`;
+    if (r) out.innerText += r + "\n";
+    out.scrollTop = out.scrollHeight;
+  } else { execOS_Part2(os, raw, trim, args, cmd, out); }
+}
+
+
+function execOS_Part2(os, raw, trim, args, cmd, out) {
+  if (os === "arch") {
+    const dp = vfs.arch.cwd === "/root" ? "~" : vfs.arch.cwd;
+    out.innerText += `[root@blackarch ${dp}]# ${raw}\n`;
+    if (!trim) return;
+    if (cmd === "clear") { out.innerText = ""; return; }
+    let r = "";
+    if (cmd === "help") r = "BlackArch Commands: ls, cd <dir>, pwd, cat <file>, pacman -Syu, pacman -Ss <pkg>, neofetch, radare2, john, aircrack-ng, uname -a, clear";
+    else if (cmd === "pwd") r = vfs.arch.cwd;
+    else if (cmd === "uname") r = "Linux blackarch 6.9.7-arch1-1 #1 SMP x86_64 GNU/Linux";
+    else if (cmd === "ls") r = (vfs.arch.files[vfs.arch.cwd] || []).join("  ");
+    else if (cmd === "cd") { const t = args[1]; if (!t || t === "~" || t === "..") vfs.arch.cwd = "/root"; else if (vfs.arch.files[vfs.arch.cwd + "/" + t]) vfs.arch.cwd += "/" + t; else r = `bash: cd: ${t}: No such file or directory`; document.getElementById("ba1-prompt").innerText = `[root@blackarch ${vfs.arch.cwd === "/root" ? "~" : vfs.arch.cwd}]#`; }
+    else if (cmd === "cat") r = vfs.arch.contents[args[1]] || `cat: ${args[1] || ""}: No such file or directory`;
+    else if (cmd === "pacman") r = args[1] === "-Syu" ? ":: Synchronizing package databases...\n blackarch is up to date (2845 tools indexed)" : `blackarch/${args[2] || "exploit"} 2.4.1-1 [installed]`;
+    else if (cmd === "neofetch") r = "root@blackarch | OS: BlackArch Linux x86_64 | Kernel: 6.9.7-arch1-1 | Packages: 2845";
+    else if (cmd === "radare2" || cmd === "r2") r = "[0x00401000]> Radare2 5.9.2 x86-64 initialized.";
+    else if (cmd === "john") r = "John the Ripper 1.9.0-jumbo-1 OMP [AVX2] - Ready.";
+    else if (cmd === "aircrack-ng") r = "Aircrack-ng 1.7 - Monitor mode interface wlan0mon ready.";
+    else r = `bash: ${args[0]}: command not found (type "help")`;
+    if (r) out.innerText += r + "\n";
+    out.scrollTop = out.scrollHeight;
+  } else if (os === "win") {
+    out.innerText += `${vfs.win.cwd}>${raw}\n`;
+    if (!trim) { out.innerText += "\n"; return; }
+    if (cmd === "cls" || cmd === "clear") { out.innerText = ""; return; }
+    let r = "";
+    if (cmd === "help") r = "Windows CMD Commands: DIR, DIR /S, CD, CLS, VER, SYSTEMINFO, IPCONFIG, TASKLIST, NETSTAT, TREE, TYPE <file>, PING, WHOAMI";
+    else if (cmd === "ver") r = "Microsoft Windows [Version 10.0.22631.4602]";
+    else if (cmd === "whoami") r = "desktop-mxu\\administrator";
+    else if (cmd === "dir") {
+      if (args[1] && args[1].toLowerCase() === "/s") r = " Volume in drive C is OS_CORE\n Directory of C:\\Users\\Administrator\n12/24/2026  11:32 AM  1,024 secret_vault.txt\n Directory of C:\\Windows\\System32\n12/24/2026  11:32 AM  289,792 cmd.exe\n12/24/2026  11:32 AM  10,485,760 ntoskrnl.exe";
+      else r = ` Directory of ${vfs.win.cwd}\n` + (vfs.win.dirs[vfs.win.cwd] || []).map(it => it.includes(".") ? `12/24/2026  11:32 AM      2,048 ${it}` : `12/24/2026  11:32 AM  <DIR>     ${it}`).join("\n");
+    } else if (cmd === "cd") {
+      const t = args[1];
+      if (!t) r = vfs.win.cwd;
+      else if (t === "..") vfs.win.cwd = "C:\\Users\\Administrator";
+      else if (t.toLowerCase().includes("system32")) vfs.win.cwd = "C:\\Windows\\System32";
+      else r = "The system cannot find the path specified.";
+      document.getElementById("win1-prompt").innerText = vfs.win.cwd + ">";
+    } else if (cmd === "type") r = vfs.win.contents[args[1]] || "The system cannot find the file specified.";
+    else if (cmd === "ipconfig") r = "Windows IP Configuration\nEthernet0: IPv4 Address: 192.168.1.15 | Gateway: 192.168.1.1";
+    else if (cmd === "systeminfo") r = "Host Name: DESKTOP-MXU | OS: Microsoft Windows 11 Pro | RAM: 16,384 MB";
+    else if (cmd === "tasklist") r = "System Idle Process (0) | cmd.exe (4812) | python.exe (7390)";
+    else if (cmd === "netstat") r = "TCP 0.0.0.0:80 LISTENING | TCP 127.0.0.1:9050 LISTENING";
+    else if (cmd === "tree") r = "C:.\n├───Desktop\n├───Documents\n└───Windows\\System32";
+    else if (cmd === "ping") r = `Pinging ${args[1] || "motivationxunknown.vercel.app"}: Reply time=14ms TTL=57 (0% loss)`;
+    else r = `'${args[0]}' is not recognized as an internal or external command.`;
+    if (r) out.innerText += r + "\n\n";
+    out.scrollTop = out.scrollHeight;
+  }
+}
+
+</script>
 
     <!-- Admin Authentication & Disaster Recovery Modal -->
     <div id="admin-modal" style="display:none; position:fixed; inset:0; z-index:99999; background:rgba(0,0,0,0.92); align-items:center; justify-content:center; padding:20px;">
