@@ -845,6 +845,51 @@ C:\Users\Administrator&gt; dir /s
             }, 320);
         })();
 
+    
+        function openAdminModal() {
+            var m = document.getElementById("admin-modal");
+            if (m) m.style.display = "flex";
+            if (sessionStorage.getItem("mxu_admin") === "1") {
+                document.getElementById("admin-login-view").style.display = "none";
+                document.getElementById("admin-panel-view").style.display = "flex";
+            }
+        }
+        function closeAdminModal() {
+            var m = document.getElementById("admin-modal");
+            if (m) m.style.display = "none";
+        }
+        async function submitAdminAuth() {
+            var pw = document.getElementById("admin-pass-input").value;
+            var err = document.getElementById("admin-auth-err");
+            err.style.display = "none";
+            try {
+                var res = await fetch("/api/admin-auth", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ password: pw })
+                });
+                var data = await res.json();
+                if (data.ok) {
+                    sessionStorage.setItem("mxu_admin", "1");
+                    document.getElementById("admin-login-view").style.display = "none";
+                    document.getElementById("admin-panel-view").style.display = "flex";
+                    var btn = document.getElementById("admin-trigger-btn");
+                    if (btn) btn.innerText = "[ADMIN: ACTIVE]";
+                } else {
+                    err.innerText = "[!] " + (data.msg || "INVALID ADMIN PASSKEY");
+                    err.style.display = "block";
+                }
+            } catch (e) {
+                err.innerText = "[!] CONNECTION ERROR";
+                err.style.display = "block";
+            }
+        }
+        function toggleLiveEdit(btn) {
+            var active = document.body.contentEditable === "true";
+            document.body.contentEditable = active ? "false" : "true";
+            btn.innerText = active ? "[ENABLE LIVE TEXT EDIT]" : "[DISABLE LIVE TEXT EDIT]";
+        }
+
     </script>
 
     <script>
@@ -1242,6 +1287,87 @@ C:\Users\Administrator&gt; dir /s
             }, 320);
         })();
 
+    
+        function openAdminModal() {
+            var m = document.getElementById("admin-modal");
+            if (m) m.style.display = "flex";
+            if (sessionStorage.getItem("mxu_admin") === "1") {
+                document.getElementById("admin-login-view").style.display = "none";
+                document.getElementById("admin-panel-view").style.display = "flex";
+            }
+        }
+        function closeAdminModal() {
+            var m = document.getElementById("admin-modal");
+            if (m) m.style.display = "none";
+        }
+        async function submitAdminAuth() {
+            var pw = document.getElementById("admin-pass-input").value;
+            var err = document.getElementById("admin-auth-err");
+            err.style.display = "none";
+            try {
+                var res = await fetch("/api/admin-auth", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ password: pw })
+                });
+                var data = await res.json();
+                if (data.ok) {
+                    sessionStorage.setItem("mxu_admin", "1");
+                    document.getElementById("admin-login-view").style.display = "none";
+                    document.getElementById("admin-panel-view").style.display = "flex";
+                    var btn = document.getElementById("admin-trigger-btn");
+                    if (btn) btn.innerText = "[ADMIN: ACTIVE]";
+                } else {
+                    err.innerText = "[!] " + (data.msg || "INVALID ADMIN PASSKEY");
+                    err.style.display = "block";
+                }
+            } catch (e) {
+                err.innerText = "[!] CONNECTION ERROR";
+                err.style.display = "block";
+            }
+        }
+        function toggleLiveEdit(btn) {
+            var active = document.body.contentEditable === "true";
+            document.body.contentEditable = active ? "false" : "true";
+            btn.innerText = active ? "[ENABLE LIVE TEXT EDIT]" : "[DISABLE LIVE TEXT EDIT]";
+        }
+
     </script>
+
+    <!-- Admin Authentication & Disaster Recovery Modal -->
+    <div id="admin-modal" style="display:none; position:fixed; inset:0; z-index:99999; background:rgba(0,0,0,0.92); align-items:center; justify-content:center; padding:20px;">
+        <div style="max-width:520px; width:100%; background:#0a0a0c; border:2px solid #00ff41; border-top:4px solid #ff003c; padding:24px; box-shadow:0 0 40px rgba(0,255,65,0.3);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <span style="font-size:11px; font-weight:900; color:#ff003c; letter-spacing:1.5px;">[ROOT_AUTHENTICATION // ADMIN_VERIFY]</span>
+                <button type="button" onclick="closeAdminModal()" style="background:transparent; border:1px solid #71717a; color:#a1a1aa; padding:2px 8px; font-family:inherit; font-size:11px; cursor:pointer;">[X]</button>
+            </div>
+            <h3 style="font-size:20px; font-weight:900; color:#fff; margin-bottom:12px;">ADMIN CONTROL &amp; RECOVERY NODE</h3>
+
+            <div id="admin-login-view">
+                <p style="font-size:12px; color:#a1a1aa; margin-bottom:12px;">Enter your Master Admin Passkey to verify identity and unlock recovery controls.</p>
+                <div style="display:flex; gap:8px;">
+                    <input id="admin-pass-input" type="password" placeholder="Enter Master Passkey..." onkeydown="if(event.key==='Enter'){event.preventDefault();submitAdminAuth();}" style="flex:1; background:#030303; border:1px solid #00ff41; color:#00ff41; padding:10px; font-family:inherit; font-size:13px; outline:none;">
+                    <button type="button" onclick="submitAdminAuth()" class="btn-hack" style="padding:10px 18px;">[VERIFY]</button>
+                </div>
+                <div id="admin-auth-err" style="color:#ff003c; font-size:11px; font-weight:800; margin-top:8px; display:none;">[!] INVALID ADMIN PASSKEY</div>
+            </div>
+
+            <div id="admin-panel-view" style="display:none; flex-direction:column; gap:12px;">
+                <div style="background:#051a0a; border:1px solid #00ff41; padding:10px; font-size:11px; color:#00ff41; font-weight:800;">
+                    [ACCESS GRANTED] Welcome back, Root Architect. Identity verified.
+                </div>
+                <div style="background:#030303; border:1px solid #27272a; padding:12px; font-size:11px; color:#d4d4d8;">
+                    <div style="color:#ff003c; font-weight:900; margin-bottom:6px;">[COMPUTER_RECOVERY_COMMAND] (Run on any new Linux/Windows PC):</div>
+                    <code style="color:#00ff41; word-break:break-all; display:block; background:#09090b; padding:8px; border:1px solid #1f1f23;">git clone https://github.com &amp;&amp; cd motivationxunknown</code>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                    <button type="button" onclick="toggleLiveEdit(this)" class="btn-hack" style="padding:8px 12px; font-size:11px;">[ENABLE LIVE TEXT EDIT]</button>
+                    <a href="https://github.com" target="_blank" class="btn-red" style="padding:8px 12px; font-size:11px; text-decoration:none;">[OPEN GITHUB REPO]</a>
+                    <a href="https://vercel.com" target="_blank" class="btn-hack" style="padding:8px 12px; font-size:11px; text-decoration:none;">[OPEN VERCEL DASHBOARD]</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
 </body>
 </html>
